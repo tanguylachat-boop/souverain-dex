@@ -43,30 +43,18 @@ export const NAV: SiteContent["NAV"] = {
   brand: "LX Studio",
   menuLabel: "Menu",
   closeLabel: "Close",
-  /** Main entries. "Sectors" opens a panel with the three pages. */
-  metiersLabel: "Sectors",
-  metiers: [
-    {
-      to: "/en/fiduciaries",
-      label: "Fiduciaries",
-      text: "Your accounting documents entered on their own, without a client file ever leaving the firm.",
-    },
-    {
-      to: "/en/public-administrations",
-      label: "Police and public administrations",
-      text: "Reports drafted and documents anonymised, on your servers.",
-    },
-    {
-      to: "/en/smes",
-      label: "SMEs",
-      text: "Emails sorted, invoices chased, with no cloud subscription.",
-    },
-  ],
+  /**
+   * Links in the middle of the header. "Insights" is the new label of
+   * /en/resources (the address does not change). The case studies link
+   * comes with the English version of the new home page (phase 3).
+   */
   links: [
+    { to: "/en", hash: "methode", label: "Method" },
     { to: "/en/security", label: "Security" },
-    { to: "/en/resources", label: "Resources" },
+    { to: "/en/resources", label: "Insights" },
   ],
-  cta: { label: "Book a diagnostic", to: "/en", hash: "diagnostic" },
+  /** The main header button: it opens the booking page (SITE.bookingHref). */
+  cta: { label: "Book a diagnostic" },
 };
 
 /** Trust line under the buttons of the first screen. */
@@ -78,37 +66,32 @@ export const TRUST: SiteContent["TRUST"] = [
 
 export const FOOTER: SiteContent["FOOTER"] = {
   brand: "LX Studio",
-  claim: "An AI installed on your premises that does the work. Your data never leaves your walls.",
-  contactLabel: "Contact",
+  contactTitle: "Contact details",
   columns: [
     {
-      title: "Sectors",
+      title: "Regulated sectors",
       links: [
         { to: "/en/fiduciaries", label: "Fiduciaries" },
         { to: "/en/public-administrations", label: "Police and public administrations" },
-        { to: "/en/smes", label: "SMEs" },
       ],
     },
     {
-      title: "Security and resources",
+      title: "Security and insights",
       links: [
         { to: "/en/security", label: "Security and compliance" },
         { to: "/en/security", hash: "dossier", label: "Security dossier (PDF)" },
-        { to: "/en/resources", label: "Resources" },
+        { to: "/en/resources", label: "Insights" },
       ],
     },
     {
-      title: "Information",
+      title: "Legal information",
       links: [
         { to: "/en/legal-notice", label: "Legal notice" },
         { to: "/en/privacy-policy", label: "Privacy policy" },
       ],
     },
   ],
-  // The year is added at render time (Footer.tsx): at module scope, the Cloudflare Worker
-  // clock is 0 before the first request, and the site displayed "1970 LX Studio".
-  copyright: "LX Studio, Bassecourt",
-  madeIn: "Designed and hosted for French-speaking Switzerland",
+  baseline: "LX Studio, Bassecourt, Jura. Hosted in Switzerland.",
 };
 
 export const SEO_BASE: SiteContent["SEO_BASE"] = {

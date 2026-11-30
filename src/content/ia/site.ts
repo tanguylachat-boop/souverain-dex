@@ -50,30 +50,20 @@ export const NAV = {
   brand: "LX Studio",
   menuLabel: "Menu",
   closeLabel: "Fermer",
-  /** Entrées principales. « Métiers » ouvre un panneau avec les trois pages. */
-  metiersLabel: "Métiers",
-  metiers: [
-    {
-      to: "/fiduciaires",
-      label: "Fiduciaires",
-      text: "Vos pièces saisies toutes seules, sans qu'un dossier client quitte le cabinet.",
-    },
-    {
-      to: "/administrations",
-      label: "Polices et administrations",
-      text: "Rapports rédigés et documents anonymisés, sur vos serveurs.",
-    },
-    {
-      to: "/pme",
-      label: "PME",
-      text: "Mails triés, factures relancées, sans abonnement cloud.",
-    },
-  ],
+  /**
+   * Les liens du centre de l'en-tête. « Analyses » est le nouveau libellé de
+   * /ressources (l'adresse ne change pas). Les pages fiduciaires et
+   * administrations ne sont plus dans le menu : elles restent dans le pied
+   * de page, sous « Secteurs réglementés ».
+   */
   links: [
+    { to: "/", hash: "methode", label: "Méthode" },
+    { to: "/", hash: "etudes-de-cas", label: "Études de cas" },
     { to: "/securite", label: "Sécurité" },
-    { to: "/ressources", label: "Ressources" },
+    { to: "/ressources", label: "Analyses" },
   ],
-  cta: { label: "Réserver un diagnostic", to: "/", hash: "diagnostic" },
+  /** Le bouton principal de l'en-tête : il ouvre la réservation (SITE.bookingHref). */
+  cta: { label: "Réserver un diagnostic" },
 } as const;
 
 /** Ligne de confiance sous les boutons du premier écran. */
@@ -85,38 +75,32 @@ export const TRUST = [
 
 export const FOOTER = {
   brand: "LX Studio",
-  claim:
-    "Une IA installée chez vous, qui fait le travail. Vos données ne quittent jamais vos murs.",
-  contactLabel: "Contact",
+  contactTitle: "Coordonnées",
   columns: [
     {
-      title: "Métiers",
+      title: "Secteurs réglementés",
       links: [
         { to: "/fiduciaires", label: "Fiduciaires" },
         { to: "/administrations", label: "Polices et administrations" },
-        { to: "/pme", label: "PME" },
       ],
     },
     {
-      title: "Sécurité et ressources",
+      title: "Sécurité et analyses",
       links: [
         { to: "/securite", label: "Sécurité et conformité" },
         { to: "/securite", hash: "dossier", label: "Dossier sécurité (PDF)" },
-        { to: "/ressources", label: "Ressources" },
+        { to: "/ressources", label: "Analyses" },
       ],
     },
     {
-      title: "Informations",
+      title: "Informations légales",
       links: [
         { to: "/mentions-legales", label: "Mentions légales" },
         { to: "/politique-de-confidentialite", label: "Politique de confidentialité" },
       ],
     },
   ],
-  // L'année est ajoutée au rendu (Footer.tsx) : à la portée du module, l'horloge du Worker
-  // Cloudflare vaut 0 avant la première requête, le site affichait « 1970 LX Studio ».
-  copyright: "LX Studio, Bassecourt",
-  madeIn: "Conçu et hébergé pour la Suisse romande",
+  baseline: "LX Studio, Bassecourt, Jura. Hébergement en Suisse.",
 } as const;
 
 export const SEO_BASE = {

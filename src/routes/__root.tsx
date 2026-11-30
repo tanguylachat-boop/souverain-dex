@@ -9,7 +9,6 @@ import {
 import appCss from "../styles.css?url";
 import { WEBSITE, ORGANIZATION, FOUNDER, jsonLd } from "@/lib/seo";
 import { IaPage } from "@/components/ia/Shell";
-import { IconArrow } from "@/components/ia/icons";
 import { L, useContent } from "@/components/ia/lang";
 import { langOf } from "@/content/ia/lang";
 import { CONTENT } from "@/content/ia/bundle";
@@ -25,32 +24,27 @@ function NotFoundComponent() {
   const { ui, site } = useContent();
   return (
     <IaPage>
-      <section className="ia-plain">
-        <div className="ia-container">
-          <div className="ia-article">
-            <p className="ia-eyebrow">
-              <span className="ia-eyebrow-line" aria-hidden="true" />
-              {ui.notFound.eyebrow}
-            </p>
-            <h1 style={{ marginTop: 18 }}>{ui.notFound.title}</h1>
-            <p>{ui.notFound.text}</p>
-            <div className="ia-btn-row" style={{ marginTop: 28 }}>
-              <L to={ui.paths.home} className="ia-btn is-primary">
-                {ui.breadcrumbHome}
-                <IconArrow />
+      <section className="lx-pagehead" aria-labelledby="nf-title">
+        <div className="lx-container">
+          <p className="lx-label">{ui.notFound.eyebrow}</p>
+          <h1 id="nf-title" className="lx-h1 lx-pagehead-title">
+            {ui.notFound.title}
+          </h1>
+          <p className="lx-text lx-pagehead-sub">{ui.notFound.text}</p>
+          <ul className="lx-pagehead-links">
+            <li>
+              <L to={ui.paths.home} className="lx-link">
+                {ui.breadcrumbHome} →
               </L>
-              {site.NAV.metiers.slice(0, 1).map((m) => (
-                <L key={m.to} to={m.to} className="ia-btn is-outline">
-                  {m.label}
+            </li>
+            {site.NAV.links.map((l) => (
+              <li key={l.label}>
+                <L to={l.to} hash={"hash" in l ? l.hash : undefined} className="lx-link">
+                  {l.label} →
                 </L>
-              ))}
-              {site.NAV.links.map((l) => (
-                <L key={l.to} to={l.to} className="ia-btn is-outline">
-                  {l.label}
-                </L>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </IaPage>
@@ -65,7 +59,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#050a24" },
       // Valeurs par défaut (page 404, erreur) : chaque route les remplace.
       { title: CONTENT.fr.ui.UI.notFound.seoTitle },
-      { name: "description", content: CONTENT.fr.site.FOOTER.claim },
+      { name: "description", content: CONTENT.fr.home.HOME_SEO.description },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

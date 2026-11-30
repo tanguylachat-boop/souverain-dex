@@ -5,6 +5,7 @@
 @import "./styles/ia.css";
 @import "./styles/tokens.css";
 @import "./styles/base.css";
+@import "./styles/layout.css";
 
 @theme inline {
   --font-sans: var(--font);
