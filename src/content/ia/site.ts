@@ -27,8 +27,6 @@ export const SITE = {
   /** Numéro IDE et statut TVA, tels qu'ils figurent sur les factures LX Studio. */
   ide: "CHE-325.224.095",
   vat: "Non assujettie à la TVA (art. 10 al. 2 let. a LTVA)",
-  /** Affiche Coca-Cola HBC dans les références seulement avec l'accord écrit. */
-  showCchbc: false,
   /**
    * Fiches publiques de LX Studio, relevées le 20.11.2026. `googleReview` ouvre
    * directement le formulaire d'avis de la fiche Google (lien court à envoyer
@@ -100,7 +98,11 @@ export const FOOTER = {
       ],
     },
   ],
-  baseline: "LX Studio, Bassecourt, Jura. Hébergement en Suisse.",
+  /**
+   * « Hébergement en Suisse » dans le brief : précisé, car le site lui-même
+   * est servi par Vercel (États-Unis) ; ce sont les agents qui sont en Suisse.
+   */
+  baseline: "LX Studio, Bassecourt, Jura. Agents hébergés en Suisse.",
 } as const;
 
 export const SEO_BASE = {

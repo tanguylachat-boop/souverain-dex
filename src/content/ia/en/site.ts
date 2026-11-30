@@ -26,8 +26,6 @@ export const SITE: SiteContent["SITE"] = {
   /** IDE number and VAT status, as printed on LX Studio invoices. */
   ide: "CHE-325.224.095",
   vat: "Not subject to VAT (Art. 10 para. 2 let. a of the Swiss VAT Act)",
-  /** Show Coca-Cola HBC among the references only with written consent. */
-  showCchbc: false,
   /** Public listings of LX Studio, same values as the French module (checked on 20.11.2026). */
   profiles: {
     googleMaps: "https://www.google.com/maps?cid=10851161416904390016",
@@ -91,7 +89,7 @@ export const FOOTER: SiteContent["FOOTER"] = {
       ],
     },
   ],
-  baseline: "LX Studio, Bassecourt, Jura. Hosted in Switzerland.",
+  baseline: "LX Studio, Bassecourt, Jura. Agents hosted in Switzerland.",
 };
 
 export const SEO_BASE: SiteContent["SEO_BASE"] = {

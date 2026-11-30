@@ -37,7 +37,7 @@ function MentionsLegales() {
         <div className="lx-container">
           <article className="lx-article">
             <h1>Mentions légales</h1>
-            <p className="lx-meta">Dernière mise à jour : 24.10.2026</p>
+            <p className="lx-meta">Dernière mise à jour : 30.11.2026</p>
 
             <h2>Éditeur du site</h2>
             <p>
@@ -60,16 +60,15 @@ function MentionsLegales() {
 
             <h2>Hébergement</h2>
             <p>
-              Ce site est hébergé par Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107,
+              Ce site est hébergé par Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723,
               États-Unis.
             </p>
 
             <h2>Propriété intellectuelle</h2>
             <p>
               L'ensemble du contenu de ce site (textes, illustrations, structure) est la propriété
-              de LX Studio. Les logos des clients cités restent la propriété de leurs titulaires et
-              sont affichés avec leur accord. Toute reproduction, même partielle, sans autorisation
-              écrite préalable est interdite.
+              de LX Studio. Toute reproduction, même partielle, sans autorisation écrite préalable
+              est interdite.
             </p>
 
             <h2>Responsabilité</h2>
