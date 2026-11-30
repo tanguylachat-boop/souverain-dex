@@ -34,6 +34,12 @@
   gap: 20px 28px;
   margin-top: 32px;
 }
+/* Tablette : le visuel 4:5 passe sous le texte sans dépasser 560px de large. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .lx-hero-visual {
+    max-width: 560px;
+  }
+}
 @media (min-width: 1024px) {
   .lx-hero {
     padding-block: 72px 96px;
