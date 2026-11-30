@@ -283,3 +283,14 @@ export const SECURITE = {
     alt: "Un petit boîtier informatique posé sur une étagère en bois dans un bureau, un câble réseau branché.",
   },
 } as const;
+
+/** Bloc 11 : le fondateur. La photo n'apparaît que si `home.photoFondateur` vaut true et que le fichier est livré. */
+export const FONDATEUR = {
+  num: "08",
+  label: "Qui répond de l'installation",
+  text: "Tanguy Lachat, fondateur de LX Studio, à Bassecourt dans le Jura. Il conduit chaque audit et reste votre interlocuteur après la mise en service.",
+  visual: {
+    file: "fondateur.webp",
+    alt: "Tanguy Lachat, fondateur de LX Studio.",
+  },
+} as const;

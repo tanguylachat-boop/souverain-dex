@@ -484,3 +484,39 @@ details[open] > .lx-case-summary::after {
     grid-column: 9 / span 4;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Bloc 11 : le fondateur
+ * ------------------------------------------------------------------------ */
+.lx-founder {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 32px;
+  margin-top: 32px;
+}
+.lx-founder > * {
+  grid-column: 1 / -1;
+}
+.lx-founder-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--t-h3);
+  font-weight: 400;
+  line-height: 1.4;
+}
+@media (min-width: 1024px) {
+  .lx-founder {
+    margin-top: 40px;
+  }
+  .lx-founder-text {
+    grid-column: 1 / span 8;
+  }
+  .lx-founder.has-photo .lx-founder-photo {
+    grid-column: 1 / span 4;
+  }
+  .lx-founder.has-photo .lx-founder-text {
+    grid-column: 6 / span 6;
+    align-self: end;
+  }
+}

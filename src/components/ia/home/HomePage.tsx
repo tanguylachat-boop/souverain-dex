@@ -9,6 +9,7 @@ import { Chiffres } from "./Chiffres";
 import { Methode } from "./Methode";
 import { Engagement } from "./Engagement";
 import { Securite } from "./Securite";
+import { Fondateur } from "./Fondateur";
 
 /** La page d'accueil en français, bloc par bloc (brief de refonte 2027, section 6). */
 export function HomePage() {
@@ -24,6 +25,7 @@ export function HomePage() {
       <Methode />
       <Engagement />
       <Securite />
+      <Fondateur />
     </IaPage>
   );
 }
