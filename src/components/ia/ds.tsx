@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /**
  * Les briques du système de design partagées par les pages : la section
@@ -17,6 +17,8 @@ export function Section({
   num,
   label,
   title,
+  lede,
+  aside,
   dark = false,
   labelIsHeading = false,
   className = "",
@@ -26,6 +28,10 @@ export function Section({
   num?: string;
   label: string;
   title?: string;
+  /** Une ligne sous le titre, en texte secondaire. */
+  lede?: ReactNode;
+  /** Un lien aligné sur le titre, à droite en desktop. */
+  aside?: ReactNode;
   dark?: boolean;
   labelIsHeading?: boolean;
   className?: string;
@@ -48,9 +54,21 @@ export function Section({
           {label}
         </Label>
         {title ? (
-          <h2 id={headingId} className="lx-h2 lx-sec-title" data-rv="">
-            {title}
-          </h2>
+          <div className="lx-sec-head">
+            <h2 id={headingId} className="lx-h2 lx-sec-title" data-rv="">
+              {title}
+            </h2>
+            {aside ? (
+              <div className="lx-sec-aside" data-rv="">
+                {aside}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+        {lede ? (
+          <p className="lx-text lx-sec-sub" data-rv="">
+            {lede}
+          </p>
         ) : null}
         {children}
       </div>
@@ -111,5 +129,32 @@ export function SourceLink({ href, children }: { href: string; children: ReactNo
       {children}
       <span className="lx-sr"> (nouvel onglet)</span>
     </a>
+  );
+}
+
+/** Les numéros décoratifs des sections d'une page, dans l'ordre d'appel : 01, 02, 03... */
+export function numbering(): () => string {
+  let count = 0;
+  return () => {
+    count += 1;
+    return String(count).padStart(2, "0");
+  };
+}
+
+/**
+ * Un bandeau de faits : une ligne de filets verticaux en desktop, deux par
+ * deux en mobile (le dernier fait d'un nombre impair prend toute la ligne).
+ */
+export function FactsBand({ items }: { items: ReadonlyArray<string> }) {
+  return (
+    <div className="lx-facts">
+      <div className="lx-container">
+        <ul className="lx-facts-list" style={{ "--cols": items.length } as CSSProperties}>
+          {items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }

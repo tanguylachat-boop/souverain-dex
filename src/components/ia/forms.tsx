@@ -1,8 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { Mesh } from "./Mesh";
-import { IconArrow, IconDownload } from "./icons";
-import { Eyebrow, Words } from "./text";
+import { Section } from "./ds";
 import { L, useContent } from "./lang";
 
 /**
@@ -233,52 +231,51 @@ export function ContactForm({ text = {} }: { text?: ContactFormText }) {
 }
 
 /* --------------------------------------------------------------------------
- * Le panneau d'appel, avec le formulaire dedans.
+ * L'appel final des pages intérieures : titre, chapeau, le formulaire de
+ * diagnostic et, à côté, le téléphone, l'e-mail et la réservation.
  * ------------------------------------------------------------------------ */
-export function CtaPanel({ title, text }: { title?: string; text?: string }) {
+export function CtaPanel({ num, title, text }: { num?: string; title?: string; text?: string }) {
   const { home, site, ui } = useContent();
   const { FORM } = home;
   const { SITE } = site;
   const booking = site.bookingHref("");
   return (
-    <section className="ia-cta-wrap" id={FORM.id} aria-labelledby="cta-title">
-      <div className="ia-container">
-        <div className="ia-cta ia-night" data-rv="">
-          <Mesh intensity={0.9} />
-          <div className="ia-cta-overlay" aria-hidden="true" />
-          <div className="ia-cta-in">
-            <div>
-              <Eyebrow>{FORM.eyebrow}</Eyebrow>
-              <Words as="h2" id="cta-title" className="ia-cta-title" text={title ?? FORM.title} />
-              <p className="ia-cta-text" data-rv="">
-                {text ?? FORM.text}
-              </p>
-              <div className="ia-cta-side" data-rv="">
-                <span>
-                  {ui.byPhone} <a href={SITE.phoneHref}>{SITE.phone}</a>
-                </span>
-                <span>
-                  {ui.byEmail} <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-                </span>
-                {booking ? (
-                  <span>
-                    {ui.inCalendar} <a href={booking}>{FORM.success.cta}</a>
-                  </span>
-                ) : null}
-              </div>
-            </div>
-            <ContactForm />
-          </div>
+    <Section
+      id={FORM.id}
+      num={num}
+      label={FORM.eyebrow}
+      title={title ?? FORM.title}
+      lede={text ?? FORM.text}
+    >
+      <div className="lx-cta">
+        <div className="lx-cta-form">
+          <ContactForm />
         </div>
+        <ul className="lx-cta-side">
+          <li>
+            <span className="lx-label">{ui.byPhone}</span>
+            <a href={SITE.phoneHref}>{SITE.phone}</a>
+          </li>
+          <li>
+            <span className="lx-label">{ui.byEmail}</span>
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </li>
+          {booking ? (
+            <li>
+              <span className="lx-label">{ui.inCalendar}</span>
+              <a href={booking}>{FORM.success.cta}</a>
+            </li>
+          ) : null}
+        </ul>
       </div>
-    </section>
+    </Section>
   );
 }
 
 /* --------------------------------------------------------------------------
  * Le dossier sécurité : trois champs, puis le PDF s'ouvre et part par mail.
  * ------------------------------------------------------------------------ */
-export function DossierCard() {
+export function DossierCard({ num }: { num?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [mailed, setMailed] = useState(true);
@@ -313,110 +310,91 @@ export function DossierCard() {
   }
 
   return (
-    <section className="ia-dossier-wrap" id="dossier" aria-labelledby="dossier-title">
-      <div className="ia-container">
-        <div className="ia-dossier" data-rv="">
-          <div>
-            <Eyebrow>{SECURITE_DOSSIER.eyebrow}</Eyebrow>
-            <h2 id="dossier-title" style={{ marginTop: 16 }}>
-              {SECURITE_DOSSIER.title}
-            </h2>
-            <p>{SECURITE_DOSSIER.text}</p>
-            <p className="ia-dossier-meta">
-              {ui.dossierVersion(SECURITE_VERSION.version, SECURITE_VERSION.date)}
-            </p>
-          </div>
-          {status === "ok" ? (
-            <div className="ia-form-ok" role="status">
-              <strong>{SECURITE_DOSSIER.success.title}</strong>
-              {mailed ? SECURITE_DOSSIER.success.text : SECURITE_DOSSIER.success.textNoMail}
-              <div>
-                <a
-                  className="ia-btn is-primary"
-                  href={SECURITE_VERSION.file}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <IconDownload />
-                  {SECURITE_DOSSIER.success.link}
-                </a>
-              </div>
-            </div>
-          ) : (
-            <form className="ia-form" onSubmit={onSubmit} noValidate>
-              <div className="ia-form-grid">
-                <Field name="d-name" label={SECURITE_DOSSIER.fields.name} error={errors.name}>
-                  <input
-                    id="f-d-name"
-                    name="name"
-                    type="text"
-                    autoComplete="name"
-                    required
-                    aria-invalid={!!errors.name}
-                  />
-                </Field>
-                <Field
-                  name="d-company"
-                  label={SECURITE_DOSSIER.fields.company}
-                  error={errors.company}
-                >
-                  <input
-                    id="f-d-company"
-                    name="company"
-                    type="text"
-                    autoComplete="organization"
-                    required
-                    aria-invalid={!!errors.company}
-                  />
-                </Field>
-                <Field
-                  name="d-email"
-                  label={SECURITE_DOSSIER.fields.email}
-                  error={errors.email}
-                  full
-                >
-                  <input
-                    id="f-d-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    inputMode="email"
-                    required
-                    aria-invalid={!!errors.email}
-                  />
-                </Field>
-                <Consent text={SECURITE_DOSSIER.consent} error={errors.consent} id="d-consent" />
-              </div>
-              <Honeypot id="f-d-website" />
-              {status === "error" ? (
-                <p className="ia-form-err" role="alert">
-                  {SECURITE_DOSSIER.error}
-                </p>
-              ) : null}
-              <button type="submit" className="ia-btn is-primary" disabled={status === "sending"}>
-                <IconDownload />
-                {status === "sending" ? home.FORM.sending : SECURITE_DOSSIER.submit}
-              </button>
-            </form>
-          )}
+    <Section
+      id="dossier"
+      num={num}
+      label={SECURITE_DOSSIER.eyebrow}
+      title={SECURITE_DOSSIER.title}
+      lede={SECURITE_DOSSIER.text}
+    >
+      <p className="lx-meta lx-dossier-meta">
+        {ui.dossierVersion(SECURITE_VERSION.version, SECURITE_VERSION.date)}
+      </p>
+      {status === "ok" ? (
+        <div className="lx-form-ok" role="status">
+          <p className="lx-h3">{SECURITE_DOSSIER.success.title}</p>
+          <p>{mailed ? SECURITE_DOSSIER.success.text : SECURITE_DOSSIER.success.textNoMail}</p>
+          <a className="lx-btn" href={SECURITE_VERSION.file} target="_blank" rel="noopener">
+            {SECURITE_DOSSIER.success.link}
+          </a>
         </div>
-      </div>
-    </section>
+      ) : (
+        <div className="lx-form-wrap">
+          <form className="lx-form" onSubmit={onSubmit} noValidate>
+            <div className="lx-form-grid">
+              <Field name="d-name" label={SECURITE_DOSSIER.fields.name} error={errors.name}>
+                <input
+                  id="f-d-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  aria-invalid={!!errors.name}
+                />
+              </Field>
+              <Field
+                name="d-company"
+                label={SECURITE_DOSSIER.fields.company}
+                error={errors.company}
+              >
+                <input
+                  id="f-d-company"
+                  name="company"
+                  type="text"
+                  autoComplete="organization"
+                  required
+                  aria-invalid={!!errors.company}
+                />
+              </Field>
+              <Field name="d-email" label={SECURITE_DOSSIER.fields.email} error={errors.email} full>
+                <input
+                  id="f-d-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  required
+                  aria-invalid={!!errors.email}
+                />
+              </Field>
+              <Consent text={SECURITE_DOSSIER.consent} error={errors.consent} id="d-consent" />
+            </div>
+            <Honeypot id="f-d-website" />
+            {status === "error" ? (
+              <p className="lx-form-err" role="alert">
+                {SECURITE_DOSSIER.error}
+              </p>
+            ) : null}
+            <button type="submit" className="lx-btn lx-form-submit" disabled={status === "sending"}>
+              {status === "sending" ? home.FORM.sending : SECURITE_DOSSIER.submit}
+            </button>
+          </form>
+        </div>
+      )}
+    </Section>
   );
 }
 
-/** Le bouton vers le dossier, pour les pages et les réponses de la FAQ. */
+/** Le lien vers le dossier, en bouton secondaire : vers la section de la page, ou vers la page sécurité. */
 export function DossierButton({ local = false }: { local?: boolean }) {
   const { securite, ui } = useContent();
-  const label = securite.SECURITE_DOSSIER.button;
+  const label = `${securite.SECURITE_DOSSIER.button} →`;
   return local ? (
-    <a className="ia-btn is-glass" href="#dossier" data-magnetic="">
-      <IconDownload />
+    <a className="lx-link" href="#dossier">
       {label}
     </a>
   ) : (
-    <L to={ui.paths.securite} hash="dossier" className="ia-btn is-glass" data-magnetic="">
-      <IconDownload />
+    <L to={ui.paths.securite} hash="dossier" className="lx-link">
       {label}
     </L>
   );

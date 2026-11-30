@@ -2,13 +2,9 @@
  * utilisée. Le système de design vit dans styles/tokens.css (les valeurs)
  * et les feuilles qui suivent. */
 @import "tailwindcss" source(none);
-@import "./styles/ia.css";
 @import "./styles/tokens.css";
 @import "./styles/base.css";
 @import "./styles/layout.css";
 @import "./styles/forms.css";
 @import "./styles/home.css";
-
-@theme inline {
-  --font-sans: var(--font);
-}
+@import "./styles/pages.css";

@@ -34,11 +34,11 @@ export const Route = createFileRoute("/en/legal-notice")({
 function LegalNotice() {
   return (
     <IaPage>
-      <section className="ia-plain">
-        <div className="ia-container">
-          <article className="ia-article">
+      <section className="lx-legal">
+        <div className="lx-container">
+          <article className="lx-article">
             <h1>Legal notice</h1>
-            <p className="is-meta">Last updated: 05.11.2026</p>
+            <p className="lx-meta">Last updated: 05.11.2026</p>
 
             <h2>Site publisher</h2>
             <p>

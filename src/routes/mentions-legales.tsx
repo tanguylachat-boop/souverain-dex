@@ -33,11 +33,11 @@ export const Route = createFileRoute("/mentions-legales")({
 function MentionsLegales() {
   return (
     <IaPage>
-      <section className="ia-plain">
-        <div className="ia-container">
-          <article className="ia-article">
+      <section className="lx-legal">
+        <div className="lx-container">
+          <article className="lx-article">
             <h1>Mentions légales</h1>
-            <p className="is-meta">Dernière mise à jour : 24.10.2026</p>
+            <p className="lx-meta">Dernière mise à jour : 24.10.2026</p>
 
             <h2>Éditeur du site</h2>
             <p>

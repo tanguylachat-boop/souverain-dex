@@ -76,10 +76,13 @@
 .lx-facts-list li:nth-child(n + 3) {
   border-top: 1px solid var(--filet);
 }
+.lx-facts-list li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 /* Sur une ligne : un filet vertical entre chaque fait. */
 @media (min-width: 1024px) {
   .lx-facts-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
   }
   .lx-facts-list li,
   .lx-facts-list li:nth-child(odd),
@@ -89,6 +92,9 @@
   }
   .lx-facts-list li:first-child {
     padding-left: 0;
+  }
+  .lx-facts-list li:last-child:nth-child(odd) {
+    grid-column: auto;
   }
   .lx-facts-list li + li {
     border-left: 1px solid var(--filet);

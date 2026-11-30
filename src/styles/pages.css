@@ -1,0 +1,461 @@
+/*
+ * Les pages intérieures (secteurs, sécurité, analyses, articles, pages
+ * légales, accueil anglais) dans le système de l'accueil. Les lignes
+ * numérotées, les lignes à deux colonnes et la FAQ viennent de home.css.
+ */
+
+/* --------------------------------------------------------------------------
+ * Premier écran des pages intérieures
+ * ------------------------------------------------------------------------ */
+.lx-pagehead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 32px;
+}
+.lx-meta {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--gris);
+}
+.lx-article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 24px;
+}
+.lx-article-meta strong {
+  color: var(--encre);
+}
+
+/* En-tête de section avec un lien à droite (liste d'articles). */
+.lx-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  column-gap: 32px;
+}
+.lx-sec-aside {
+  margin-top: 20px;
+}
+
+/* --------------------------------------------------------------------------
+ * Lignes numérotées à deux colonnes : le numéro au-dessus du titre
+ * ------------------------------------------------------------------------ */
+.lx-row-head::before {
+  content: attr(data-num);
+  content: attr(data-num) / "";
+  display: block;
+  margin-bottom: 12px;
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--signal);
+}
+.lx-row-meta {
+  margin-top: 8px;
+}
+
+/* --------------------------------------------------------------------------
+ * Tableau comparatif : trois colonnes en desktop, empilé en mobile
+ * ------------------------------------------------------------------------ */
+.lx-compare {
+  margin-top: 48px;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-compare-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding-block: 20px;
+  border-top: 1px solid var(--filet);
+}
+.lx-compare-row.is-head {
+  display: none;
+}
+.lx-compare-label {
+  font-family: var(--serif);
+  font-size: var(--t-h3);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.lx-compare-cell[data-col]::before {
+  content: attr(data-col);
+  display: block;
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+.lx-compare-cell.is-lx {
+  font-weight: 500;
+}
+@media (min-width: 768px) {
+  .lx-compare-row,
+  .lx-compare-row.is-head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gouttiere);
+  }
+  .lx-compare-row > :first-child {
+    grid-column: 1 / span 4;
+  }
+  .lx-compare-row > :nth-child(2) {
+    grid-column: 5 / span 4;
+  }
+  .lx-compare-row > :nth-child(3) {
+    grid-column: 9 / span 4;
+  }
+  .lx-compare-row.is-head {
+    padding-block: 0 16px;
+    border-top: 0;
+  }
+  .lx-compare-cell[data-col]::before {
+    content: none;
+  }
+}
+@media (min-width: 1024px) {
+  .lx-compare {
+    margin-top: 64px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Secteurs (accueil anglais) et liste d'articles
+ * ------------------------------------------------------------------------ */
+.lx-sectors,
+.lx-posts {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: var(--gouttiere);
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lx-sectors > li,
+.lx-posts > li {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-block: 28px;
+  border-top: 1px solid var(--filet);
+}
+.lx-sectors .lx-link {
+  justify-self: start;
+}
+.lx-post-title a {
+  text-decoration-line: none;
+}
+.lx-post-title a:hover {
+  text-decoration-line: underline;
+  text-decoration-color: var(--signal);
+}
+@media (min-width: 1024px) {
+  .lx-sectors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 64px;
+  }
+  .lx-posts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 64px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Démo vidéo (accueil anglais)
+ * ------------------------------------------------------------------------ */
+.lx-demo {
+  margin-top: 40px;
+}
+.lx-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--encre);
+  border-radius: var(--rayon);
+}
+.lx-transcript {
+  margin-top: 24px;
+  border-block: 1px solid var(--filet);
+}
+.lx-transcript > summary {
+  padding-block: 16px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.lx-transcript > summary:hover > span {
+  text-decoration-line: underline;
+  text-decoration-color: var(--signal);
+}
+.lx-transcript ol {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0 0 24px;
+  list-style: none;
+}
+.lx-transcript li p {
+  margin: 4px 0 0;
+  max-width: var(--mesure);
+}
+@media (min-width: 1024px) {
+  .lx-demo {
+    max-width: calc(100% * 8 / 12);
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Appel final des pages intérieures : formulaire et coordonnées
+ * ------------------------------------------------------------------------ */
+.lx-cta {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 40px;
+  margin-top: 40px;
+}
+.lx-cta > * {
+  grid-column: 1 / -1;
+}
+.lx-cta-side {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  margin: 0;
+  padding: 24px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--filet);
+}
+.lx-cta-side .lx-label {
+  display: block;
+  margin-bottom: 4px;
+}
+@media (min-width: 1024px) {
+  .lx-cta-form {
+    grid-column: 1 / span 8;
+  }
+  .lx-cta-side {
+    grid-column: 10 / span 3;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Page sécurité : sommaire, mesures, dossier
+ * ------------------------------------------------------------------------ */
+.lx-toc {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: var(--gouttiere);
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lx-toc li {
+  border-top: 1px solid var(--filet);
+}
+.lx-toc a {
+  display: block;
+  padding-block: 12px;
+  font-weight: 500;
+  text-decoration-line: none;
+}
+.lx-toc a:hover {
+  text-decoration-line: underline;
+  text-decoration-color: var(--signal);
+}
+.lx-measures {
+  margin-top: 64px;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-measure {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 16px;
+  padding-block: 32px;
+  border-top: 1px solid var(--filet);
+}
+.lx-measure > * {
+  grid-column: 1 / -1;
+}
+.lx-measure-summary {
+  margin: 0;
+}
+.lx-points {
+  margin: 20px 0 0;
+  padding: 0;
+  max-width: var(--mesure);
+  list-style: none;
+}
+.lx-points li {
+  padding-block: 12px;
+  border-top: 1px solid var(--filet);
+}
+.lx-measure .lx-meta {
+  margin-top: 16px;
+}
+.lx-dossier-meta {
+  margin-top: 12px;
+}
+@media (min-width: 768px) {
+  .lx-toc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lx-measure > :first-child {
+    grid-column: 1 / span 4;
+  }
+  .lx-measure > :last-child {
+    grid-column: 5 / span 8;
+  }
+}
+@media (min-width: 1024px) {
+  .lx-toc {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Articles et pages légales : la prose
+ * ------------------------------------------------------------------------ */
+.lx-article-wrap {
+  border-top: 0;
+  padding-top: 0;
+}
+.lx-article {
+  max-width: var(--mesure);
+}
+.lx-article > :first-child {
+  margin-top: 0;
+}
+.lx-article h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--t-h1);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.lx-article h2 {
+  margin: 56px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.6vw, 32px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.lx-article h3 {
+  margin: 36px 0 0;
+  font-family: var(--serif);
+  font-size: var(--t-h3);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.lx-article p,
+.lx-article ul,
+.lx-article ol,
+.lx-article blockquote,
+.lx-article figure,
+.lx-article aside {
+  margin: 20px 0 0;
+}
+.lx-article ul,
+.lx-article ol {
+  padding-left: 1.2em;
+}
+.lx-article li + li {
+  margin-top: 8px;
+}
+.lx-article .lx-meta {
+  margin-top: 16px;
+}
+.lx-article-question {
+  margin-bottom: 12px;
+}
+.lx-lead {
+  font-family: var(--serif);
+  font-size: var(--t-h3);
+  line-height: 1.4;
+}
+.lx-article blockquote {
+  padding-left: 24px;
+  border-left: 2px solid var(--encre);
+  font-family: var(--serif);
+  font-size: var(--t-h3);
+  line-height: 1.4;
+}
+.lx-article blockquote p {
+  margin: 0;
+}
+.lx-resume,
+.lx-example {
+  padding: 24px;
+  background: var(--blanc);
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+}
+.lx-resume ul {
+  margin: 12px 0 0;
+}
+.lx-example dl {
+  margin: 12px 0 0;
+}
+.lx-example dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding-block: 10px;
+  border-top: 1px solid var(--filet);
+}
+.lx-example dt {
+  font-weight: 500;
+}
+.lx-example dd {
+  margin: 0;
+}
+.lx-sources {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--filet);
+}
+.lx-sources h2 {
+  margin-top: 0;
+  font-family: var(--sans);
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+.lx-sources ol {
+  font-size: 15px;
+}
+.lx-article-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 48px;
+}
+
+/* Pages légales : la prose seule, sous l'en-tête fixe. */
+.lx-legal {
+  padding-block: 56px var(--espace-section);
+}
+@media (min-width: 1024px) {
+  .lx-legal {
+    padding-top: 96px;
+  }
+}
+
+/* Un texte à compléter, visible tant qu'il manque (composant T). */
+.lx-placeholder {
+  background: var(--blanc);
+  color: inherit;
+  outline: 1px solid var(--gris);
+}
