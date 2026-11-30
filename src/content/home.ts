@@ -1,0 +1,35 @@
+/**
+ * La page d'accueil en français (brief de refonte 2027, section 6). Les
+ * textes sont définitifs : ils ne se reformulent pas ici. Les espaces
+ * insécables ( ) collent un nombre à son unité.
+ *
+ * Les valeurs variables sont regroupées dans `home` (brief, section 9). Une
+ * valeur à `null` masque la phrase ou le bloc correspondant, sans texte de
+ * substitution. Rien n'est inventé : ni chiffre, ni témoignage, ni nom de
+ * client, ni logo, ni membre d'équipe, ni certification, ni prix.
+ */
+
+export const home: {
+  capaciteMensuelle: number | null;
+  prochainePlace: string | null;
+  garantieActive: boolean;
+  photoFondateur: boolean;
+} = {
+  capaciteMensuelle: null, // nombre d'installations par mois
+  prochainePlace: null, // ex. "février 2027"
+  garantieActive: true, // false masque l'encadré de garantie et la question FAQ associée
+  photoFondateur: false, // true affiche public/visuels/fondateur.webp, une vraie photo
+};
+
+/** Bloc 1 : le premier écran. */
+export const HERO = {
+  label: "Agents d'entreprise · PME de Suisse romande · Hébergement suisse",
+  title: "Vous êtes 10. Faites tourner votre entreprise comme si vous étiez 30.",
+  sub: "LX Studio installe dans chaque service de votre PME des agents qui prospectent, répondent, préparent les offres, facturent et relancent. Ils connaissent tous vos dossiers. Vos données restent en Suisse.",
+  primary: "Réserver un diagnostic de 30 minutes",
+  secondary: "Voir les études de cas →",
+  visual: {
+    file: "hero.webp",
+    alt: "Le bureau d'une PME suisse tôt le matin, vide et rangé, une lampe allumée, l'atelier visible derrière une vitre.",
+  },
+} as const;

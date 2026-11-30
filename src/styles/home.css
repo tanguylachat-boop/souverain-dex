@@ -1,0 +1,47 @@
+/*
+ * La page d'accueil, bloc par bloc (brief de refonte 2027, section 6).
+ */
+
+/* --------------------------------------------------------------------------
+ * Bloc 1 : premier écran
+ * ------------------------------------------------------------------------ */
+.lx-hero {
+  padding-block: 32px 64px;
+}
+.lx-hero .lx-grid {
+  row-gap: 48px;
+  align-items: start;
+}
+/* Le filet de 2px en signal sous l'étiquette. */
+.lx-hero-label::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin-top: 16px;
+  background: var(--signal);
+}
+.lx-hero-title {
+  margin-top: 24px;
+}
+.lx-hero-sub {
+  margin-top: 24px;
+}
+.lx-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 32px;
+}
+@media (min-width: 1024px) {
+  .lx-hero {
+    padding-block: 72px 96px;
+  }
+  .lx-hero-text {
+    grid-column: 1 / span 7;
+  }
+  .lx-hero-visual {
+    grid-column: 8 / span 5;
+  }
+}
