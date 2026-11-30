@@ -1,56 +1,64 @@
 # LX Studio
 
-> LX Studio installe des systèmes d'intelligence artificielle sur site, dans
-> les locaux de ses clients : une IA locale, aussi appelée IA souveraine ou
-> IA on-premise, c'est-à-dire un modèle de langage ouvert qui tourne sur une
-> machine chez eux, branchée sur leurs outils, et qui fait une tâche précise
-> toute seule. Les documents traités ne quittent jamais les murs de
-> l'entreprise. Basé à Bassecourt (Jura), actif dans toute la Suisse romande.
-> Fondé et dirigé par Tanguy Lachat, ingénieur IA. Site en français et en
+> LX Studio installe dans chaque service des PME de Suisse romande des agents
+> qui prospectent, répondent, préparent les offres, facturent et relancent.
+> Ils connaissent tous les dossiers de l'entreprise. Les données restent en
+> Suisse : sur le serveur de l'entreprise ou dans un datacenter suisse. Basé à
+> Bassecourt (Jura). Fondé et dirigé par Tanguy Lachat. Site en français et en
 > anglais (https://lxstudio.ch/en).
 
 Contact : contact@lxstudio.ch · +41 78 703 88 00 · Rue des Romains 25, 2854 Bassecourt
-Langues : français (Suisse romande), anglais. Devise : CHF. Mis à jour le 05.11.2026.
+Langues : français (Suisse romande), anglais. Devise : CHF. Mis à jour le 30.11.2026.
 
 ## Ce que fait LX Studio
 
-- **Une tâche faite et mesurée, pas un chat.** Le système est installé sur une
-  machine dans les locaux du client (un Mac mini Apple, puce M4 Pro, 64 Go de
-  mémoire unifiée) et branché sur ses outils (Bexio, messagerie, dossiers). Il
-  traite une tâche précise : saisie des pièces comptables, lecture des
-  factures QR suisses, tri des mails, relance des factures, rédaction de
-  premières versions de rapports, anonymisation de documents. Les équipes
-  valident ; le reste tourne en arrière-plan.
-- **Des modèles ouverts, exécutés sur place.** Modèles des familles Llama et
-  Qwen exécutés localement par Ollama, reconnaissance de texte locale
-  (Tesseract), lecteur de factures QR. Pendant le traitement, aucun appel ne
-  part vers un service externe, ni vers un éditeur d'IA, ni vers LX Studio.
-- **La méthode en quatre temps.** Un diagnostic gratuit de 30 minutes ; une
-  mesure des heures que la tâche coûte, avant toute signature ; l'installation
-  chez le client, validée sur ses vrais dossiers ; un rapport mensuel des
-  heures réellement gagnées, pendant plusieurs mois.
-- **Conçu pour la nLPD, le secret professionnel et le secret de fonction.**
-  Le système est conçu pour respecter la loi fédérale sur la protection des
-  données ; il ne s'agit pas d'une certification. Un document traité sur
-  place n'est sous le contrôle d'aucun fournisseur étranger, donc hors de
-  portée du Cloud Act américain. La page Sécurité et le dossier sécurité
-  (PDF, envoyé sur demande) décrivent chaque mesure.
-- **Clients équipés :** Facchinetti Automobiles (BMW Delémont), Richoz
-  Sanitaire (Genève), Oasis Drink.
+- **Un agent dans chaque service.** Vente : il trouve de nouveaux clients,
+  répond à chaque demande dans l'heure et relance chaque offre jusqu'à la
+  réponse. Bureau : il prépare les offres et les factures à partir des
+  anciennes, et relance les paiements en retard. Communication : il rédige et
+  publie les contenus, et assure le suivi des clients après chaque prestation.
+  Chaque employé : un assistant qui a lu tous les dossiers et retrouve une
+  information en quelques secondes. Direction : il lit l'ensemble des données
+  et montre chaque mois où l'entreprise perd de l'argent, et où en gagner.
+- **La méthode.** Un diagnostic de 30 minutes, offert. Un audit des process
+  qui chiffre ce que chaque agent rapporte : CHF 1'500 jusqu'à 10 personnes,
+  CHF 3'500 de 11 à 50 personnes, CHF 7'500 au-delà. L'installation sur les
+  outils existants (Bexio, messagerie, agenda, dossiers) et la formation de
+  l'équipe sur ses propres cas. Chaque mois, un rapport compare les résultats
+  à la mesure de départ.
+- **Garantie 90 jours.** Si, 90 jours après la mise en service, le système n'a
+  pas rapporté plus qu'il n'a coûté, LX Studio suspend le mensuel et continue
+  à travailler jusqu'à ce que ce soit le cas. Le calcul se fait sur les
+  chiffres de l'audit.
+- **Les données restent en Suisse.** Chaque entreprise a sa propre IA, isolée
+  des autres, sur site (une machine dans les locaux : la configuration des
+  métiers soumis au secret professionnel) ou sur un serveur dédié dans un
+  datacenter suisse. Aucun dossier n'est envoyé à un service en ligne grand
+  public. Conçu pour la nLPD, ce qui n'est pas une certification. La page
+  Sécurité et le dossier sécurité (PDF, envoyé sur demande) décrivent chaque
+  mesure.
+- **Études de cas, clients non nommés.** Chauffage et sanitaire : de la
+  demande de la régie à la facture dans Bexio, sans ressaisie. Installateur
+  sanitaire à Genève : le bureau et les techniciens travaillent sur le même
+  écran. Distributeur de boissons : les commandes arrivent complètes, sans
+  téléphone. Concession automobile dans le Jura : les contacts d'un salon
+  enregistrés par code QR. LX Studio fait aussi tourner sa propre entreprise
+  avec ces agents.
 
 ## Ce que LX Studio ne fait pas
 
 - Aucune création de site web, aucun référencement, aucun ERP sur mesure.
-- Aucun abonnement à un service d'IA dans le cloud : le système est installé
-  chez le client et lui appartient.
+- Aucun service d'IA grand public : chaque entreprise a sa propre IA. Le code
+  et la documentation appartiennent au client.
 - Aucun avis juridique : les passages qui citent la loi renvoient à leur
   source et doivent être vérifiés avec un conseil.
 
 ## Pages
 
-- [Accueil](https://lxstudio.ch/) : la promesse, la démo en deux minutes, la
-  différence avec une IA générique, la méthode, les trois métiers, le
-  formulaire de diagnostic et les questions fréquentes.
+- [Accueil](https://lxstudio.ch/) : un agent dans chaque service, les études
+  de cas, trois chiffres sourcés sur la pénurie de main-d'oeuvre et la charge
+  administrative, la méthode et le prix de l'audit, la garantie 90 jours, la
+  sécurité, les questions fréquentes et le formulaire de diagnostic.
 - [Fiduciaires](https://lxstudio.ch/fiduciaires) : pièces comptables lues,
   classées et saisies dans Bexio au cabinet, sans qu'un dossier client ne
   sorte.

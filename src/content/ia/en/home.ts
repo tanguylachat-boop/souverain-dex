@@ -85,51 +85,6 @@ export const DEMO: HomeContent["DEMO"] = {
   ],
 };
 
-export const CREDIBILITY: HomeContent["CREDIBILITY"] = {
-  eyebrow: "References",
-  title: "They trusted me with their processes",
-  clients: [
-    {
-      name: "Facchinetti Automobiles",
-      note: "BMW Delémont",
-      line: "Contact capture and vehicle sheets by QR code at the Comptoir du Jura trade fair",
-      logo: "/logos/facchinetti.png",
-      logoNight: "/logos/facchinetti-blanc.png",
-      width: 640,
-      height: 158,
-    },
-    {
-      name: "Richoz Sanitaire",
-      note: "Geneva",
-      line: "Service call and technician management, connected to Bexio",
-      logo: "/logos/richoz.webp",
-      logoNight: "/logos/richoz.webp",
-      width: 350,
-      height: 131,
-    },
-    {
-      name: "Oasis Drink",
-      note: "Beverage distribution",
-      line: "Ordering system for a beverage distributor",
-      logo: "",
-      logoNight: "",
-      width: 0,
-      height: 0,
-    },
-    {
-      name: "Coca-Cola HBC",
-      note: "Switzerland",
-      line: "Automated reports",
-      logo: "",
-      logoNight: "",
-      width: 0,
-      height: 0,
-      /** Only with written consent (SHOW_CCHBC variable). */
-      gated: true,
-    },
-  ],
-};
-
 export const PROBLEM: HomeContent["PROBLEM"] = {
   eyebrow: "The problem",
   title: "You want AI. You cannot put your files into it.",

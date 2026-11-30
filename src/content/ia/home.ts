@@ -83,51 +83,6 @@ export const DEMO = {
   ],
 } as const;
 
-export const CREDIBILITY = {
-  eyebrow: "Références",
-  title: "Ils m'ont confié leurs process",
-  clients: [
-    {
-      name: "Facchinetti Automobiles",
-      note: "BMW Delémont",
-      line: "Capture des contacts et fiches véhicules par QR code au Comptoir du Jura",
-      logo: "/logos/facchinetti.png",
-      logoNight: "/logos/facchinetti-blanc.png",
-      width: 640,
-      height: 158,
-    },
-    {
-      name: "Richoz Sanitaire",
-      note: "Genève",
-      line: "Gestion des interventions et des techniciens, connectée à Bexio",
-      logo: "/logos/richoz.webp",
-      logoNight: "/logos/richoz.webp",
-      width: 350,
-      height: 131,
-    },
-    {
-      name: "Oasis Drink",
-      note: "Distribution de boissons",
-      line: "Système de commande pour un distributeur de boissons",
-      logo: "",
-      logoNight: "",
-      width: 0,
-      height: 0,
-    },
-    {
-      name: "Coca-Cola HBC",
-      note: "Suisse",
-      line: "Rapports automatisés",
-      logo: "",
-      logoNight: "",
-      width: 0,
-      height: 0,
-      /** Seulement avec l'accord écrit (variable SHOW_CCHBC). */
-      gated: true,
-    },
-  ],
-} as const;
-
 export const PROBLEM = {
   eyebrow: "Le problème",
   title: "Vous voulez l'IA. Vous ne pouvez pas y mettre vos dossiers.",
