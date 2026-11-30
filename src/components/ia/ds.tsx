@@ -85,25 +85,49 @@ export function hasVisual(file: string): boolean {
 }
 
 /**
+ * Les largeurs livrées par format : `nom.webp` en plein format et, s'il est
+ * déposé, `nom-640.webp` (4:5) ou `nom-800.webp` (3:2) pour les écrans
+ * étroits.
+ */
+const WIDTHS = { "4x5": { small: 640, full: 1024 }, "3x2": { small: 800, full: 1536 } } as const;
+
+/**
+ * La largeur affichée de chaque emplacement (grille de 12 colonnes de 78px,
+ * marges de 24px sous 1024px), pour que le navigateur choisisse le fichier.
+ */
+export const VISUAL_SIZES = {
+  hero: "(min-width: 1024px) 486px, (min-width: 600px) 560px, calc(100vw - 48px)",
+  side: "(min-width: 1024px) 384px, calc(100vw - 48px)",
+} as const;
+
+/**
  * Un visuel de public/visuels. Tant que le fichier manque, un bloc encre aux
  * bonnes proportions tient sa place (brief, section 4) ; il est décoratif et
- * masqué aux lecteurs d'écran. Chargement différé sauf `eager` (le hero).
+ * masqué aux lecteurs d'écran. Chargement différé sauf `eager` (le hero). Pas
+ * de priorité haute : l'élément le plus grand du premier écran mobile est le
+ * titre, et l'image lui prendrait de la bande passante (mesuré au Lighthouse).
  */
 export function Visual({
   file,
   alt,
   ratio,
+  sizes = VISUAL_SIZES.side,
   eager = false,
   className = "",
 }: {
   file: string;
   alt: string;
   ratio: "4x5" | "3x2";
+  sizes?: string;
   eager?: boolean;
   className?: string;
 }) {
   const present = hasVisual(file);
-  const [width, height] = ratio === "4x5" ? [800, 1000] : [1200, 800];
+  const { small, full } = WIDTHS[ratio];
+  const smallFile = file.replace(/\.webp$/, `-${small}.webp`);
+  const srcSet = hasVisual(smallFile)
+    ? `/visuels/${smallFile} ${small}w, /visuels/${file} ${full}w`
+    : undefined;
   return (
     <div
       className={`lx-visual is-${ratio} ${className}`.trim()}
@@ -112,9 +136,11 @@ export function Visual({
       {present ? (
         <img
           src={`/visuels/${file}`}
+          srcSet={srcSet}
+          sizes={srcSet ? sizes : undefined}
           alt={alt}
-          width={width}
-          height={height}
+          width={full}
+          height={ratio === "4x5" ? (full * 5) / 4 : (full * 2) / 3}
           loading={eager ? "eager" : "lazy"}
           decoding="async"
         />

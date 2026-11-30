@@ -1,6 +1,6 @@
 import { HERO } from "@/content/home";
 import { bookingHref } from "@/content/ia/site";
-import { Visual } from "../ds";
+import { VISUAL_SIZES, Visual } from "../ds";
 import { T } from "../text";
 
 /**
@@ -34,6 +34,7 @@ export function Hero() {
           file={HERO.visual.file}
           alt={HERO.visual.alt}
           ratio="4x5"
+          sizes={VISUAL_SIZES.hero}
           eager
         />
       </div>

@@ -135,7 +135,7 @@ export const CAS = {
         "Le technicien clôt son intervention sur place, et le bureau a le rapport et la facture sans attendre son retour.",
       visual: {
         file: "cas-techniciens.webp",
-        alt: "Les mains d'un technicien qui tient un téléphone dans une chaufferie, vu de dos.",
+        alt: "Un technicien vu de dos, un téléphone en main, devant la chaudière d'une chaufferie.",
       },
     },
     {
