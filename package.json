@@ -19,6 +19,7 @@
     "demo": "node scripts/demo/render.mjs",
     "demo:voix": "python3 scripts/demo/voix.py",
     "sitemap": "node scripts/sitemap.ts",
+    "visuels": "node scripts/visuels.ts",
     "assets": "npm run og && npm run dossier:pdf && npm run sitemap"
   },
   "dependencies": {
@@ -79,6 +80,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
+    "@higgsfield/client": "^0.2.6",
     "@lovable.dev/vite-tanstack-config": "2.13.1",
     "@types/node": "^22.16.5",
     "@types/react": "^19.2.0",
