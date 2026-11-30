@@ -294,3 +294,54 @@ export const FONDATEUR = {
     alt: "Tanguy Lachat, fondateur de LX Studio.",
   },
 } as const;
+
+/**
+ * Bloc 12 : questions fréquentes. Les quatre nouvelles en tête, puis les
+ * questions gardées de l'ancienne page (matériel, connexion, outils,
+ * disparition de LX Studio). La question marquée `garantie` disparaît avec
+ * `home.garantieActive: false`. Ces réponses alimentent aussi le FAQPage.
+ */
+export const FAQ = {
+  num: "09",
+  label: "Questions fréquentes",
+  entries: [
+    {
+      q: "Est-ce que ça remplace mes employés ?",
+      a: "Non. Les agents prennent ce qui ralentit votre équipe : la ressaisie, les relances, la recherche d'informations. Vos employés gardent la décision et la relation client.",
+    },
+    {
+      q: "Et si ça ne marche pas chez nous ?",
+      a: "L'audit chiffre le gain attendu avant que vous signiez. Si, 90 jours après la mise en service, le système n'a pas rapporté plus qu'il n'a coûté, nous suspendons le mensuel et continuons à travailler.",
+      garantie: true,
+    },
+    {
+      q: "Combien ça coûte ?",
+      a: "L'audit coûte de CHF 1'500 à CHF 7'500 selon la taille de l'entreprise. L'installation et le mensuel sont chiffrés dans le rapport d'audit, selon le nombre de collaborateurs et le gain mesuré.",
+    },
+    {
+      q: "Quelle différence avec ChatGPT ou Copilot ?",
+      a: "Ce sont des outils que chaque employé doit apprendre à utiliser, hébergés chez leur éditeur. Nos agents connaissent votre entreprise, font le travail sans qu'on leur demande, et tournent en Suisse.",
+    },
+    {
+      q: "De quel matériel ai-je besoin ?",
+      a: "D'une prise, d'un accès à votre réseau et d'un emplacement de la taille d'un livre. La machine est fournie et installée avec le système : un Mac mini Apple (puce M4 Pro, 64 Go de mémoire unifiée), dont le prix figure dans le devis.",
+    },
+    {
+      q: "Faut-il une connexion internet ?",
+      a: "Pas pour traiter vos documents. Une connexion sert aux mises à jour, planifiées avec vous, et au suivi à distance si vous l'autorisez.",
+    },
+    {
+      q: "Ça fonctionne avec Bexio, Abacus ou ma messagerie ?",
+      a: "Bexio : oui, un système connecté à Bexio tourne déjà chez un client. Abacus et les messageries courantes (Microsoft 365, Google Workspace, Infomaniak) : l'état du connecteur est précisé lors du diagnostic, selon votre outil et sa version.",
+    },
+    {
+      q: "Que se passe-t-il si LX Studio disparaît ?",
+      a: "La machine et le système restent chez vous. Le code et la documentation vous sont remis à l'installation, et un autre prestataire peut reprendre la maintenance.",
+    },
+  ],
+} as const;
+
+/** Les questions affichées, et reprises telles quelles dans le FAQPage. */
+export function faqEntries(): ReadonlyArray<{ q: string; a: string }> {
+  return FAQ.entries.filter((entry) => home.garantieActive || !("garantie" in entry));
+}
