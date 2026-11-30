@@ -21,6 +21,17 @@ export const home: {
   photoFondateur: false, // true affiche public/visuels/fondateur.webp, une vraie photo
 };
 
+/**
+ * Les balises de la page (brief, section 7). La règle « pas d'IA dans les
+ * titres » ne vaut pas pour les balises meta, qui portent les mots-clés.
+ */
+export const SEO = {
+  path: "/",
+  title: "Agents IA pour PME en Suisse romande, hébergés en Suisse | LX Studio",
+  description:
+    "LX Studio installe dans chaque service de votre PME des agents IA qui prospectent, répondent, préparent les offres et facturent. Données hébergées en Suisse. Jura, Suisse romande.",
+} as const;
+
 /** Bloc 1 : le premier écran. */
 export const HERO = {
   label: "Agents d'entreprise · PME de Suisse romande · Hébergement suisse",

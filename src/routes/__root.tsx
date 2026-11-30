@@ -12,6 +12,7 @@ import { IaPage } from "@/components/ia/Shell";
 import { L, useContent } from "@/components/ia/lang";
 import { langOf } from "@/content/ia/lang";
 import { CONTENT } from "@/content/ia/bundle";
+import { SEO } from "@/content/home";
 
 /**
  * La coque racine. Seul ce qui vaut pour tout le site vit ici : la feuille
@@ -59,7 +60,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#050a24" },
       // Valeurs par défaut (page 404, erreur) : chaque route les remplace.
       { title: CONTENT.fr.ui.UI.notFound.seoTitle },
-      { name: "description", content: CONTENT.fr.home.HOME_SEO.description },
+      { name: "description", content: SEO.description },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
