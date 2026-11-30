@@ -66,6 +66,7 @@
   font-weight: 500;
   line-height: 1.4;
 }
+/* Deux par deux : filet vertical entre les colonnes, filet entre les rangées. */
 .lx-facts-list li:nth-child(odd) {
   padding-left: 0;
 }
@@ -75,27 +76,22 @@
 .lx-facts-list li:nth-child(n + 3) {
   border-top: 1px solid var(--filet);
 }
+/* Sur une ligne : un filet vertical entre chaque fait. */
 @media (min-width: 1024px) {
   .lx-facts-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .lx-facts-list li {
+  .lx-facts-list li,
+  .lx-facts-list li:nth-child(odd),
+  .lx-facts-list li:nth-child(n + 3) {
     padding: 24px var(--gouttiere);
-  }
-  .lx-facts-list li:first-child {
-    padding-left: 0;
-  }
-  .lx-facts-list li:nth-child(odd) {
-    padding-left: var(--gouttiere);
+    border-top: 0;
   }
   .lx-facts-list li:first-child {
     padding-left: 0;
   }
   .lx-facts-list li + li {
     border-left: 1px solid var(--filet);
-  }
-  .lx-facts-list li:nth-child(n + 3) {
-    border-top: 0;
   }
 }
 
@@ -558,7 +554,7 @@ details[open] > .lx-case-summary::after {
   content: "−";
   content: "−" / "";
 }
-.lx-faq-item > summary:hover {
+.lx-faq-item > summary:hover > span {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-decoration-color: var(--signal);

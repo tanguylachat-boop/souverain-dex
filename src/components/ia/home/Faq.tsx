@@ -8,7 +8,9 @@ export function Faq() {
       <div className="lx-faq">
         {faqEntries().map((entry) => (
           <details key={entry.q} className="lx-faq-item" data-rv="">
-            <summary>{entry.q}</summary>
+            <summary>
+              <span>{entry.q}</span>
+            </summary>
             <p className="lx-text">{entry.a}</p>
           </details>
         ))}

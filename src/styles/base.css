@@ -248,6 +248,13 @@ img {
 .lx-btn[disabled] {
   cursor: progress;
 }
+/* Sous 480px, la marge intérieure passe à 16px pour que « Réserver un
+ * diagnostic de 30 minutes » tienne sur une ligne (390px de large). */
+@media (max-width: 479px) {
+  .lx-btn {
+    padding-inline: 16px;
+  }
+}
 /* Version claire, pour les fonds sombres. */
 .lx-btn.is-light {
   background: var(--papier);
