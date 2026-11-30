@@ -82,3 +82,7 @@ export const SERVICES = {
     },
   ],
 } as const;
+
+/** Bloc 5 : l'image forte, section sombre. */
+export const IMAGE =
+  "Imaginez un apprenti qui, en trois semaines, connaît chaque client, chaque offre et chaque procédure de votre entreprise. Et qui ne part jamais.";

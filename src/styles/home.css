@@ -182,3 +182,20 @@
     padding-block: 32px;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Bloc 5 : l'image forte (section sombre)
+ * ------------------------------------------------------------------------ */
+.lx-statement-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--t-h2);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 1024px) {
+  .lx-statement-text {
+    grid-column: 1 / span 9;
+  }
+}
