@@ -21,6 +21,16 @@ Le brief appliqué est celui du 30.11.2026 (« Brief Claude Code : refonte de lx
 
 Retiré du site : la nappe animée (WebGL), la machine animée du premier écran, les icônes dessinées, les titres révélés mot à mot, la parallaxe, les boutons magnétiques, le bouton de retour en haut et l'ancienne feuille de style (2 982 lignes). Le CSS livré passe de 11 Ko à 6,7 Ko compressés.
 
+### Corrections du 30.11.2026, après relecture
+
+- Cas 4 (concession automobile) : Intervention et Résultat ramenés aux faits du salon (voir 6.1).
+- Mentions légales FR et EN : hébergeur Vercel Inc. (et non plus Cloudflare), phrase sur les logos clients retirée, date de mise à jour.
+- En-têtes de sécurité : depuis le passage sur Vercel, seul HSTS était envoyé, alors que la politique de confidentialité annonce aussi la protection contre l'inclusion dans un cadre et la politique de référent. Ils sont maintenant déclarés dans `vercel.json` (avec `noindex` sur les PDF du dossier et le cache long des polices). `public/_headers` ne sert plus qu'à l'aperçu local.
+- Pied de page : « Agents hébergés en Suisse. » au lieu de « Hébergement en Suisse. », pour ne pas laisser croire que le site lui-même est hébergé en Suisse.
+- Meta description raccourcie à 157 caractères (fin « Jura, Suisse romande. » retirée, la région reste dans le titre).
+- Formulaire : le message d'erreur du dernier champ suit son libellé sur l'accueil (« Décrivez le service en quelques mots. ») ; le champ « Nombre de collaborateurs » vide affichait « Required » en anglais sur toutes les pages (bug antérieur), il affiche maintenant « Choisissez une taille d'équipe. ».
+- `public/llms.txt` (le résumé lu par les assistants IA) : aligné sur la nouvelle page d'accueil, clients non nommés. Les noms et logos des clients sont retirés du site et du code envoyé au navigateur (`CREDIBILITY`, `public/logos/`).
+
 ### Phase 3 : pas commencée
 
 La version `/en` de la nouvelle page d'accueil attend la validation du français, comme le prévoit le brief.
@@ -61,26 +71,34 @@ Pour ajouter un visuel : déposer le fichier WebP avec ce nom exact dans `public
 7. **Étiquette en guise de titre** pour les blocs sans H2 (08 fondateur, 09 questions fréquentes), pour garder une hiérarchie de titres sans saut.
 8. **Étapes du bloc 8** : titres en H3 sans le point final (« Diagnostic » au lieu de « Diagnostic. »).
 9. **Bloc 9** : « Ce qui est compris » est un H3. Si `garantieActive` passe à `false`, l'encadré disparaît mais le bouton reste. Le H2 du bloc (« … nous travaillons sans être payés. ») reste lui aussi : il promet déjà la garantie.
-10. **Formulaire de l'accueil** : messages de succès et d'erreur passés du « je » au « nous » (règle de la section 3), libellé du dernier champ changé. Le message de validation « Décrivez la tâche en quelques mots. » parle encore de « tâche » (il est commun à tous les formulaires). Le mail que vous recevez dit désormais « Tâche ou service qui prend le plus de temps ».
+10. **Formulaire de l'accueil** : messages de succès et d'erreur passés du « je » au « nous » (règle de la section 3), libellé du dernier champ changé. Le message quand ce champ est vide suit le libellé (« Décrivez le service en quelques mots. »). Le mail que vous recevez dit désormais « Tâche ou service qui prend le plus de temps ».
 11. **Typographie** : une espace insécable est posée au rendu avant ? ! : ; pour qu'aucun signe ne commence une ligne. Les textes ne changent pas.
-12. **Meta description** : celle du brief fait 179 caractères. Google coupe vers 155 à 160 : la fin « Jura, Suisse romande. » risque de ne pas s'afficher. Sans cette fin, elle tient en 157. À vous de choisir.
+12. **Meta description** : celle du brief faisait 179 caractères ; Google coupe vers 155 à 160. Elle est raccourcie à 157 en retirant « Jura, Suisse romande. » (la région reste dans le titre et les balises geo).
 13. **Accueil anglais (/en)** jusqu'à la phase 3 : ses textes actuels dans le nouveau système. Les logos clients sont retirés comme sur l'accueil français, la vidéo de démo garde ses commandes natives (aucune lecture automatique), la ligne de confiance devient un bandeau de faits. L'en-tête anglais a trois liens (Method, Security, Insights) : pas d'« études de cas » tant que l'accueil anglais n'en a pas.
 14. **/pme n'est plus liée** ni dans le menu ni dans le pied de page (le brief ne garde que fiduciaires et administrations, sous « Secteurs réglementés »). La page répond toujours et reste dans le plan du site. Elle recoupe la nouvelle page d'accueil : à décider (la garder, la relier, ou la rediriger vers l'accueil).
 15. **Images de partage** : toutes redessinées dans le nouveau style, pas seulement `og/accueil.jpg`, pour retirer les dégradés.
-16. **Pages intérieures** : leurs textes parlent encore au « je » et de « l'IA locale installée chez vous » (par exemple « Moi, je vous livre les pièces saisies. » sur /fiduciaires). Le brief demande de ne pas les réécrire en phase 2. Même chose pour `public/llms.txt` et le PDF du dossier sécurité (ancienne mise en page). À planifier.
-17. **Contenus devenus inutilisés**, gardés pour la phase 3 : les logos et lignes de références (`CREDIBILITY`, `public/logos/`), l'ancien premier écran français dans `src/content/ia/home.ts`.
+16. **Pages intérieures** : leurs textes parlent encore au « je » et de « l'IA locale installée chez vous » (par exemple « Moi, je vous livre les pièces saisies. » sur /fiduciaires). Le brief demande de ne pas les réécrire en phase 2. Même chose pour le PDF du dossier sécurité (ancienne mise en page) et la partie anglaise de `public/llms.txt`. À planifier.
+17. **Contenus devenus inutilisés**, gardés pour la phase 3 : l'ancien premier écran français dans `src/content/ia/home.ts`. Les références clients (`CREDIBILITY`) et les logos ont été supprimés.
+18. **Pied de page** : « Agents hébergés en Suisse. » au lieu de « Hébergement en Suisse. » (voir 5).
+19. **`public/llms.txt`** reprend les textes de l'accueil, prix de l'audit et garantie compris : si l'un d'eux change, le mettre à jour aussi.
 
-## 5. Points légaux gardés tels quels, et signalés
+## 5. Points légaux
 
-- **Mentions légales** : « Ce site est hébergé par Cloudflare, Inc. ». Le site est hébergé par Vercel Inc. depuis le 20.11.2026. À corriger (texte légal, non modifié).
-- **Ligne du pied de page « Hébergement en Suisse. »** : vrai pour les agents (bloc 10), mais le site lui-même tourne chez Vercel (société américaine, réseau mondial). Un lecteur peut le comprendre comme l'hébergement du site. Proposition : « Agents hébergés en Suisse. »
-- **Mentions légales** : « Les logos des clients cités … sont affichés avec leur accord » : plus aucun logo n'est affiché.
-- **Politique de confidentialité** : elle annonce des en-têtes de protection que le site n'envoie pas (seul HSTS est envoyé). Déjà signalé, non modifié.
+Corrigés le 30.11.2026 :
+
+- **Mentions légales** : hébergeur Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis (adresse relevée sur la page légale de Vercel), au lieu de Cloudflare.
+- **Mentions légales** : la phrase sur les logos des clients affichés avec leur accord est retirée, plus aucun logo n'étant affiché.
+- **Pied de page** : « Agents hébergés en Suisse. » (le site lui-même est servi par Vercel, société américaine).
+- **Politique de confidentialité** : les en-têtes de sécurité qu'elle annonce sont de nouveau envoyés (`vercel.json`).
+
+Gardés tels quels, à trancher par vous :
+
+- **Politique de confidentialité, section 5** : « les documents traités par l'IA restent sur la machine installée dans leurs locaux et ne transitent pas par ce site ni par LX Studio ». La nouvelle offre prévoit aussi un serveur dédié en datacenter suisse : la phrase ne couvre pas ce cas. Le texte juste dépend de qui exploite ce serveur ; je ne l'ai pas inventé.
 - **Consentement du formulaire** : texte inchangé.
 
 ## 6. Annexe B : à confirmer avant la mise en production
 
-1. **Cas 1 à 4, lignes Situation et Résultat.** Un point vérifié dans le projet LX Salon pour le cas 4 : les QR étaient surtout ceux des conseillers et des affiches BMW et MINI ; seules les deux voitures exposées avaient leur propre QR (page du modèle avec un bouton d'essai). Bilan du 25.10 : 58 personnes ont scanné, 6 contacts, 3 essais, aucun scan des QR des conseillers. « Les vendeurs ont la liste des visiteurs » va plus loin que ces chiffres. Proposition à valider, si vous voulez coller aux faits : Intervention « Un code QR sur les affiches et sur les voitures exposées, qui ouvre la fiche du modèle et enregistre le contact du visiteur. » ; Résultat « À la fin du salon, les vendeurs ont la liste des contacts et le véhicule qui intéressait chacun. »
+1. **Cas 1 à 4, lignes Situation et Résultat.** Le cas 4 est corrigé d'après le bilan du salon (projet LX Salon) : les QR étaient surtout ceux des conseillers et des affiches BMW et MINI, seules les deux voitures exposées avaient leur propre QR ; bilan du 25.10 : 58 personnes ont scanné, 6 contacts, 3 essais. Intervention : « Un code QR sur les affiches et sur les voitures exposées, qui ouvre la fiche du modèle et enregistre le contact du visiteur. » Résultat : « À la fin du salon, les vendeurs ont la liste des contacts et le véhicule qui intéressait chacun. » Les cas 1 à 3 restent à relire avec la réalité de chaque client.
 2. **Cas 5** : la liste des fonctions vraiment tenues par des agents chez LX Studio. Votre configuration indique que le serveur de l'agent de prospection (Hermes) est compromis depuis le 07.09 et doit être éteint : s'il ne tourne pas, la phrase « Chaque matin, les messages de prospection … sont prêts » n'est pas vraie aujourd'hui.
 3. **`capaciteMensuelle` et `prochainePlace`.**
 4. **Le texte de la garantie 90 jours**, qui vous engage contractuellement (bloc 9 et FAQ).
@@ -90,7 +108,7 @@ Pour ajouter un visuel : déposer le fichier WebP avec ce nom exact dans `public
 
 - **AXA (41 %)** : la page s'ouvre, communiqué du 09.07.2026. Phrase relevée : « 41% des entreprises citent toujours la pénurie de main-d'œuvre comme leur principal défi ». Échantillon : 336 PME d'au moins cinq personnes, Suisse alémanique et romande (Sotomo, mars 2026). Le texte du site dit « des PME suisses » : c'est l'échantillon de l'étude. La phrase a été lue sur une page tronquée : la relire une fois sur la page.
 - **SECO (plus de 60 %)** : le lien mène à un communiqué du SECO du 31.03.2026 sur un tableau de bord de la charge réglementaire, et non au baromètre lui-même. Phrase relevée : « plus de 60 % des entreprises estimaient subir une charge administrative plutôt élevée ou élevée en 2022 ». Le chiffre et l'année sont justes ; le site écrit « jugent » au présent pour une donnée de 2022 (la source affichée porte bien 2022). Nouvelles données annoncées pour début 2027.
-- **Harvard Business Review (7 fois)** : la page s'ouvre, mais le corps de l'article est réservé aux abonnés. La partie publique ne montre ni le « 7 fois » ni le lieu de l'étude. Le chiffre correspond à ce que l'article est connu pour dire (mars 2011, entreprises qui rappellent dans l'heure contre une heure plus tard), mais il n'est pas vérifiable sur la page liée sans abonnement. À garder (source sérieuse) ou à remplacer par une source accessible.
+- **Harvard Business Review (7 fois)** : le corps de l'article est réservé aux abonnés. Les reprises publiques de l'article (par exemple CustomerThink et SmartCompany) donnent la même chose : sur 1,25 million de demandes reçues par 42 entreprises américaines, celles qui répondaient dans l'heure avaient près de sept fois plus de chances de qualifier la demande que celles qui attendaient une heure de plus. Le chiffre et « étude menée aux États-Unis » tiennent ; la source affichée reste l'article de HBR.
 
 ## 8. Vérifications faites
 
@@ -98,7 +116,8 @@ Sur le build local servi par wrangler (jamais de serveur de développement) :
 
 - `npm run typecheck` : aucune erreur. `npm run lint` : aucune erreur, 13 avertissements du type `react-refresh/only-export-components` (même nature que ceux d'avant).
 - `npm run build` : réussi.
-- 29 pages (liste de `verif/dashes.mjs`) : statut 200, langue, un seul titre, description, canonique, hreflang avec x-default, JSON-LD valide, un seul H1, aucun saut de niveau de titre. Seule remarque : la description de l'accueil (179 caractères, voir 4.12). Accueil : aucun « IA » dans les H1, H2 et H3.
+- 29 pages (liste de `verif/dashes.mjs`) : statut 200, langue, un seul titre, description de 50 à 160 caractères, canonique, hreflang avec x-default, JSON-LD valide, un seul H1, aucun saut de niveau de titre. Accueil : aucun « IA » dans les H1, H2 et H3.
+- Formulaire de diagnostic envoyé vide, sur l'accueil et sur /fiduciaires : un message en français sous chaque champ, celui du dernier champ accordé à son libellé.
 - Tirets longs : 80 fichiers et 29 pages rendues, zéro.
 - Lighthouse mobile 13.5.0 (trois passages) : accueil performance 95, accessibilité 100, bonnes pratiques 100, SEO 100 ; LCP 2,4 s, CLS 0, TBT 0. /fiduciaires : 95, 100, 100, 100.
 - Largeurs 390, 768, 1024 et 1440 : aucun débordement horizontal, aucune erreur de console. Premier écran à 390 × 844 : étiquette, H1, sous-titre et bouton visibles sans défiler.
@@ -109,6 +128,6 @@ Sur le build local servi par wrangler (jamais de serveur de développement) :
 ## 9. Ce qui n'a pas été testé
 
 - **Un vrai téléphone** (Safari iOS, Chrome Android) : seulement l'émulation Chromium. `verif/shots.mjs` et `verif/webkit.mjs` visent encore l'ancien design (classes `ia-*`) et n'ont pas été relancés.
-- **L'envoi réel du formulaire** : la clé `RESEND_API_KEY` manque en production et la prévisualisation n'en a pas ; un envoi y affiche le message d'erreur avec le téléphone et l'e-mail. La validation des champs n'a pas été rejouée dans cette passe.
+- **L'envoi réel du formulaire** : la clé `RESEND_API_KEY` manque en production et la prévisualisation n'en a pas ; un envoi y affiche le message d'erreur avec le téléphone et l'e-mail.
 - **Lighthouse sur la prévisualisation Vercel** (protégée par l'authentification Vercel) : mesures faites sur le build local.
 - **Les visuels réels** : aucun n'est livré, le rendu avec photos n'a pas pu être vu.
