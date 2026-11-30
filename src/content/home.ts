@@ -256,3 +256,30 @@ export const ENGAGEMENT = {
   nextSlot: (when: string) => `Prochaine place : ${when}.`,
   cta: "Réserver un diagnostic de 30 minutes",
 } as const;
+
+/** Bloc 10 : la sécurité. Seul bloc de la home où le mot « IA » apparaît dans le texte courant. */
+export const SECURITE = {
+  num: "07",
+  label: "Sécurité",
+  title: "Vos données restent en Suisse. Chez vous, si vous le voulez.",
+  text: "Chaque entreprise a sa propre IA, isolée des autres. Elle tourne sur votre serveur ou dans un datacenter suisse, selon votre taille et vos obligations. Aucun dossier n'est envoyé à un service en ligne grand public.",
+  rows: [
+    {
+      title: "Sur site",
+      text: "Une machine dans vos locaux. Rien ne sort du bâtiment. C'est la configuration des métiers soumis au secret professionnel.",
+    },
+    {
+      title: "Datacenter suisse",
+      text: "Un serveur dédié, hébergé en Suisse, pour les entreprises qui ne veulent pas de matériel chez elles.",
+    },
+    {
+      title: "Conçu pour la nLPD",
+      text: "Les mesures sont détaillées dans le dossier sécurité.",
+    },
+  ],
+  link: { label: "Lire le dossier sécurité →", to: "/securite" },
+  visual: {
+    file: "securite.webp",
+    alt: "Un petit boîtier informatique posé sur une étagère en bois dans un bureau, un câble réseau branché.",
+  },
+} as const;

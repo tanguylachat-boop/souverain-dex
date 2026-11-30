@@ -456,3 +456,31 @@ details[open] > .lx-case-summary::after {
     padding: 40px;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Bloc 10 : sécurité
+ * ------------------------------------------------------------------------ */
+.lx-security {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 32px;
+  margin-top: 32px;
+}
+.lx-security > * {
+  grid-column: 1 / -1;
+}
+.lx-after-rows {
+  margin: 32px 0 0;
+}
+@media (min-width: 1024px) {
+  .lx-security {
+    margin-top: 40px;
+  }
+  .lx-security-text {
+    grid-column: 1 / span 7;
+  }
+  .lx-security-visual {
+    grid-column: 9 / span 4;
+  }
+}

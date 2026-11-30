@@ -8,6 +8,7 @@ import { Cas } from "./Cas";
 import { Chiffres } from "./Chiffres";
 import { Methode } from "./Methode";
 import { Engagement } from "./Engagement";
+import { Securite } from "./Securite";
 
 /** La page d'accueil en français, bloc par bloc (brief de refonte 2027, section 6). */
 export function HomePage() {
@@ -22,6 +23,7 @@ export function HomePage() {
       <Chiffres />
       <Methode />
       <Engagement />
+      <Securite />
     </IaPage>
   );
 }
