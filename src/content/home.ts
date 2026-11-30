@@ -33,3 +33,11 @@ export const HERO = {
     alt: "Le bureau d'une PME suisse tôt le matin, vide et rangé, une lampe allumée, l'atelier visible derrière une vitre.",
   },
 } as const;
+
+/** Bloc 2 : le bandeau de faits. */
+export const FAITS = [
+  "Audit avant toute installation",
+  "Résultats contrôlés chaque mois",
+  "Données hébergées en Suisse",
+  "Code et documentation remis au client",
+] as const;
