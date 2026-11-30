@@ -195,3 +195,37 @@ export const CHIFFRES = {
     },
   ],
 } as const;
+
+/** Bloc 8 : la méthode, quatre étapes et le prix de l'audit. */
+export const METHODE = {
+  num: "05",
+  label: "La méthode",
+  title: "On mesure avant d'installer. On contrôle après.",
+  steps: [
+    {
+      title: "Diagnostic",
+      text: "30 minutes, offert. On identifie les services où vous perdez le plus.",
+    },
+    {
+      title: "Audit",
+      text: "On passe vos process au crible et on chiffre ce que chaque agent rapporte. Vous recevez un rapport, que vous signiez ensuite ou non.",
+    },
+    {
+      title: "Installation et formation",
+      text: "Les agents sont branchés sur vos outils : Bexio, messagerie, agenda, dossiers. Votre équipe est formée sur ses propres cas.",
+    },
+    {
+      title: "Contrôle mensuel",
+      text: "Chaque mois, un rapport compare les résultats à la mesure de départ.",
+    },
+  ],
+  prices: {
+    caption: "Prix de l'audit selon la taille de l'entreprise",
+    head: ["Taille de l'entreprise", "Audit"],
+    rows: [
+      ["Jusqu'à 10 personnes", "CHF 1'500"],
+      ["De 11 à 50 personnes", "CHF 3'500"],
+      ["Plus de 50 personnes", "CHF 7'500"],
+    ],
+  },
+} as const;

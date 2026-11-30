@@ -327,3 +327,73 @@ details[open] > .lx-case-summary::after {
     margin-top: 64px;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Bloc 8 : la méthode et le prix de l'audit
+ * ------------------------------------------------------------------------ */
+.lx-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--gouttiere);
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lx-steps > li {
+  padding-block: 24px;
+  border-top: 1px solid var(--filet);
+}
+.lx-steps > li::before {
+  content: attr(data-num);
+  content: attr(data-num) / "";
+  display: block;
+  margin-bottom: 16px;
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--signal);
+}
+.lx-steps p {
+  margin: 12px 0 0;
+}
+
+.lx-table {
+  width: 100%;
+  max-width: var(--mesure);
+  margin-top: 48px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.lx-table th,
+.lx-table td {
+  padding: 16px 24px 16px 0;
+  border-bottom: 1px solid var(--filet);
+  vertical-align: top;
+  font-weight: 400;
+}
+.lx-table thead th {
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+.lx-table td {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .lx-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 64px;
+  }
+  .lx-steps > li {
+    padding-block: 28px 0;
+  }
+  .lx-table {
+    margin-top: 80px;
+  }
+}
