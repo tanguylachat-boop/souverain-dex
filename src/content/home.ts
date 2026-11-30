@@ -229,3 +229,30 @@ export const METHODE = {
     ],
   },
 } as const;
+
+/** Bloc 9 : l'offre et la garantie, section sombre. */
+export const ENGAGEMENT = {
+  num: "06",
+  label: "L'engagement",
+  title: "Si ça ne rapporte pas plus que ça ne coûte, nous travaillons sans être payés.",
+  includedTitle: "Ce qui est compris",
+  included: [
+    "L'audit complet de vos process",
+    "Un agent par service, configuré sur vos procédures",
+    "La mémoire d'entreprise : vos documents, modèles et historiques, triés et structurés",
+    "Le branchement sur vos outils existants",
+    "La formation de votre équipe",
+    "Un rapport de résultats chaque mois",
+    "L'hébergement en Suisse, chez vous ou en datacenter suisse",
+    "Le code et la documentation, qui vous appartiennent",
+  ],
+  guarantee: {
+    title: "Garantie 90 jours",
+    text: "Si, 90 jours après la mise en service, le système ne vous a pas rapporté plus qu'il ne vous a coûté, nous suspendons le mensuel et continuons à travailler jusqu'à ce que ce soit le cas. Le calcul se fait sur les chiffres de l'audit.",
+  },
+  /** La ligne de capacité : chaque phrase n'apparaît que si sa valeur est renseignée dans `home`. */
+  capacity: (count: number) =>
+    `Nous installons ${count} ${count === 1 ? "entreprise" : "entreprises"} par mois.`,
+  nextSlot: (when: string) => `Prochaine place : ${when}.`,
+  cta: "Réserver un diagnostic de 30 minutes",
+} as const;

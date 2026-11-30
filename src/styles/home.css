@@ -397,3 +397,62 @@ details[open] > .lx-case-summary::after {
     margin-top: 80px;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Bloc 9 : l'offre et la garantie (section sombre)
+ * ------------------------------------------------------------------------ */
+.lx-offer {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 48px;
+  margin-top: 48px;
+}
+.lx-offer > * {
+  grid-column: 1 / -1;
+}
+.lx-offer-list ul {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-offer-list li {
+  padding-block: 14px;
+  border-top: 1px solid var(--filet);
+}
+.lx-offer-box {
+  align-self: start;
+  padding: 32px 24px;
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+}
+.lx-offer-box p {
+  margin: 16px 0 0;
+}
+.lx-offer-box .lx-btn,
+.lx-offer-side .lx-btn {
+  margin-top: 28px;
+}
+.lx-offer-capacity {
+  margin: 20px 0 0;
+  font-weight: 500;
+}
+.lx-offer-side {
+  align-self: start;
+}
+@media (min-width: 1024px) {
+  .lx-offer {
+    margin-top: 64px;
+  }
+  .lx-offer-list {
+    grid-column: 1 / span 6;
+  }
+  .lx-offer-box,
+  .lx-offer-side {
+    grid-column: 8 / span 5;
+  }
+  .lx-offer-box {
+    padding: 40px;
+  }
+}
