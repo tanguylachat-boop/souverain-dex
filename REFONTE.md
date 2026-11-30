@@ -1,0 +1,114 @@
+# Refonte 2027 de lxstudio.ch
+
+Branche `refonte-2027`. La production (lxstudio.ch) ne bouge pas tant que la PR n'est pas fusionnée. L'adresse de la prévisualisation Vercel est dans la PR.
+
+Le brief appliqué est celui du 30.11.2026 (« Brief Claude Code : refonte de lxstudio.ch »).
+
+## 1. Ce qui est fait
+
+### Phase 1 : système de design, en-tête, pied de page, accueil
+
+- **Jetons** dans un seul fichier : `src/styles/tokens.css` (encre, papier, blanc, gris, filet, signal, plus `#1A2147` pour le survol du bouton principal), tailles de texte, grille de 12 colonnes, espacements, rayon, bouton, apparition.
+- **Polices** auto-hébergées : Source Serif 4 (400, 600) et Inter (400, 500), sous-ensemble latin, licence OFL dans `public/fonts/`. Chiffres tabulaires activés.
+- **Une seule animation** : apparition au défilement (opacité, 12px, 400ms, une fois), coupée par `prefers-reduced-motion`.
+- **En-tête** fixe 72px, menu plein écran sur fond encre en mobile, **pied de page** encre avec le nom centré, quatre colonnes et la ligne « LX Studio, Bassecourt, Jura. Hébergement en Suisse. ».
+- **Accueil** : les 13 blocs, un commit par bloc (`git log --oneline` : `feat(home): block 1` à `block 13`). Textes du brief, sans reformulation. Contenu et valeurs variables dans `src/content/home.ts`, composants dans `src/components/ia/home/`.
+- **Référencement** : titre et description du brief, Open Graph et Twitter, nouvelle `og/accueil.jpg` (fond encre, H1 en Source Serif 4 papier, « LX Studio » en bas à gauche), canonique, hreflang, balises geo et locales `fr_CH` / `en_GB` gardées. Données structurées : `FAQPage` tiré du bloc 12 et `ProfessionalService` (adresse, téléphone, zone desservie) avec la nouvelle description. Un seul H1, aucun saut de niveau de titre.
+
+### Phase 2 : le même système sur les autres pages
+
+`/fiduciaires`, `/administrations`, `/pme`, `/securite`, `/ressources` et ses articles, pages légales, 404, écran d'erreur, et les pages anglaises. Leurs textes ne changent pas.
+
+Retiré du site : la nappe animée (WebGL), la machine animée du premier écran, les icônes dessinées, les titres révélés mot à mot, la parallaxe, les boutons magnétiques, le bouton de retour en haut et l'ancienne feuille de style (2 982 lignes). Le CSS livré passe de 11 Ko à 6,7 Ko compressés.
+
+### Phase 3 : pas commencée
+
+La version `/en` de la nouvelle page d'accueil attend la validation du français, comme le prévoit le brief.
+
+## 2. Valeurs encore à `null` (src/content/home.ts)
+
+| Variable | Valeur | Effet sur la page |
+|---|---|---|
+| `capaciteMensuelle` | `null` | La phrase « Nous installons … entreprises par mois. » est masquée |
+| `prochainePlace` | `null` | La phrase « Prochaine place : … » est masquée |
+| `garantieActive` | `true` | L'encadré « Garantie 90 jours » et la question FAQ « Et si ça ne marche pas chez nous ? » sont affichés |
+| `photoFondateur` | `false` | Le bloc 11 affiche le texte seul sur 8 colonnes |
+
+## 3. Visuels manquants (public/visuels/)
+
+Aucun des sept visuels n'est livré :
+
+| Fichier | Ratio | Où | En attendant |
+|---|---|---|---|
+| `hero.webp` | 4:5 | Bloc 1, à droite (sous le texte en mobile) | Bloc encre |
+| `cas-sanitaire.webp` | 3:2 | Cas 1 | Bloc encre |
+| `cas-techniciens.webp` | 3:2 | Cas 2 | Bloc encre |
+| `cas-boissons.webp` | 3:2 | Cas 3 (visible une fois le cas ouvert) | Bloc encre |
+| `cas-automobile.webp` | 3:2 | Cas 4 (visible une fois le cas ouvert) | Bloc encre |
+| `securite.webp` | 3:2 | Bloc 10, à droite du texte | Bloc encre |
+| `fondateur.webp` | 4:5 | Bloc 11 | Rien (texte seul) |
+
+Pour ajouter un visuel : déposer le fichier WebP avec ce nom exact dans `public/visuels/`, pousser. La liste des fichiers est lue au build (`vite.config.ts`). Pour la photo du fondateur, passer aussi `photoFondateur` à `true`. Les textes `alt` sont écrits d'après les descriptions de l'annexe A : les relire quand les vraies photos arrivent (`src/content/home.ts`).
+
+## 4. Écarts par rapport au brief, et pourquoi
+
+1. **En-tête mobile.** Le brief dit « nom à gauche, bouton à droite ». À 390px, le nom, le bouton principal et un bouton de menu demandent environ 380px pour 342px disponibles. Sous 600px, le bouton de droite est donc « Menu » ; le bouton principal est dans le menu plein écran et dans le premier écran. Dès 600px, le bouton principal est à côté de « Menu ». Dès 1024px, l'en-tête complet.
+2. **Le bouton de l'en-tête ouvre cal.com**, comme le bouton du premier écran (avant : le formulaire `#diagnostic`).
+3. **Marge intérieure des boutons à 16px sous 480px** (brief : 28px), pour que « Réserver un diagnostic de 30 minutes » tienne sur une ligne à 390px.
+4. **Numéros de section dessinés par la feuille de style**, non lus par les lecteurs d'écran : le brief les dit décoratifs. Le rouge `--signal` sur `--encre` (bloc 9) n'atteint que 3,9:1, sous le seuil AA de 4,5:1 pour un texte de 13px ; comme décoration, il en est exempté. Sur le papier, 4,56:1.
+5. **Bordure des champs de formulaire en `--gris`** et non en `--filet` : le filet sur blanc fait 1,4:1, trop pâle pour délimiter un champ (WCAG 1.4.11 demande 3:1). Une erreur se lit dans son texte et dans une bordure encre de 2px, sans rouge (`--signal` est réservé à ses trois usages).
+6. **Placement des visuels**, que le brief ne précise pas : chaque visuel de cas à droite de son cas (colonnes 9 à 12), à l'intérieur du `<details>` pour les cas 3 et 4 ; le visuel sécurité à droite du texte du bloc 10. Sur tablette, le visuel du premier écran est limité à 560px de large.
+7. **Étiquette en guise de titre** pour les blocs sans H2 (08 fondateur, 09 questions fréquentes), pour garder une hiérarchie de titres sans saut.
+8. **Étapes du bloc 8** : titres en H3 sans le point final (« Diagnostic » au lieu de « Diagnostic. »).
+9. **Bloc 9** : « Ce qui est compris » est un H3. Si `garantieActive` passe à `false`, l'encadré disparaît mais le bouton reste. Le H2 du bloc (« … nous travaillons sans être payés. ») reste lui aussi : il promet déjà la garantie.
+10. **Formulaire de l'accueil** : messages de succès et d'erreur passés du « je » au « nous » (règle de la section 3), libellé du dernier champ changé. Le message de validation « Décrivez la tâche en quelques mots. » parle encore de « tâche » (il est commun à tous les formulaires). Le mail que vous recevez dit désormais « Tâche ou service qui prend le plus de temps ».
+11. **Typographie** : une espace insécable est posée au rendu avant ? ! : ; pour qu'aucun signe ne commence une ligne. Les textes ne changent pas.
+12. **Meta description** : celle du brief fait 179 caractères. Google coupe vers 155 à 160 : la fin « Jura, Suisse romande. » risque de ne pas s'afficher. Sans cette fin, elle tient en 157. À vous de choisir.
+13. **Accueil anglais (/en)** jusqu'à la phase 3 : ses textes actuels dans le nouveau système. Les logos clients sont retirés comme sur l'accueil français, la vidéo de démo garde ses commandes natives (aucune lecture automatique), la ligne de confiance devient un bandeau de faits. L'en-tête anglais a trois liens (Method, Security, Insights) : pas d'« études de cas » tant que l'accueil anglais n'en a pas.
+14. **/pme n'est plus liée** ni dans le menu ni dans le pied de page (le brief ne garde que fiduciaires et administrations, sous « Secteurs réglementés »). La page répond toujours et reste dans le plan du site. Elle recoupe la nouvelle page d'accueil : à décider (la garder, la relier, ou la rediriger vers l'accueil).
+15. **Images de partage** : toutes redessinées dans le nouveau style, pas seulement `og/accueil.jpg`, pour retirer les dégradés.
+16. **Pages intérieures** : leurs textes parlent encore au « je » et de « l'IA locale installée chez vous » (par exemple « Moi, je vous livre les pièces saisies. » sur /fiduciaires). Le brief demande de ne pas les réécrire en phase 2. Même chose pour `public/llms.txt` et le PDF du dossier sécurité (ancienne mise en page). À planifier.
+17. **Contenus devenus inutilisés**, gardés pour la phase 3 : les logos et lignes de références (`CREDIBILITY`, `public/logos/`), l'ancien premier écran français dans `src/content/ia/home.ts`.
+
+## 5. Points légaux gardés tels quels, et signalés
+
+- **Mentions légales** : « Ce site est hébergé par Cloudflare, Inc. ». Le site est hébergé par Vercel Inc. depuis le 20.11.2026. À corriger (texte légal, non modifié).
+- **Ligne du pied de page « Hébergement en Suisse. »** : vrai pour les agents (bloc 10), mais le site lui-même tourne chez Vercel (société américaine, réseau mondial). Un lecteur peut le comprendre comme l'hébergement du site. Proposition : « Agents hébergés en Suisse. »
+- **Mentions légales** : « Les logos des clients cités … sont affichés avec leur accord » : plus aucun logo n'est affiché.
+- **Politique de confidentialité** : elle annonce des en-têtes de protection que le site n'envoie pas (seul HSTS est envoyé). Déjà signalé, non modifié.
+- **Consentement du formulaire** : texte inchangé.
+
+## 6. Annexe B : à confirmer avant la mise en production
+
+1. **Cas 1 à 4, lignes Situation et Résultat.** Un point vérifié dans le projet LX Salon pour le cas 4 : les QR étaient surtout ceux des conseillers et des affiches BMW et MINI ; seules les deux voitures exposées avaient leur propre QR (page du modèle avec un bouton d'essai). Bilan du 25.10 : 58 personnes ont scanné, 6 contacts, 3 essais, aucun scan des QR des conseillers. « Les vendeurs ont la liste des visiteurs » va plus loin que ces chiffres. Proposition à valider, si vous voulez coller aux faits : Intervention « Un code QR sur les affiches et sur les voitures exposées, qui ouvre la fiche du modèle et enregistre le contact du visiteur. » ; Résultat « À la fin du salon, les vendeurs ont la liste des contacts et le véhicule qui intéressait chacun. »
+2. **Cas 5** : la liste des fonctions vraiment tenues par des agents chez LX Studio. Votre configuration indique que le serveur de l'agent de prospection (Hermes) est compromis depuis le 07.09 et doit être éteint : s'il ne tourne pas, la phrase « Chaque matin, les messages de prospection … sont prêts » n'est pas vraie aujourd'hui.
+3. **`capaciteMensuelle` et `prochainePlace`.**
+4. **Le texte de la garantie 90 jours**, qui vous engage contractuellement (bloc 9 et FAQ).
+5. **L'affichage public des prix de l'audit** (CHF 1'500, 3'500, 7'500), dans le bloc 8 et dans la FAQ.
+
+## 7. Bloc 7 : sources vérifiées le 30.11.2026
+
+- **AXA (41 %)** : la page s'ouvre, communiqué du 09.07.2026. Phrase relevée : « 41% des entreprises citent toujours la pénurie de main-d'œuvre comme leur principal défi ». Échantillon : 336 PME d'au moins cinq personnes, Suisse alémanique et romande (Sotomo, mars 2026). Le texte du site dit « des PME suisses » : c'est l'échantillon de l'étude. La phrase a été lue sur une page tronquée : la relire une fois sur la page.
+- **SECO (plus de 60 %)** : le lien mène à un communiqué du SECO du 31.03.2026 sur un tableau de bord de la charge réglementaire, et non au baromètre lui-même. Phrase relevée : « plus de 60 % des entreprises estimaient subir une charge administrative plutôt élevée ou élevée en 2022 ». Le chiffre et l'année sont justes ; le site écrit « jugent » au présent pour une donnée de 2022 (la source affichée porte bien 2022). Nouvelles données annoncées pour début 2027.
+- **Harvard Business Review (7 fois)** : la page s'ouvre, mais le corps de l'article est réservé aux abonnés. La partie publique ne montre ni le « 7 fois » ni le lieu de l'étude. Le chiffre correspond à ce que l'article est connu pour dire (mars 2011, entreprises qui rappellent dans l'heure contre une heure plus tard), mais il n'est pas vérifiable sur la page liée sans abonnement. À garder (source sérieuse) ou à remplacer par une source accessible.
+
+## 8. Vérifications faites
+
+Sur le build local servi par wrangler (jamais de serveur de développement) :
+
+- `npm run typecheck` : aucune erreur. `npm run lint` : aucune erreur, 13 avertissements du type `react-refresh/only-export-components` (même nature que ceux d'avant).
+- `npm run build` : réussi.
+- 29 pages (liste de `verif/dashes.mjs`) : statut 200, langue, un seul titre, description, canonique, hreflang avec x-default, JSON-LD valide, un seul H1, aucun saut de niveau de titre. Seule remarque : la description de l'accueil (179 caractères, voir 4.12). Accueil : aucun « IA » dans les H1, H2 et H3.
+- Tirets longs : 80 fichiers et 29 pages rendues, zéro.
+- Lighthouse mobile 13.5.0 (trois passages) : accueil performance 95, accessibilité 100, bonnes pratiques 100, SEO 100 ; LCP 2,4 s, CLS 0, TBT 0. /fiduciaires : 95, 100, 100, 100.
+- Largeurs 390, 768, 1024 et 1440 : aucun débordement horizontal, aucune erreur de console. Premier écran à 390 × 844 : étiquette, H1, sous-titre et bouton visibles sans défiler.
+- Clavier : lien d'évitement en premier, menu mobile (focus dans le menu, boucle, Échap, retour du focus sur « Menu »), ancres arrêtées sous l'en-tête fixe, `<details>` natifs, contour de focus de 2px.
+- Mouvement réduit : aucun élément masqué.
+- Couleurs calculées sur toute l'accueil : uniquement les jetons (papier, encre, blanc, gris, filet, transparent) ; aucune ombre, aucun dégradé, aucune image de fond, aucun flou.
+
+## 9. Ce qui n'a pas été testé
+
+- **Un vrai téléphone** (Safari iOS, Chrome Android) : seulement l'émulation Chromium. `verif/shots.mjs` et `verif/webkit.mjs` visent encore l'ancien design (classes `ia-*`) et n'ont pas été relancés.
+- **L'envoi réel du formulaire** : la clé `RESEND_API_KEY` manque en production et la prévisualisation n'en a pas ; un envoi y affiche le message d'erreur avec le téléphone et l'e-mail. La validation des champs n'a pas été rejouée dans cette passe.
+- **Lighthouse sur la prévisualisation Vercel** (protégée par l'authentification Vercel) : mesures faites sur le build local.
+- **Les visuels réels** : aucun n'est livré, le rendu avec photos n'a pas pu être vu.
