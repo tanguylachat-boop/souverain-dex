@@ -23,13 +23,16 @@ export const home: {
 
 /**
  * Les balises de la page (brief, section 7). La règle « pas d'IA dans les
- * titres » ne vaut pas pour les balises meta, qui portent les mots-clés.
+ * titres » ne vaut pas pour les balises meta, qui portent les mots-clés. La
+ * description du brief finissait par « Jura, Suisse romande. » (179
+ * caractères) : raccourcie à 157 pour ne pas être coupée par Google ; la
+ * région reste dans le titre et dans les balises geo.
  */
 export const SEO = {
   path: "/",
   title: "Agents IA pour PME en Suisse romande, hébergés en Suisse | LX Studio",
   description:
-    "LX Studio installe dans chaque service de votre PME des agents IA qui prospectent, répondent, préparent les offres et facturent. Données hébergées en Suisse. Jura, Suisse romande.",
+    "LX Studio installe dans chaque service de votre PME des agents IA qui prospectent, répondent, préparent les offres et facturent. Données hébergées en Suisse.",
 } as const;
 
 /** Bloc 1 : le premier écran. */
@@ -151,10 +154,12 @@ export const CAS = {
       title: "Chaque visiteur du stand devient un contact exploitable.",
       situation:
         "Sur un salon, les contacts étaient notés à la main et une partie se perdait avant le suivi.",
+      // Corrigé le 30.11.2026 d'après le bilan du salon (projet LX Salon) : les QR étaient
+      // sur les affiches et sur les voitures exposées, et le résultat se compte en contacts.
       intervention:
-        "Un code QR par véhicule, qui ouvre la fiche du modèle et enregistre le contact du visiteur.",
+        "Un code QR sur les affiches et sur les voitures exposées, qui ouvre la fiche du modèle et enregistre le contact du visiteur.",
       resultat:
-        "À la fin du salon, les vendeurs ont la liste des visiteurs et le véhicule qui intéressait chacun.",
+        "À la fin du salon, les vendeurs ont la liste des contacts et le véhicule qui intéressait chacun.",
       visual: {
         file: "cas-automobile.webp",
         alt: "Un stand automobile sur un salon régional, une voiture de profil sur une moquette sombre.",
@@ -178,8 +183,10 @@ export const CAS = {
 /**
  * Bloc 7 : trois chiffres et leurs sources, rien d'autre. Vérifiés le
  * 30.11.2026 : AXA (communiqué du 09.07.2026, 41 %) et SECO (communiqué du
- * 31.03.2026, plus de 60 % en 2022) sont lisibles sur la page liée ; le
- * corps de l'article HBR est réservé aux abonnés (voir REFONTE.md).
+ * 31.03.2026, plus de 60 % en 2022) sur la page liée ; HBR (mars 2011,
+ * « nearly seven times as likely to qualify the lead », 42 entreprises
+ * américaines) par des reprises publiques, l'article étant réservé aux
+ * abonnés (voir REFONTE.md).
  */
 export const CHIFFRES = {
   num: "04",
@@ -375,5 +382,6 @@ export const DIAGNOSTIC = {
       "Nous vous répondons sous un jour ouvré. Pour aller plus vite, vous pouvez réserver directement un créneau de 30 minutes.",
     error:
       "L'envoi n'a pas abouti. Écrivez-nous directement à contact@lxstudio.ch ou appelez le 078 703 88 00.",
+    taskError: "Décrivez le service en quelques mots.",
   },
 } as const;

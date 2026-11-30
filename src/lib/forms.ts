@@ -18,7 +18,14 @@ export function diagnosticSchema(m: FormMessages, sizes: ReadonlyArray<string>) 
     company: trimmed(160).min(2, m.company),
     email: trimmed(200).email(m.email),
     phone: trimmed(40).min(6, m.phone),
-    size: trimmed(40).refine((v) => sizes.includes(v), { message: m.size }),
+    // L'option « Choisir » est désactivée : tant qu'aucune taille n'est
+    // choisie, le navigateur n'envoie pas le champ. Sans `required_error`,
+    // zod répondait « Required », en anglais.
+    size: z
+      .string({ required_error: m.size })
+      .trim()
+      .max(40)
+      .refine((v) => sizes.includes(v), { message: m.size }),
     task: trimmed(2000).min(10, m.task),
     consent: z.literal(true, { errorMap: () => ({ message: m.consent }) }),
     website: z.string().max(0).optional(),

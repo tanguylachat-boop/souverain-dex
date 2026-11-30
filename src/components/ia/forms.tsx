@@ -92,6 +92,8 @@ function Honeypot({ id }: { id: string }) {
  * ------------------------------------------------------------------------ */
 export type ContactFormText = {
   taskLabel?: string;
+  /** Le message quand le dernier champ est vide, accordé à son libellé. */
+  taskError?: string;
   successText?: string;
   error?: string;
 };
@@ -112,7 +114,8 @@ export function ContactForm({ text = {} }: { text?: ContactFormText }) {
         import("@/lib/forms"),
         import("@/lib/contact"),
       ]);
-      const parsed = diagnosticSchema(ui.formErrors, FORM.sizes).safeParse(input);
+      const messages = { ...ui.formErrors, task: text.taskError ?? ui.formErrors.task };
+      const parsed = diagnosticSchema(messages, FORM.sizes).safeParse(input);
       if (!parsed.success) {
         setErrors(fieldErrors(parsed.error));
         setStatus("idle");
