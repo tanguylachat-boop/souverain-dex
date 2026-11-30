@@ -44,7 +44,7 @@ export const HERO = {
   secondary: "Voir les études de cas →",
   visual: {
     file: "hero.webp",
-    alt: "Le bureau d'une PME suisse tôt le matin, vide et rangé, une lampe allumée, l'atelier visible derrière une vitre.",
+    alt: "Depuis le bureau en mezzanine d'une PME suisse, un atelier de mécanique de précision dans la lumière du matin, les collines du Jura derrière les baies vitrées.",
   },
 } as const;
 
@@ -121,7 +121,7 @@ export const CAS = {
         "Une demande reçue devient une intervention planifiée et une facture prête, sans qu'une ligne soit recopiée.",
       visual: {
         file: "cas-sanitaire.webp",
-        alt: "Un fourgon d'artisan garé devant un immeuble locatif, les portes arrière ouvertes sur de l'outillage rangé.",
+        alt: "Une chaufferie neuve, avec son ballon d'eau chaude et ses tuyaux en cuivre et en inox alignés sous une fenêtre en bandeau.",
       },
     },
     {
@@ -135,7 +135,7 @@ export const CAS = {
         "Le technicien clôt son intervention sur place, et le bureau a le rapport et la facture sans attendre son retour.",
       visual: {
         file: "cas-techniciens.webp",
-        alt: "Un technicien vu de dos, un téléphone en main, devant la chaudière d'une chaufferie.",
+        alt: "Un installateur, téléphone en main, dans une salle de bain haut de gamme qu'il vient de terminer, sa caisse à outils posée sur une bâche.",
       },
     },
     {
@@ -298,7 +298,7 @@ export const SECURITE = {
   link: { label: "Lire le dossier sécurité →", to: "/securite" },
   visual: {
     file: "securite.webp",
-    alt: "Un petit boîtier informatique posé sur une étagère en bois dans un bureau, un câble réseau branché.",
+    alt: "Un serveur et un commutateur réseau rangés dans un meuble en chêne, dans un bureau qui donne sur les Alpes et un lac.",
   },
 } as const;
 

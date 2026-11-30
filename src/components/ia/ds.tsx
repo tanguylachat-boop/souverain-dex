@@ -103,23 +103,22 @@ export const VISUAL_SIZES = {
 /**
  * Un visuel de public/visuels. Tant que le fichier manque, un bloc encre aux
  * bonnes proportions tient sa place (brief, section 4) ; il est décoratif et
- * masqué aux lecteurs d'écran. Chargement différé sauf `eager` (le hero). Pas
- * de priorité haute : l'élément le plus grand du premier écran mobile est le
- * titre, et l'image lui prendrait de la bande passante (mesuré au Lighthouse).
+ * masqué aux lecteurs d'écran. Toujours en chargement différé, hero compris :
+ * en mobile il est sous le pli et le plus grand élément du premier écran est
+ * le titre, que l'image ralentissait (Lighthouse mobile 94-95 chargé tout de
+ * suite, 95 stable en différé ; desktop 100, LCP 0,6 s).
  */
 export function Visual({
   file,
   alt,
   ratio,
   sizes = VISUAL_SIZES.side,
-  eager = false,
   className = "",
 }: {
   file: string;
   alt: string;
   ratio: "4x5" | "3x2";
   sizes?: string;
-  eager?: boolean;
   className?: string;
 }) {
   const present = hasVisual(file);
@@ -141,7 +140,7 @@ export function Visual({
           alt={alt}
           width={full}
           height={ratio === "4x5" ? (full * 5) / 4 : (full * 2) / 3}
-          loading={eager ? "eager" : "lazy"}
+          loading="lazy"
           decoding="async"
         />
       ) : null}

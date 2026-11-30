@@ -35,7 +35,6 @@ export function Hero() {
           alt={HERO.visual.alt}
           ratio="4x5"
           sizes={VISUAL_SIZES.hero}
-          eager
         />
       </div>
     </section>
