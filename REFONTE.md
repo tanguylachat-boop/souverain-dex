@@ -30,6 +30,7 @@ Retiré du site : la nappe animée (WebGL), la machine animée du premier écran
 - Meta description raccourcie à 157 caractères (fin « Jura, Suisse romande. » retirée, la région reste dans le titre).
 - Formulaire : le message d'erreur du dernier champ suit son libellé sur l'accueil (« Décrivez le service en quelques mots. ») ; le champ « Nombre de collaborateurs » vide affichait « Required » en anglais sur toutes les pages (bug antérieur), il affiche maintenant « Choisissez une taille d'équipe. ».
 - `public/llms.txt` (le résumé lu par les assistants IA) : aligné sur la nouvelle page d'accueil, clients non nommés. Les noms et logos des clients sont retirés du site et du code envoyé au navigateur (`CREDIBILITY`, `public/logos/`).
+- Visuels : les six visuels de l'annexe A sont en place (voir 3). Seule la photo du fondateur manque.
 
 ### Phase 3 : pas commencée
 
@@ -44,21 +45,25 @@ La version `/en` de la nouvelle page d'accueil attend la validation du français
 | `garantieActive` | `true` | L'encadré « Garantie 90 jours » et la question FAQ « Et si ça ne marche pas chez nous ? » sont affichés |
 | `photoFondateur` | `false` | Le bloc 11 affiche le texte seul sur 8 colonnes |
 
-## 3. Visuels manquants (public/visuels/)
+## 3. Visuels (public/visuels/)
 
-Aucun des sept visuels n'est livré :
-
-| Fichier | Ratio | Où | En attendant |
+| Fichier | Ratio | Où | État |
 |---|---|---|---|
-| `hero.webp` | 4:5 | Bloc 1, à droite (sous le texte en mobile) | Bloc encre |
-| `cas-sanitaire.webp` | 3:2 | Cas 1 | Bloc encre |
-| `cas-techniciens.webp` | 3:2 | Cas 2 | Bloc encre |
-| `cas-boissons.webp` | 3:2 | Cas 3 (visible une fois le cas ouvert) | Bloc encre |
-| `cas-automobile.webp` | 3:2 | Cas 4 (visible une fois le cas ouvert) | Bloc encre |
-| `securite.webp` | 3:2 | Bloc 10, à droite du texte | Bloc encre |
-| `fondateur.webp` | 4:5 | Bloc 11 | Rien (texte seul) |
+| `hero.webp` | 4:5 | Bloc 1, à droite (sous le texte en mobile) | Livré le 30.11.2026 |
+| `cas-sanitaire.webp` | 3:2 | Cas 1 | Livré |
+| `cas-techniciens.webp` | 3:2 | Cas 2 | Livré |
+| `cas-boissons.webp` | 3:2 | Cas 3 (visible une fois le cas ouvert) | Livré |
+| `cas-automobile.webp` | 3:2 | Cas 4 (visible une fois le cas ouvert) | Livré |
+| `securite.webp` | 3:2 | Bloc 10, à droite du texte | Livré |
+| `fondateur.webp` | 4:5 | Bloc 11 | Manquant : texte seul tant qu'il n'y a pas de vraie photo |
 
-Pour ajouter un visuel : déposer le fichier WebP avec ce nom exact dans `public/visuels/`, pousser. La liste des fichiers est lue au build (`vite.config.ts`). Pour la photo du fondateur, passer aussi `photoFondateur` à `true`. Les textes `alt` sont écrits d'après les descriptions de l'annexe A : les relire quand les vraies photos arrivent (`src/content/home.ts`).
+**Comment les six visuels ont été faits.** Ce sont des images générées, pas des photos : ni banque d'images, ni photos des clients. Chaque image suit la description de l'annexe A et son style commun (lumière de fenêtre, palette froide et désaturée, aucun visage reconnaissable, aucun texte lisible, aucun écran allumé, rien de futuriste), traduits en anglais pour le modèle. L'annexe A prévoyait Higgsfield, mais le compte avait 0 crédit : elles ont été générées avec la génération d'images de Figma (modèle GPT Image 2.5), sur les crédits IA inclus dans le compte Figma. Les originaux sont dans le fichier Figma « LX Studio visuels site 2027 » (brouillons).
+
+Retouches : un petit point en forme de logo effacé sur le capot du portable (hero) ; saturation ramenée à 85 % sur les six pour en faire une série. Restent, illisibles à la taille affichée : des pseudo-chiffres sur le manomètre (cas 2) et des tampons sur les palettes (cas 3). La plaque du fourgon (cas 1) est vierge mais porte une bande bleue de plaque européenne. La voiture (cas 4) n'a aucun logo, mais sa silhouette rappelle une berline allemande.
+
+**Deux fichiers par visuel.** `nom.webp` en plein format (1024 px de large en 4:5, 1536 px en 3:2) et `nom-640.webp` (4:5) ou `nom-800.webp` (3:2) pour les écrans étroits ; le navigateur choisit selon la largeur affichée (`srcset` et `sizes`, `src/components/ia/ds.tsx`). Le petit fichier est facultatif.
+
+Pour remplacer un visuel : déposer le fichier WebP avec ce nom exact dans `public/visuels/` (et son petit fichier, ou supprimer l'ancien petit fichier), pousser. La liste des fichiers est lue au build (`vite.config.ts`). Pour la photo du fondateur, passer aussi `photoFondateur` à `true`. Les textes `alt` décrivent les images livrées (`src/content/home.ts`).
 
 ## 4. Écarts par rapport au brief, et pourquoi
 
@@ -81,6 +86,8 @@ Pour ajouter un visuel : déposer le fichier WebP avec ce nom exact dans `public
 17. **Contenus devenus inutilisés**, gardés pour la phase 3 : l'ancien premier écran français dans `src/content/ia/home.ts`. Les références clients (`CREDIBILITY`) et les logos ont été supprimés.
 18. **Pied de page** : « Agents hébergés en Suisse. » au lieu de « Hébergement en Suisse. » (voir 5).
 19. **`public/llms.txt`** reprend les textes de l'accueil, prix de l'audit et garantie compris : si l'un d'eux change, le mettre à jour aussi.
+20. **Visuels générés avec Figma et non avec Higgsfield** (annexe A) : le compte Higgsfield avait 0 crédit le 30.11.2026. Les visuels des cas sont des images d'illustration placées à côté de cas réels : un lecteur peut les prendre pour des photos des clients. Aucune mention « image d'illustration » n'est ajoutée, le brief n'en prévoit pas : à décider.
+21. **Visuel du premier écran sans priorité de chargement haute** : en mobile, l'élément le plus grand du premier écran est le titre ; avec la priorité haute, l'image lui prenait de la bande passante (LCP 2,6 s au lieu de 2,5 s au Lighthouse).
 
 ## 5. Points légaux
 
@@ -120,6 +127,7 @@ Sur le build local servi par wrangler (jamais de serveur de développement) :
 - Formulaire de diagnostic envoyé vide, sur l'accueil et sur /fiduciaires : un message en français sous chaque champ, celui du dernier champ accordé à son libellé.
 - Tirets longs : 80 fichiers et 29 pages rendues, zéro.
 - Lighthouse mobile 13.5.0 (trois passages) : accueil performance 95, accessibilité 100, bonnes pratiques 100, SEO 100 ; LCP 2,4 s, CLS 0, TBT 0. /fiduciaires : 95, 100, 100, 100.
+- Avec les six visuels (deux passages) : accueil 95, 100, 100, 100 ; LCP 2,5 s (élément : le H1), CLS 0, TBT 0. Fichier servi vérifié à 390 px (écran 3x : plein format) et à 1440 px (écran 2x : plein format pour le hero, `-800` pour les cas et la sécurité), aucune erreur de console.
 - Largeurs 390, 768, 1024 et 1440 : aucun débordement horizontal, aucune erreur de console. Premier écran à 390 × 844 : étiquette, H1, sous-titre et bouton visibles sans défiler.
 - Clavier : lien d'évitement en premier, menu mobile (focus dans le menu, boucle, Échap, retour du focus sur « Menu »), ancres arrêtées sous l'en-tête fixe, `<details>` natifs, contour de focus de 2px.
 - Mouvement réduit : aucun élément masqué.
@@ -130,4 +138,5 @@ Sur le build local servi par wrangler (jamais de serveur de développement) :
 - **Un vrai téléphone** (Safari iOS, Chrome Android) : seulement l'émulation Chromium. `verif/shots.mjs` et `verif/webkit.mjs` visent encore l'ancien design (classes `ia-*`) et n'ont pas été relancés.
 - **L'envoi réel du formulaire** : la clé `RESEND_API_KEY` manque en production et la prévisualisation n'en a pas ; un envoi y affiche le message d'erreur avec le téléphone et l'e-mail.
 - **Lighthouse sur la prévisualisation Vercel** (protégée par l'authentification Vercel) : mesures faites sur le build local.
-- **Les visuels réels** : aucun n'est livré, le rendu avec photos n'a pas pu être vu.
+- **Les visuels sur un vrai téléphone** : vus en émulation Chromium seulement.
+- **La photo du fondateur** : absente, la mise en page du bloc 11 avec photo n'a pas été vue.
