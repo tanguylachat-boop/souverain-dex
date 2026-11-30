@@ -41,3 +41,15 @@ export const FAITS = [
   "Données hébergées en Suisse",
   "Code et documentation remis au client",
 ] as const;
+
+/** Bloc 3 : le problème. */
+export const CONSTAT = {
+  num: "01",
+  label: "Le constat",
+  title: "Vous avez plus de travail que de bras, et personne à engager.",
+  lines: [
+    "Des offres partent en retard. D'autres ne sont jamais relancées.",
+    "Vos meilleurs employés passent leurs journées à chercher des informations et à recopier des données.",
+    "Tout ce que sait votre entreprise est dans la tête de trois personnes.",
+  ],
+} as const;
