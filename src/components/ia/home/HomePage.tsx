@@ -11,6 +11,7 @@ import { Engagement } from "./Engagement";
 import { Securite } from "./Securite";
 import { Fondateur } from "./Fondateur";
 import { Faq } from "./Faq";
+import { Diagnostic } from "./Diagnostic";
 
 /** La page d'accueil en français, bloc par bloc (brief de refonte 2027, section 6). */
 export function HomePage() {
@@ -28,6 +29,7 @@ export function HomePage() {
       <Securite />
       <Fondateur />
       <Faq />
+      <Diagnostic />
     </IaPage>
   );
 }

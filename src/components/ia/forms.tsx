@@ -37,11 +37,11 @@ function Field({
   full?: boolean;
 }) {
   return (
-    <div className={`ia-field${full ? " is-full" : ""}`}>
+    <div className={`lx-field${full ? " is-full" : ""}`}>
       <label htmlFor={`f-${name}`}>{label}</label>
       {children}
       {error ? (
-        <span id={`f-${name}-err`} role="alert" className="ia-field-err">
+        <span id={`f-${name}-err`} role="alert" className="lx-field-err">
           {error}
         </span>
       ) : null}
@@ -55,8 +55,8 @@ function Consent({ text, error, id = "consent" }: { text: string; error?: string
   const tail = `${ui.privacyLink}.`;
   const body = text.endsWith(tail) ? text.slice(0, -tail.length) : `${text} `;
   return (
-    <div className="ia-field is-full">
-      <label className="ia-consent">
+    <div className="lx-field is-full">
+      <label className="lx-consent">
         <input
           type="checkbox"
           name="consent"
@@ -69,7 +69,7 @@ function Consent({ text, error, id = "consent" }: { text: string; error?: string
         </span>
       </label>
       {error ? (
-        <span id={`f-${id}-err`} role="alert" className="ia-field-err">
+        <span id={`f-${id}-err`} role="alert" className="lx-field-err">
           {error}
         </span>
       ) : null}
@@ -80,7 +80,7 @@ function Consent({ text, error, id = "consent" }: { text: string; error?: string
 function Honeypot({ id }: { id: string }) {
   const { ui } = useContent();
   return (
-    <div className="ia-hp" aria-hidden="true">
+    <div className="lx-hp" aria-hidden="true">
       <label htmlFor={id}>{ui.honeypot}</label>
       <input id={id} name="website" type="text" tabIndex={-1} autoComplete="off" />
     </div>
@@ -88,9 +88,17 @@ function Honeypot({ id }: { id: string }) {
 }
 
 /* --------------------------------------------------------------------------
- * Le formulaire de diagnostic.
+ * Le formulaire de diagnostic. Les champs ne changent pas d'une page à
+ * l'autre ; la page d'accueil remplace seulement le libellé du dernier champ
+ * et écrit ses messages au « nous » (brief de refonte, bloc 13).
  * ------------------------------------------------------------------------ */
-export function ContactForm() {
+export type ContactFormText = {
+  taskLabel?: string;
+  successText?: string;
+  error?: string;
+};
+
+export function ContactForm({ text = {} }: { text?: ContactFormText }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -126,31 +134,26 @@ export function ContactForm() {
   if (status === "ok") {
     const href = site.bookingHref("");
     return (
-      <div className="ia-form" role="status">
-        <div className="ia-form-ok">
-          <strong>{FORM.success.title}</strong>
-          {FORM.success.text}
-          {href ? (
-            <div>
-              <a className="ia-btn is-primary" href={href}>
-                {FORM.success.cta}
-                <IconArrow />
-              </a>
-            </div>
-          ) : null}
-        </div>
+      <div className="lx-form-ok" role="status">
+        <p className="lx-h3">{FORM.success.title}</p>
+        <p>{text.successText ?? FORM.success.text}</p>
+        {href ? (
+          <a className="lx-btn" href={href}>
+            {FORM.success.cta}
+          </a>
+        ) : null}
       </div>
     );
   }
 
   return (
     <form
-      className="ia-form"
+      className="lx-form"
       onSubmit={onSubmit}
       noValidate
       aria-describedby={status === "error" ? "form-error" : undefined}
     >
-      <div className="ia-form-grid">
+      <div className="lx-form-grid">
         <Field name="name" label={FORM.fields.name} error={errors.name}>
           <input
             id="f-name"
@@ -205,7 +208,7 @@ export function ContactForm() {
             ))}
           </select>
         </Field>
-        <Field name="task" label={FORM.fields.task} error={errors.task} full>
+        <Field name="task" label={text.taskLabel ?? FORM.fields.task} error={errors.task} full>
           <textarea
             id="f-task"
             name="task"
@@ -218,13 +221,12 @@ export function ContactForm() {
       </div>
       <Honeypot id="f-website" />
       {status === "error" ? (
-        <p id="form-error" className="ia-form-err" role="alert">
-          {FORM.error}
+        <p id="form-error" className="lx-form-err" role="alert">
+          {text.error ?? FORM.error}
         </p>
       ) : null}
-      <button type="submit" className="ia-btn is-primary" disabled={status === "sending"}>
+      <button type="submit" className="lx-btn lx-form-submit" disabled={status === "sending"}>
         {status === "sending" ? FORM.sending : FORM.submit}
-        <IconArrow />
       </button>
     </form>
   );

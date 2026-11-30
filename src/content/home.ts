@@ -345,3 +345,24 @@ export const FAQ = {
 export function faqEntries(): ReadonlyArray<{ q: string; a: string }> {
   return FAQ.entries.filter((entry) => home.garantieActive || !("garantie" in entry));
 }
+
+/**
+ * Bloc 13 : l'appel final et le formulaire. Le formulaire et ses champs
+ * restent ceux du site (content/ia/home.ts, FORM) ; seuls le libellé du
+ * dernier champ et les messages, passés au « nous », sont propres à
+ * l'accueil. Le texte de consentement n'est pas touché.
+ */
+export const DIAGNOSTIC = {
+  num: "10",
+  label: "Diagnostic",
+  title:
+    "Dites-nous où vous perdez le plus. Nous vous disons en 30 minutes ce qu'un agent peut y faire.",
+  sub: "Réponse sous un jour ouvré. Le diagnostic est offert et n'engage à rien.",
+  form: {
+    taskLabel: "Le service qui vous coûte le plus de temps",
+    successText:
+      "Nous vous répondons sous un jour ouvré. Pour aller plus vite, vous pouvez réserver directement un créneau de 30 minutes.",
+    error:
+      "L'envoi n'a pas abouti. Écrivez-nous directement à contact@lxstudio.ch ou appelez le 078 703 88 00.",
+  },
+} as const;
