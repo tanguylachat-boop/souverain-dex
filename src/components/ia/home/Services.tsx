@@ -1,0 +1,18 @@
+import { SERVICES } from "@/content/home";
+import { Section } from "../ds";
+
+/** Bloc 4. Cinq lignes : le service en H3 sur 4 colonnes, la description sur 8. */
+export function Services() {
+  return (
+    <Section id="services" num={SERVICES.num} label={SERVICES.label} title={SERVICES.title}>
+      <div className="lx-rows">
+        {SERVICES.rows.map((row) => (
+          <div key={row.service} className="lx-row" data-rv="">
+            <h3 className="lx-h3">{row.service}</h3>
+            <p className="lx-text">{row.text}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
+  );
+}

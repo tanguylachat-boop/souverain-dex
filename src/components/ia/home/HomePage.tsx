@@ -2,6 +2,7 @@ import { IaPage } from "../Shell";
 import { Hero } from "./Hero";
 import { Faits } from "./Faits";
 import { Constat } from "./Constat";
+import { Services } from "./Services";
 
 /** La page d'accueil en français, bloc par bloc (brief de refonte 2027, section 6). */
 export function HomePage() {
@@ -10,6 +11,7 @@ export function HomePage() {
       <Hero />
       <Faits />
       <Constat />
+      <Services />
     </IaPage>
   );
 }

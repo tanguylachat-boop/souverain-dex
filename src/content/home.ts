@@ -53,3 +53,32 @@ export const CONSTAT = {
     "Tout ce que sait votre entreprise est dans la tête de trois personnes.",
   ],
 } as const;
+
+/** Bloc 4 : la solution, un agent par service. */
+export const SERVICES = {
+  num: "02",
+  label: "Ce que nous installons",
+  title: "Un agent dans chaque service. Tous connaissent votre entreprise.",
+  rows: [
+    {
+      service: "Vente",
+      text: "Il trouve de nouveaux clients, répond à chaque demande dans l'heure et relance chaque offre jusqu'à la réponse.",
+    },
+    {
+      service: "Bureau",
+      text: "Il prépare vos offres et vos factures à partir des anciennes, et relance les paiements en retard.",
+    },
+    {
+      service: "Communication",
+      text: "Il rédige et publie vos contenus, et assure le suivi de vos clients après chaque prestation.",
+    },
+    {
+      service: "Chaque employé",
+      text: "Il a son propre assistant, qui a lu tous vos dossiers et retrouve une information en quelques secondes.",
+    },
+    {
+      service: "Direction",
+      text: "Il lit l'ensemble de vos données et vous montre chaque mois où vous perdez de l'argent, et où en gagner.",
+    },
+  ],
+} as const;

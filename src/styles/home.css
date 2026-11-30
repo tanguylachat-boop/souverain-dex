@@ -146,3 +146,39 @@
     grid-column: 2 / span 9;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Lignes à deux colonnes (blocs 4 et 10) : un titre H3 à gauche sur 4
+ * colonnes, le texte à droite sur 8, des filets entre les lignes.
+ * ------------------------------------------------------------------------ */
+.lx-rows {
+  margin-top: 48px;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 8px;
+  padding-block: 24px;
+  border-top: 1px solid var(--filet);
+}
+.lx-row > * {
+  grid-column: 1 / -1;
+}
+@media (min-width: 768px) {
+  .lx-row > :first-child {
+    grid-column: 1 / span 4;
+  }
+  .lx-row > :last-child {
+    grid-column: 5 / span 8;
+  }
+}
+@media (min-width: 1024px) {
+  .lx-rows {
+    margin-top: 64px;
+  }
+  .lx-row {
+    padding-block: 32px;
+  }
+}
