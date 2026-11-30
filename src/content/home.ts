@@ -86,3 +86,80 @@ export const SERVICES = {
 /** Bloc 5 : l'image forte, section sombre. */
 export const IMAGE =
   "Imaginez un apprenti qui, en trois semaines, connaît chaque client, chaque offre et chaque procédure de votre entreprise. Et qui ne part jamais.";
+
+/** Bloc 6 : les études de cas. Les deux premières sont dépliées, les suivantes s'ouvrent au clic. */
+export const CAS = {
+  num: "03",
+  label: "Études de cas",
+  title: "Ce qui tourne déjà, chez nos clients et chez nous.",
+  sub: "Par discrétion, nos clients ne sont pas nommés.",
+  parts: { situation: "Situation", intervention: "Intervention", resultat: "Résultat" },
+  openCount: 2,
+  items: [
+    {
+      label: "Chauffage et sanitaire, Suisse romande",
+      title: "De la demande de la régie à la facture, sans ressaisie.",
+      situation:
+        "Les demandes d'intervention arrivent par e-mail de plusieurs régies, chacune avec son format. Chaque demande devait être lue, recopiée, planifiée, puis facturée à la main.",
+      intervention:
+        "Un agent lit chaque demande, en extrait l'adresse, le contact et la nature de la panne, propose le créneau dans l'agenda, génère le bon de travail et prépare la facture dans Bexio.",
+      resultat:
+        "Une demande reçue devient une intervention planifiée et une facture prête, sans qu'une ligne soit recopiée.",
+      visual: {
+        file: "cas-sanitaire.webp",
+        alt: "Un fourgon d'artisan garé devant un immeuble locatif, les portes arrière ouvertes sur de l'outillage rangé.",
+      },
+    },
+    {
+      label: "Installateur sanitaire, Genève",
+      title: "Le bureau et les techniciens travaillent sur le même écran.",
+      situation:
+        "Les interventions étaient réparties entre le bureau et les techniciens par téléphone et sur papier.",
+      intervention:
+        "Une application mobile pour les techniciens, un tableau des interventions pour le bureau, des notifications dans les deux sens, les rapports en PDF et la facturation reliée à Bexio.",
+      resultat:
+        "Le technicien clôt son intervention sur place, et le bureau a le rapport et la facture sans attendre son retour.",
+      visual: {
+        file: "cas-techniciens.webp",
+        alt: "Les mains d'un technicien qui tient un téléphone dans une chaufferie, vu de dos.",
+      },
+    },
+    {
+      label: "Distributeur de boissons, Suisse romande",
+      title: "Les commandes arrivent complètes, sans téléphone.",
+      situation: "Les commandes des clients étaient prises une à une, à la main.",
+      intervention: "Un système de commande sur mesure, relié à la préparation et au suivi.",
+      resultat: "Les clients commandent eux-mêmes, et chaque commande arrive au bon format.",
+      visual: {
+        file: "cas-boissons.webp",
+        alt: "L'allée d'un entrepôt de boissons, des palettes alignées, la lumière du jour par un portail ouvert.",
+      },
+    },
+    {
+      label: "Concession automobile, Jura",
+      title: "Chaque visiteur du stand devient un contact exploitable.",
+      situation:
+        "Sur un salon, les contacts étaient notés à la main et une partie se perdait avant le suivi.",
+      intervention:
+        "Un code QR par véhicule, qui ouvre la fiche du modèle et enregistre le contact du visiteur.",
+      resultat:
+        "À la fin du salon, les vendeurs ont la liste des visiteurs et le véhicule qui intéressait chacun.",
+      visual: {
+        file: "cas-automobile.webp",
+        alt: "Un stand automobile sur un salon régional, une voiture de profil sur une moquette sombre.",
+      },
+    },
+    {
+      label: "Chez nous",
+      title: "Notre propre entreprise tourne avec ces agents.",
+      situation:
+        "Une petite structure, avec la prospection, les offres, la facturation et la communication à assurer en parallèle des projets clients.",
+      intervention:
+        "Un agent par fonction : prospection, tri des e-mails et préparation des réponses, devis, factures, relances, contenus. Tous s'appuient sur une mémoire d'entreprise qui contient nos procédures, nos modèles et l'historique de chaque dossier.",
+      resultat:
+        "Chaque matin, les messages de prospection, les réponses et le contenu du jour sont prêts à être validés.",
+    },
+  ],
+  note: "En cours : déploiement dans un cabinet fiduciaire romand, sur site, pour le traitement des pièces comptables.",
+  noteLink: { label: "Voir pour les fiduciaires →", to: "/fiduciaires" },
+} as const;

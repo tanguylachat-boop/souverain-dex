@@ -4,6 +4,7 @@ import { Faits } from "./Faits";
 import { Constat } from "./Constat";
 import { Services } from "./Services";
 import { Image } from "./Image";
+import { Cas } from "./Cas";
 
 /** La page d'accueil en français, bloc par bloc (brief de refonte 2027, section 6). */
 export function HomePage() {
@@ -14,6 +15,7 @@ export function HomePage() {
       <Constat />
       <Services />
       <Image />
+      <Cas />
     </IaPage>
   );
 }
