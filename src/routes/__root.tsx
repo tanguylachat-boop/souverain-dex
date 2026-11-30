@@ -71,13 +71,19 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "apple-touch-icon", href: "/favicon.svg" },
-      {
+      // Les trois graisses du premier écran : titre (serif 400), texte (Inter 400),
+      // étiquette et bouton (Inter 500). La serif 600 arrive avec les intertitres.
+      ...[
+        "/fonts/source-serif-4-latin-400-normal.woff2",
+        "/fonts/inter-latin-400-normal.woff2",
+        "/fonts/inter-latin-500-normal.woff2",
+      ].map((href) => ({
         rel: "preload",
         as: "font",
-        href: "/fonts/manrope-latin-wght-normal.woff2",
+        href,
         type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
+        crossOrigin: "anonymous" as const,
+      })),
     ],
     scripts: [
       // Dans <head>, avant le corps : les blocs révélés partent cachés sans
