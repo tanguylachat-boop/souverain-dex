@@ -1,3 +1,5 @@
+# En-têtes servis par l'aperçu local (wrangler) et par Cloudflare. En
+# production, Vercel lit vercel.json : garder les deux fichiers identiques.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -7,6 +9,9 @@
 
 # Le dossier sécurité se demande par le formulaire ; il n'est pas indexé.
 /dossier-securite-lx-studio.pdf
+  X-Robots-Tag: noindex, nofollow
+
+/security-dossier-lx-studio.pdf
   X-Robots-Tag: noindex, nofollow
 
 /fonts/*
