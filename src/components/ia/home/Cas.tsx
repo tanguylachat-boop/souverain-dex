@@ -1,6 +1,7 @@
 import { CAS } from "@/content/home";
 import { L } from "../lang";
 import { Section, Visual } from "../ds";
+import { T } from "../text";
 
 type Item = (typeof CAS.items)[number];
 
@@ -11,15 +12,21 @@ function CaseBody({ item }: { item: Item }) {
       <dl className="lx-case-parts">
         <div>
           <dt className="lx-label">{CAS.parts.situation}</dt>
-          <dd>{item.situation}</dd>
+          <dd>
+            <T>{item.situation}</T>
+          </dd>
         </div>
         <div>
           <dt className="lx-label">{CAS.parts.intervention}</dt>
-          <dd>{item.intervention}</dd>
+          <dd>
+            <T>{item.intervention}</T>
+          </dd>
         </div>
         <div>
           <dt className="lx-label">{CAS.parts.resultat}</dt>
-          <dd>{item.resultat}</dd>
+          <dd>
+            <T>{item.resultat}</T>
+          </dd>
         </div>
       </dl>
       {"visual" in item ? (
@@ -48,14 +55,18 @@ export function Cas() {
           i < CAS.openCount ? (
             <article key={item.title} className="lx-case" data-rv="">
               <p className="lx-label">{item.label}</p>
-              <h3 className="lx-h3 lx-case-title">{item.title}</h3>
+              <h3 className="lx-h3 lx-case-title">
+                <T>{item.title}</T>
+              </h3>
               <CaseBody item={item} />
             </article>
           ) : (
             <details key={item.title} className="lx-case" data-rv="">
               <summary className="lx-case-summary">
                 <span className="lx-label">{item.label}</span>
-                <h3 className="lx-h3 lx-case-title">{item.title}</h3>
+                <h3 className="lx-h3 lx-case-title">
+                  <T>{item.title}</T>
+                </h3>
               </summary>
               <CaseBody item={item} />
             </details>
@@ -63,7 +74,7 @@ export function Cas() {
         )}
       </div>
       <p className="lx-text lx-cases-note" data-rv="">
-        {CAS.note}{" "}
+        <T>{CAS.note}</T>{" "}
         <L to={CAS.noteLink.to} className="lx-link">
           {CAS.noteLink.label}
         </L>

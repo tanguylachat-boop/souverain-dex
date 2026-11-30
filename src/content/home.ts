@@ -1,7 +1,7 @@
 /**
  * La page d'accueil en français (brief de refonte 2027, section 6). Les
  * textes sont définitifs : ils ne se reformulent pas ici. Les espaces
- * insécables ( ) collent un nombre à son unité.
+ * insécables (U+00A0, écrites \u00a0 dans le code) collent un nombre à son unité.
  *
  * Les valeurs variables sont regroupées dans `home` (brief, section 9). Une
  * valeur à `null` masque la phrase ou le bloc correspondant, sans texte de
@@ -187,19 +187,19 @@ export const CHIFFRES = {
   title: "Trois chiffres qui expliquent pourquoi cela ne peut plus attendre.",
   items: [
     {
-      figure: "41 %",
+      figure: "41\u00a0%",
       text: "des PME suisses citent la pénurie de main-d'oeuvre comme leur principal défi.",
       source: "AXA, étude sur le marché de l'emploi des PME, 2026",
       href: "https://www.axa.ch/fr/aproposdaxa/medias/communiques-presse/derniers-communiques-presse/2026/20260709-etude-marche-emploi-pme-2026.html",
     },
     {
-      figure: "Plus de 60 %",
+      figure: "Plus de 60\u00a0%",
       text: "des entreprises suisses jugent leur charge administrative élevée ou plutôt élevée.",
       source: "SECO, baromètre de la bureaucratie 2022",
       href: "https://www.admin.ch/fr/newnsb/lqdJeTQKen33tEA0OcvsR",
     },
     {
-      figure: "7 fois",
+      figure: "7\u00a0fois",
       text: "plus de chances de qualifier une demande quand on y répond dans l'heure plutôt qu'une heure plus tard.",
       source: "Harvard Business Review, 2011, étude menée aux États-Unis",
       href: "https://hbr.org/2011/03/the-short-life-of-online-sales-leads",
@@ -234,9 +234,9 @@ export const METHODE = {
     caption: "Prix de l'audit selon la taille de l'entreprise",
     head: ["Taille de l'entreprise", "Audit"],
     rows: [
-      ["Jusqu'à 10 personnes", "CHF 1'500"],
-      ["De 11 à 50 personnes", "CHF 3'500"],
-      ["Plus de 50 personnes", "CHF 7'500"],
+      ["Jusqu'à 10 personnes", "CHF\u00a01'500"],
+      ["De 11 à 50 personnes", "CHF\u00a03'500"],
+      ["Plus de 50 personnes", "CHF\u00a07'500"],
     ],
   },
 } as const;
@@ -327,7 +327,7 @@ export const FAQ = {
     },
     {
       q: "Combien ça coûte ?",
-      a: "L'audit coûte de CHF 1'500 à CHF 7'500 selon la taille de l'entreprise. L'installation et le mensuel sont chiffrés dans le rapport d'audit, selon le nombre de collaborateurs et le gain mesuré.",
+      a: "L'audit coûte de CHF\u00a01'500 à CHF\u00a07'500 selon la taille de l'entreprise. L'installation et le mensuel sont chiffrés dans le rapport d'audit, selon le nombre de collaborateurs et le gain mesuré.",
     },
     {
       q: "Quelle différence avec ChatGPT ou Copilot ?",

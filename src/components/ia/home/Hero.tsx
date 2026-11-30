@@ -1,6 +1,7 @@
 import { HERO } from "@/content/home";
 import { bookingHref } from "@/content/ia/site";
 import { Visual } from "../ds";
+import { T } from "../text";
 
 /**
  * Bloc 1. Texte sur 7 colonnes, visuel 4:5 sur 5 colonnes ; en mobile le
@@ -14,9 +15,11 @@ export function Hero() {
         <div className="lx-hero-text">
           <p className="lx-label lx-hero-label">{HERO.label}</p>
           <h1 id="hero-titre" className="lx-h1 lx-hero-title">
-            {HERO.title}
+            <T>{HERO.title}</T>
           </h1>
-          <p className="lx-text lx-hero-sub">{HERO.sub}</p>
+          <p className="lx-text lx-hero-sub">
+            <T>{HERO.sub}</T>
+          </p>
           <div className="lx-hero-actions">
             <a className="lx-btn" href={bookingHref()}>
               {HERO.primary}

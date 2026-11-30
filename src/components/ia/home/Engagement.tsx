@@ -1,6 +1,7 @@
 import { ENGAGEMENT, home } from "@/content/home";
 import { bookingHref } from "@/content/ia/site";
 import { Section } from "../ds";
+import { T } from "../text";
 
 /**
  * Bloc 9, section sombre. À gauche ce qui est compris, à droite l'encadré
@@ -17,7 +18,11 @@ export function Engagement() {
     .join(" ");
   const action = (
     <>
-      {capacity ? <p className="lx-offer-capacity">{capacity}</p> : null}
+      {capacity ? (
+        <p className="lx-offer-capacity">
+          <T>{capacity}</T>
+        </p>
+      ) : null}
       <a className="lx-btn is-light" href={bookingHref()}>
         {ENGAGEMENT.cta}
       </a>
@@ -36,14 +41,18 @@ export function Engagement() {
           <h3 className="lx-h3">{ENGAGEMENT.includedTitle}</h3>
           <ul>
             {ENGAGEMENT.included.map((item) => (
-              <li key={item}>{item}</li>
+              <li key={item}>
+                <T>{item}</T>
+              </li>
             ))}
           </ul>
         </div>
         {home.garantieActive ? (
           <div className="lx-offer-box" data-rv="">
             <h3 className="lx-h3">{ENGAGEMENT.guarantee.title}</h3>
-            <p>{ENGAGEMENT.guarantee.text}</p>
+            <p>
+              <T>{ENGAGEMENT.guarantee.text}</T>
+            </p>
             {action}
           </div>
         ) : (

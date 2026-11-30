@@ -1,5 +1,6 @@
 import { FONDATEUR, home } from "@/content/home";
 import { Section, Visual, hasVisual } from "../ds";
+import { T } from "../text";
 
 /**
  * Bloc 11. Avec la photo : la photo 4:5 sur 4 colonnes, le texte sur 6.
@@ -20,7 +21,7 @@ export function Fondateur() {
           />
         ) : null}
         <p className="lx-founder-text" data-rv="">
-          {FONDATEUR.text}
+          <T>{FONDATEUR.text}</T>
         </p>
       </div>
     </Section>

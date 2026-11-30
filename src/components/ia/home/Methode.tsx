@@ -1,6 +1,7 @@
 import { METHODE } from "@/content/home";
 import { Section } from "../ds";
 import { num } from "./num";
+import { T } from "../text";
 
 /** Bloc 8. Quatre étapes numérotées en ligne (empilées en mobile), puis le prix de l'audit. */
 export function Methode() {
@@ -11,7 +12,9 @@ export function Methode() {
         {METHODE.steps.map((step, i) => (
           <li key={step.title} data-rv="" data-num={num(i)}>
             <h3 className="lx-h3">{step.title}</h3>
-            <p>{step.text}</p>
+            <p>
+              <T>{step.text}</T>
+            </p>
           </li>
         ))}
       </ol>

@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { nb } from "./text";
 
 /**
  * Les briques du système de design partagées par les pages : la section
@@ -51,12 +52,12 @@ export function Section({
           data-num={num}
           id={labelIsHeading ? headingId : undefined}
         >
-          {label}
+          {nb(label)}
         </Label>
         {title ? (
           <div className="lx-sec-head">
             <h2 id={headingId} className="lx-h2 lx-sec-title" data-rv="">
-              {title}
+              {nb(title)}
             </h2>
             {aside ? (
               <div className="lx-sec-aside" data-rv="">
@@ -67,7 +68,7 @@ export function Section({
         ) : null}
         {lede ? (
           <p className="lx-text lx-sec-sub" data-rv="">
-            {lede}
+            {typeof lede === "string" ? nb(lede) : lede}
           </p>
         ) : null}
         {children}

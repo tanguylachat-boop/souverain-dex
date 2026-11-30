@@ -31,7 +31,9 @@ export function Faq({
         {entries.map((entry) => (
           <details key={entry.q} className="lx-faq-item" data-rv="">
             <summary>
-              <span>{entry.q}</span>
+              <span>
+                <T>{entry.q}</T>
+              </span>
             </summary>
             <p className="lx-text">
               <T>{entry.a}</T>

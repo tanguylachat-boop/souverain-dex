@@ -1,6 +1,7 @@
 import { CONSTAT } from "@/content/home";
 import { Section } from "../ds";
 import { num } from "./num";
+import { T } from "../text";
 
 /** Bloc 3. Trois lignes numérotées, séparées par des filets. */
 export function Constat() {
@@ -9,7 +10,9 @@ export function Constat() {
       <ol className="lx-lines">
         {CONSTAT.lines.map((line, i) => (
           <li key={line} data-rv="" data-num={num(i)}>
-            <span>{line}</span>
+            <span>
+              <T>{line}</T>
+            </span>
           </li>
         ))}
       </ol>

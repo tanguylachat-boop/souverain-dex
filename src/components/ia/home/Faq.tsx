@@ -1,5 +1,6 @@
 import { FAQ, faqEntries } from "@/content/home";
 import { Section } from "../ds";
+import { T } from "../text";
 
 /** Bloc 12. Des <details> natifs séparés par des filets ; l'étiquette tient lieu de titre. */
 export function Faq() {
@@ -9,9 +10,13 @@ export function Faq() {
         {faqEntries().map((entry) => (
           <details key={entry.q} className="lx-faq-item" data-rv="">
             <summary>
-              <span>{entry.q}</span>
+              <span>
+                <T>{entry.q}</T>
+              </span>
             </summary>
-            <p className="lx-text">{entry.a}</p>
+            <p className="lx-text">
+              <T>{entry.a}</T>
+            </p>
           </details>
         ))}
       </div>

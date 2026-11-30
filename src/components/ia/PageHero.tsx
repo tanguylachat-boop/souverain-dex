@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { T } from "./text";
+import { T, nb } from "./text";
 
 /**
  * Premier écran des pages intérieures, dans le système de l'accueil : fond
@@ -25,7 +25,7 @@ export function PageHero({
       <div className="lx-container">
         <p className="lx-label lx-hero-label">{eyebrow}</p>
         <h1 id="page-title" className="lx-h1 lx-pagehead-title">
-          {title}
+          {nb(title)}
         </h1>
         {sub ? (
           <p className="lx-text lx-pagehead-sub">
