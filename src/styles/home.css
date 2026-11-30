@@ -298,3 +298,32 @@ details[open] > .lx-case-summary::after {
     grid-column: 9 / span 4;
   }
 }
+
+/* --------------------------------------------------------------------------
+ * Bloc 7 : trois chiffres et leurs sources
+ * ------------------------------------------------------------------------ */
+.lx-figures {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px var(--gouttiere);
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lx-figures > li {
+  padding-top: 24px;
+  border-top: 1px solid var(--filet);
+}
+.lx-figures-text {
+  margin: 20px 0 0;
+  max-width: 30em;
+}
+.lx-figures-source {
+  margin-top: 16px;
+}
+@media (min-width: 1024px) {
+  .lx-figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 64px;
+  }
+}

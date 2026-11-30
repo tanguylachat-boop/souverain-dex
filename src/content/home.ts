@@ -163,3 +163,35 @@ export const CAS = {
   note: "En cours : déploiement dans un cabinet fiduciaire romand, sur site, pour le traitement des pièces comptables.",
   noteLink: { label: "Voir pour les fiduciaires →", to: "/fiduciaires" },
 } as const;
+
+/**
+ * Bloc 7 : trois chiffres et leurs sources, rien d'autre. Vérifiés le
+ * 30.11.2026 : AXA (communiqué du 09.07.2026, 41 %) et SECO (communiqué du
+ * 31.03.2026, plus de 60 % en 2022) sont lisibles sur la page liée ; le
+ * corps de l'article HBR est réservé aux abonnés (voir REFONTE.md).
+ */
+export const CHIFFRES = {
+  num: "04",
+  label: "Le contexte",
+  title: "Trois chiffres qui expliquent pourquoi cela ne peut plus attendre.",
+  items: [
+    {
+      figure: "41 %",
+      text: "des PME suisses citent la pénurie de main-d'oeuvre comme leur principal défi.",
+      source: "AXA, étude sur le marché de l'emploi des PME, 2026",
+      href: "https://www.axa.ch/fr/aproposdaxa/medias/communiques-presse/derniers-communiques-presse/2026/20260709-etude-marche-emploi-pme-2026.html",
+    },
+    {
+      figure: "Plus de 60 %",
+      text: "des entreprises suisses jugent leur charge administrative élevée ou plutôt élevée.",
+      source: "SECO, baromètre de la bureaucratie 2022",
+      href: "https://www.admin.ch/fr/newnsb/lqdJeTQKen33tEA0OcvsR",
+    },
+    {
+      figure: "7 fois",
+      text: "plus de chances de qualifier une demande quand on y répond dans l'heure plutôt qu'une heure plus tard.",
+      source: "Harvard Business Review, 2011, étude menée aux États-Unis",
+      href: "https://hbr.org/2011/03/the-short-life-of-online-sales-leads",
+    },
+  ],
+} as const;
