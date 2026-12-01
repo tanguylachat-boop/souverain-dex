@@ -1,9 +1,12 @@
-import { METHODE } from "@/content/home";
+import { METHODE, home } from "@/content/home";
 import { Section } from "../ds";
 import { num } from "./num";
 import { T } from "../text";
 
-/** Bloc 8. Quatre étapes numérotées en ligne (empilées en mobile), puis le prix de l'audit. */
+/**
+ * Bloc 8. Quatre étapes numérotées en ligne (empilées en mobile), puis le prix
+ * de l'audit, seulement si `home.prixAuditPublic` est vrai.
+ */
 export function Methode() {
   const [sizeHead, priceHead] = METHODE.prices.head;
   return (
@@ -18,23 +21,25 @@ export function Methode() {
           </li>
         ))}
       </ol>
-      <table className="lx-table" data-rv="">
-        <caption className="lx-sr">{METHODE.prices.caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{sizeHead}</th>
-            <th scope="col">{priceHead}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {METHODE.prices.rows.map(([size, price]) => (
-            <tr key={size}>
-              <th scope="row">{size}</th>
-              <td>{price}</td>
+      {home.prixAuditPublic ? (
+        <table className="lx-table" data-rv="">
+          <caption className="lx-sr">{METHODE.prices.caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{sizeHead}</th>
+              <th scope="col">{priceHead}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {METHODE.prices.rows.map(([size, price]) => (
+              <tr key={size}>
+                <th scope="row">{size}</th>
+                <td>{price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
     </Section>
   );
 }

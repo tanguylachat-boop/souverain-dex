@@ -13,11 +13,15 @@ export const home: {
   capaciteMensuelle: number | null;
   prochainePlace: string | null;
   garantieActive: boolean;
+  prixAuditPublic: boolean;
   photoFondateur: boolean;
 } = {
   capaciteMensuelle: null, // nombre d'installations par mois
   prochainePlace: null, // ex. "février 2027"
   garantieActive: true, // false masque l'encadré de garantie et la question FAQ associée
+  // true affiche le prix de l'audit (tableau du bloc 8, question « Combien ça coûte ? »).
+  // Non validé par Tanguy pour la mise en ligne du 02.12.2026 (annexe B, point 5).
+  prixAuditPublic: false,
   photoFondateur: false, // true affiche public/visuels/fondateur.webp, une vraie photo
 };
 
@@ -317,7 +321,8 @@ export const FONDATEUR = {
  * Bloc 12 : questions fréquentes. Les quatre nouvelles en tête, puis les
  * questions gardées de l'ancienne page (matériel, connexion, outils,
  * disparition de LX Studio). La question marquée `garantie` disparaît avec
- * `home.garantieActive: false`. Ces réponses alimentent aussi le FAQPage.
+ * `home.garantieActive: false`, celle marquée `prix` avec
+ * `home.prixAuditPublic: false`. Ces réponses alimentent aussi le FAQPage.
  */
 export const FAQ = {
   num: "09",
@@ -334,6 +339,7 @@ export const FAQ = {
     },
     {
       q: "Combien ça coûte ?",
+      prix: true,
       a: "L'audit coûte de CHF\u00a01'500 à CHF\u00a07'500 selon la taille de l'entreprise. L'installation et le mensuel sont chiffrés dans le rapport d'audit, selon le nombre de collaborateurs et le gain mesuré.",
     },
     {
@@ -361,7 +367,11 @@ export const FAQ = {
 
 /** Les questions affichées, et reprises telles quelles dans le FAQPage. */
 export function faqEntries(): ReadonlyArray<{ q: string; a: string }> {
-  return FAQ.entries.filter((entry) => home.garantieActive || !("garantie" in entry));
+  return FAQ.entries.filter(
+    (entry) =>
+      (home.garantieActive || !("garantie" in entry)) &&
+      (home.prixAuditPublic || !("prix" in entry)),
+  );
 }
 
 /**
