@@ -43,6 +43,7 @@ La version `/en` de la nouvelle page d'accueil attend la validation du français
 | `capaciteMensuelle` | `null` | La phrase « Nous installons … entreprises par mois. » est masquée |
 | `prochainePlace` | `null` | La phrase « Prochaine place : … » est masquée |
 | `garantieActive` | `true` | L'encadré « Garantie 90 jours » et la question FAQ « Et si ça ne marche pas chez nous ? » sont affichés |
+| `prixAuditPublic` | `false` | Le tableau des prix de l'audit (bloc 8) et la question FAQ « Combien ça coûte ? » sont masqués, aussi dans le FAQPage et llms.txt (prix non validés le 02.12.2026) |
 | `photoFondateur` | `false` | Le bloc 11 affiche le texte seul sur 8 colonnes |
 
 ## 3. Visuels (public/visuels/)
@@ -109,6 +110,8 @@ Gardés tels quels, à trancher par vous :
 - **Consentement du formulaire** : texte inchangé.
 
 ## 6. Annexe B : à confirmer avant la mise en production
+
+**Réponses de Tanguy le 02.12.2026, avant la mise en production** : cas 1 à 3 conformes, cas 5 vrai, garantie 90 jours validée. Prix de l'audit non validés pour la publication : masqués (`prixAuditPublic: false`). `capaciteMensuelle` et `prochainePlace` restent à `null`.
 
 1. **Cas 1 à 4, lignes Situation et Résultat.** Le cas 4 est corrigé d'après le bilan du salon (projet LX Salon) : les QR étaient surtout ceux des conseillers et des affiches BMW et MINI, seules les deux voitures exposées avaient leur propre QR ; bilan du 25.10 : 58 personnes ont scanné, 6 contacts, 3 essais. Intervention : « Un code QR sur les affiches et sur les voitures exposées, qui ouvre la fiche du modèle et enregistre le contact du visiteur. » Résultat : « À la fin du salon, les vendeurs ont la liste des contacts et le véhicule qui intéressait chacun. » Les cas 1 à 3 restent à relire avec la réalité de chaque client.
 2. **Cas 5** : la liste des fonctions vraiment tenues par des agents chez LX Studio. Votre configuration indique que le serveur de l'agent de prospection (Hermes) est compromis depuis le 07.09 et doit être éteint : s'il ne tourne pas, la phrase « Chaque matin, les messages de prospection … sont prêts » n'est pas vraie aujourd'hui.
