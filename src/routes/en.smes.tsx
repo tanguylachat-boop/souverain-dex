@@ -1,11 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { MetierPage, metierHead } from "@/components/ia/MetierPage";
-import { metierBySlug } from "@/content/ia/en/metiers";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-const metier = metierBySlug("smes");
-if (!metier) throw new Error("Missing content : smes");
-
+/** The former SMEs page, redirected with its French counterpart /pme (01.12.2026). */
 export const Route = createFileRoute("/en/smes")({
-  head: () => metierHead(metier),
-  component: () => <MetierPage metier={metier} />,
+  beforeLoad: () => {
+    throw redirect({ to: "/en", statusCode: 301 });
+  },
 });

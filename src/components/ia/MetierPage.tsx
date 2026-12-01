@@ -6,7 +6,7 @@ import { PageHero } from "./PageHero";
 import { Problem, Rows, Difference } from "./sections";
 import { CtaPanel, DossierCard, DossierButton } from "./forms";
 import { Faq } from "./Faq";
-import { IconArrow } from "./icons";
+import { numbering } from "./ds";
 import { useContent } from "./lang";
 import { pageMeta, jsonLd, webPage, faqSchema, breadcrumbs, ogImage, SITE_URL } from "@/lib/seo";
 
@@ -55,27 +55,32 @@ export function metierHead(metier: Metier) {
   };
 }
 
-/** Le gabarit commun aux trois pages métier, du premier écran au formulaire. */
+/**
+ * Le gabarit commun aux trois pages métier, du premier écran au formulaire,
+ * dans le système de l'accueil. Les textes restent ceux de chaque page.
+ */
 export function MetierPage({ metier }: { metier: Metier }) {
   const { home, site } = useContent();
   const { HERO, DIFFERENCE, METHOD, FAQ } = home;
+  const n = numbering();
   return (
     <IaPage>
       <PageHero eyebrow={metier.hero.eyebrow} title={metier.hero.title} sub={metier.hero.sub}>
-        <a className="ia-btn is-primary" href={site.bookingHref()} data-magnetic="">
+        <a className="lx-btn" href={site.bookingHref()}>
           {HERO.primary.label}
-          <IconArrow />
         </a>
         {metier.dossier ? <DossierButton local /> : null}
       </PageHero>
       <Rows
         id="taches"
+        num={n()}
         eyebrow={metier.tasks.eyebrow}
         title={metier.tasks.title}
         items={metier.tasks.items}
       />
-      <Problem title={metier.problem.title} blocks={metier.problem.blocks} />
+      <Problem num={n()} title={metier.problem.title} blocks={metier.problem.blocks} />
       <Difference
+        num={n()}
         eyebrow={DIFFERENCE.eyebrow}
         title={metier.difference.title}
         columns={DIFFERENCE.columns}
@@ -83,19 +88,21 @@ export function MetierPage({ metier }: { metier: Metier }) {
       />
       <Rows
         id="methode"
+        num={n()}
         eyebrow={METHOD.eyebrow}
         title={metier.method.title}
         items={metier.method.steps}
         note={METHOD.guarantee}
       />
-      {metier.dossier ? <DossierCard /> : null}
+      {metier.dossier ? <DossierCard num={n()} /> : null}
       <Faq
+        num={n()}
         eyebrow={FAQ.eyebrow}
         title={FAQ.title}
         entries={metier.faq}
         dossierOnPage={metier.dossier}
       />
-      <CtaPanel title={metier.form.title} text={metier.form.text} />
+      <CtaPanel num={n()} title={metier.form.title} text={metier.form.text} />
     </IaPage>
   );
 }

@@ -101,7 +101,7 @@ export const ORGANIZATION = {
   name: SITE_NAME,
   url: `${SITE_URL}/`,
   description:
-    "Installation d'intelligence artificielle sur site (IA locale, souveraine, on-premise) pour les fiduciaires, les administrations et les PME de Suisse romande : une machine dans vos locaux, une tâche précise qui tourne seule, aucune donnée qui quitte vos murs.",
+    "Agents IA installés dans chaque service des PME de Suisse romande : prospection, réponses, offres, facturation et relances. Données hébergées en Suisse, sur le serveur du client ou en datacenter suisse.",
   email: SITE.email,
   telephone: PHONE_E164,
   image: OG_IMAGE,

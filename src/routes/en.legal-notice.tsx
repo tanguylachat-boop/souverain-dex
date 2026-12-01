@@ -34,11 +34,11 @@ export const Route = createFileRoute("/en/legal-notice")({
 function LegalNotice() {
   return (
     <IaPage>
-      <section className="ia-plain">
-        <div className="ia-container">
-          <article className="ia-article">
+      <section className="lx-legal">
+        <div className="lx-container">
+          <article className="lx-article">
             <h1>Legal notice</h1>
-            <p className="is-meta">Last updated: 05.11.2026</p>
+            <p className="lx-meta">Last updated: 30.11.2026</p>
 
             <h2>Site publisher</h2>
             <p>
@@ -61,16 +61,15 @@ function LegalNotice() {
 
             <h2>Hosting</h2>
             <p>
-              This site is hosted by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107,
+              This site is hosted by Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723,
               United States.
             </p>
 
             <h2>Intellectual property</h2>
             <p>
               All the content of this site (texts, illustrations, structure) is the property of LX
-              Studio. The logos of the clients mentioned remain the property of their owners and are
-              displayed with their consent. Any reproduction, even partial, without prior written
-              authorisation is prohibited.
+              Studio. Any reproduction, even partial, without prior written authorisation is
+              prohibited.
             </p>
 
             <h2>Liability</h2>

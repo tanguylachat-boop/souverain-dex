@@ -81,7 +81,7 @@ export const submitDiagnostic = createServerFn({ method: "POST" })
       `Téléphone : ${data.phone}`,
       `Collaborateurs : ${data.size}`,
       "",
-      "Tâche qui prend le plus de temps :",
+      "Tâche ou service qui prend le plus de temps :",
       data.task,
     ].join("\n");
     const { delivered } = await send({

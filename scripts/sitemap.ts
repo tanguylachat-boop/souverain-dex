@@ -25,7 +25,7 @@ const abs = (p: string) => (p === "/" ? `${SITE_URL}/` : `${SITE_URL}${p}`);
  * un texte de l'accueil, d'une page métier ou de la page sécurité change
  * (les articles portent leur propre date `updated`).
  */
-const PAGES_UPDATED = "2026-11-05";
+const PAGES_UPDATED = "2026-11-30";
 const NOINDEX = new Set([
   "/mentions-legales",
   "/politique-de-confidentialite",

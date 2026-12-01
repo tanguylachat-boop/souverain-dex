@@ -1,71 +1,54 @@
-import { useRouterState } from "@tanstack/react-router";
-import { alternate } from "@/content/ia/lang";
-import { Mesh } from "./Mesh";
 import { L, useContent } from "./lang";
 
-/** Pied de page de nuit : la nappe, un filet dégradé en haut, quatre colonnes, la langue. */
+/**
+ * Le pied de page, fond encre : le nom centré (le seul élément centré du
+ * site), puis quatre colonnes (coordonnées, secteurs réglementés, sécurité
+ * et analyses, informations légales) et la ligne de fin.
+ */
 export function Footer() {
-  const { site, ui, lang } = useContent();
-  const { FOOTER, SITE } = site;
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const switchTo = alternate(pathname) ?? (lang === "fr" ? "/en" : "/");
-  const switchLang = lang === "fr" ? "en" : "fr";
+  const { site, ui } = useContent();
+  const { SITE, FOOTER } = site;
   return (
-    <footer className="ia-footer ia-night">
-      <Mesh intensity={0.7} />
-      <div className="ia-container">
-        <div className="ia-footer-grid">
+    <footer className="lx-footer">
+      <div className="lx-container">
+        <L to={ui.paths.home} className="lx-footer-logo" aria-label={ui.brandHome}>
+          {FOOTER.brand}
+        </L>
+        <div className="lx-footer-cols">
           <div>
-            <L to={ui.paths.home} className="ia-brand" aria-label={ui.brandHome}>
-              <i aria-hidden="true" />
-              <span>{FOOTER.brand}</span>
-            </L>
-            <p className="ia-footer-claim">{FOOTER.claim}</p>
-            <address className="ia-footer-contact" style={{ fontStyle: "normal" }}>
+            <p className="lx-label" id="ft-contact">
+              {FOOTER.contactTitle}
+            </p>
+            <address className="lx-footer-address" aria-labelledby="ft-contact">
+              {SITE.name}
+              <br />
+              {SITE.address.street}
+              <br />
+              {SITE.address.zip} {SITE.address.city}
+              <br />
               <a href={SITE.phoneHref}>{SITE.phone}</a>
+              <br />
               <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-              <span>
-                {SITE.address.street ? (
-                  <>
-                    {SITE.address.street}
-                    <br />
-                  </>
-                ) : null}
-                {SITE.address.zip} {SITE.address.city}, {SITE.address.country}
-              </span>
             </address>
           </div>
-          {FOOTER.columns.map((col) => (
+          {FOOTER.columns.map((col, i) => (
             <div key={col.title}>
-              <h2 className="ia-footer-h">{col.title}</h2>
-              <ul className="ia-footer-list">
-                {col.links.map((l) => (
-                  <li key={l.label}>
-                    {"hash" in l && l.hash ? (
-                      <L to={l.to} hash={l.hash}>
-                        {l.label}
-                      </L>
-                    ) : (
-                      <L to={l.to}>{l.label}</L>
-                    )}
+              <p className="lx-label" id={`ft-col-${i}`}>
+                {col.title}
+              </p>
+              <ul className="lx-footer-links" aria-labelledby={`ft-col-${i}`}>
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <L to={link.to} hash={"hash" in link ? link.hash : undefined}>
+                      {link.label}
+                    </L>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
-        <div className="ia-footer-bottom">
-          <span>
-            {new Date().getFullYear()} {FOOTER.copyright}
-          </span>
-          <span>
-            {FOOTER.madeIn}
-            {" · "}
-            <L to={switchTo} hrefLang={switchLang} lang={switchLang} title={ui.switchTitle}>
-              {ui.switchLabel}
-            </L>
-          </span>
-        </div>
+        <p className="lx-footer-base">{FOOTER.baseline}</p>
       </div>
     </footer>
   );

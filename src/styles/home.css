@@ -1,0 +1,584 @@
+/*
+ * La page d'accueil, bloc par bloc (brief de refonte 2027, section 6).
+ */
+
+/* --------------------------------------------------------------------------
+ * Bloc 1 : premier écran
+ * ------------------------------------------------------------------------ */
+.lx-hero {
+  padding-block: 32px 64px;
+}
+.lx-hero .lx-grid {
+  row-gap: 48px;
+  align-items: start;
+}
+/* Le filet de 2px en signal sous l'étiquette. */
+.lx-hero-label::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin-top: 16px;
+  background: var(--signal);
+}
+.lx-hero-title {
+  margin-top: 24px;
+}
+.lx-hero-sub {
+  margin-top: 24px;
+}
+.lx-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 32px;
+}
+/* Tablette : le visuel 4:5 passe sous le texte sans dépasser 560px de large. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .lx-hero-visual {
+    max-width: 560px;
+  }
+}
+@media (min-width: 1024px) {
+  .lx-hero {
+    padding-block: 72px 96px;
+  }
+  .lx-hero-text {
+    grid-column: 1 / span 7;
+  }
+  .lx-hero-visual {
+    grid-column: 8 / span 5;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Bloc 2 : bandeau de faits
+ * ------------------------------------------------------------------------ */
+.lx-facts {
+  margin-bottom: var(--espace-section);
+}
+.lx-facts-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--filet);
+}
+.lx-facts-list li {
+  padding: 20px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+/* Deux par deux : filet vertical entre les colonnes, filet entre les rangées. */
+.lx-facts-list li:nth-child(odd) {
+  padding-left: 0;
+}
+.lx-facts-list li:nth-child(even) {
+  border-left: 1px solid var(--filet);
+}
+.lx-facts-list li:nth-child(n + 3) {
+  border-top: 1px solid var(--filet);
+}
+.lx-facts-list li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+/* Sur une ligne : un filet vertical entre chaque fait. */
+@media (min-width: 1024px) {
+  .lx-facts-list {
+    grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  }
+  .lx-facts-list li,
+  .lx-facts-list li:nth-child(odd),
+  .lx-facts-list li:nth-child(n + 3) {
+    padding: 24px var(--gouttiere);
+    border-top: 0;
+  }
+  .lx-facts-list li:first-child {
+    padding-left: 0;
+  }
+  .lx-facts-list li:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+  .lx-facts-list li + li {
+    border-left: 1px solid var(--filet);
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Lignes numérotées (blocs 3 et 8) : le numéro décoratif en signal, dessiné
+ * par la feuille de style comme celui des sections.
+ * ------------------------------------------------------------------------ */
+.lx-lines {
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-lines > li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 0 16px;
+  padding-block: 24px;
+  border-top: 1px solid var(--filet);
+  font-family: var(--serif);
+  font-size: var(--t-h3);
+  line-height: 1.3;
+}
+.lx-lines > li::before {
+  content: attr(data-num);
+  content: attr(data-num) / "";
+  padding-top: 0.35em;
+  font-family: var(--sans);
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--signal);
+}
+@media (min-width: 1024px) {
+  .lx-lines {
+    margin-top: 64px;
+  }
+  .lx-lines > li {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gouttiere);
+    padding-block: 32px;
+  }
+  .lx-lines > li::before {
+    grid-column: 1 / span 1;
+  }
+  .lx-lines > li > span {
+    grid-column: 2 / span 9;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Lignes à deux colonnes (blocs 4 et 10) : un titre H3 à gauche sur 4
+ * colonnes, le texte à droite sur 8, des filets entre les lignes.
+ * ------------------------------------------------------------------------ */
+.lx-rows {
+  margin-top: 48px;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 8px;
+  padding-block: 24px;
+  border-top: 1px solid var(--filet);
+}
+.lx-row > * {
+  grid-column: 1 / -1;
+}
+@media (min-width: 768px) {
+  .lx-row > :first-child {
+    grid-column: 1 / span 4;
+  }
+  .lx-row > :last-child {
+    grid-column: 5 / span 8;
+  }
+}
+@media (min-width: 1024px) {
+  .lx-rows {
+    margin-top: 64px;
+  }
+  .lx-row {
+    padding-block: 32px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Bloc 5 : l'image forte (section sombre)
+ * ------------------------------------------------------------------------ */
+.lx-statement-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--t-h2);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+@media (min-width: 1024px) {
+  .lx-statement-text {
+    grid-column: 1 / span 9;
+  }
+}
+
+/* Ligne courte sous un titre de section, en texte secondaire. */
+.lx-sec-sub {
+  margin-top: 20px;
+  color: var(--gris);
+}
+
+/* --------------------------------------------------------------------------
+ * Bloc 6 : études de cas
+ * ------------------------------------------------------------------------ */
+.lx-cases {
+  margin-top: 48px;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-case {
+  padding-block: 32px 40px;
+  border-top: 1px solid var(--filet);
+}
+.lx-case-title {
+  margin-top: 8px;
+  max-width: 26em;
+}
+.lx-case-body {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 32px;
+  margin-top: 28px;
+}
+.lx-case-body > * {
+  grid-column: 1 / -1;
+}
+.lx-case-parts {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+}
+.lx-case-parts dd {
+  margin: 4px 0 0;
+  max-width: var(--mesure);
+}
+
+/* Les cas repliés : le résumé porte l'étiquette, le titre et le signe + ou −. */
+details.lx-case {
+  padding-bottom: 32px;
+}
+.lx-case-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  list-style: none;
+  cursor: pointer;
+}
+.lx-case-summary::-webkit-details-marker {
+  display: none;
+}
+.lx-case-summary > * {
+  grid-column: 1;
+}
+.lx-case-summary::after {
+  content: "+";
+  content: "+" / "";
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--sans);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+}
+details[open] > .lx-case-summary::after {
+  content: "−";
+  content: "−" / "";
+}
+.lx-case-summary:hover .lx-case-title {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 0.2em;
+}
+
+.lx-cases-note {
+  margin-top: 32px;
+}
+
+@media (min-width: 1024px) {
+  .lx-cases {
+    margin-top: 64px;
+  }
+  .lx-case {
+    padding-block: 40px 48px;
+  }
+  .lx-case-parts {
+    grid-column: 1 / span 7;
+  }
+  .lx-case-visual {
+    grid-column: 9 / span 4;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Bloc 7 : trois chiffres et leurs sources
+ * ------------------------------------------------------------------------ */
+.lx-figures {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px var(--gouttiere);
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lx-figures > li {
+  padding-top: 24px;
+  border-top: 1px solid var(--filet);
+}
+.lx-figures-text {
+  margin: 20px 0 0;
+  max-width: 30em;
+}
+.lx-figures-source {
+  margin-top: 16px;
+}
+@media (min-width: 1024px) {
+  .lx-figures {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 64px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Bloc 8 : la méthode et le prix de l'audit
+ * ------------------------------------------------------------------------ */
+.lx-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--gouttiere);
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lx-steps > li {
+  padding-block: 24px;
+  border-top: 1px solid var(--filet);
+}
+.lx-steps > li::before {
+  content: attr(data-num);
+  content: attr(data-num) / "";
+  display: block;
+  margin-bottom: 16px;
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--signal);
+}
+.lx-steps p {
+  margin: 12px 0 0;
+}
+
+.lx-table {
+  width: 100%;
+  max-width: var(--mesure);
+  margin-top: 48px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.lx-table th,
+.lx-table td {
+  padding: 16px 24px 16px 0;
+  border-bottom: 1px solid var(--filet);
+  vertical-align: top;
+  font-weight: 400;
+}
+.lx-table thead th {
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gris);
+}
+.lx-table td {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .lx-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 64px;
+  }
+  .lx-steps > li {
+    padding-block: 28px 0;
+  }
+  .lx-table {
+    margin-top: 80px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Bloc 9 : l'offre et la garantie (section sombre)
+ * ------------------------------------------------------------------------ */
+.lx-offer {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 48px;
+  margin-top: 48px;
+}
+.lx-offer > * {
+  grid-column: 1 / -1;
+}
+.lx-offer-list ul {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-offer-list li {
+  padding-block: 14px;
+  border-top: 1px solid var(--filet);
+}
+.lx-offer-box {
+  align-self: start;
+  padding: 32px 24px;
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+}
+.lx-offer-box p {
+  margin: 16px 0 0;
+}
+.lx-offer-box .lx-btn,
+.lx-offer-side .lx-btn {
+  margin-top: 28px;
+}
+.lx-offer-capacity {
+  margin: 20px 0 0;
+  font-weight: 500;
+}
+.lx-offer-side {
+  align-self: start;
+}
+@media (min-width: 1024px) {
+  .lx-offer {
+    margin-top: 64px;
+  }
+  .lx-offer-list {
+    grid-column: 1 / span 6;
+  }
+  .lx-offer-box,
+  .lx-offer-side {
+    grid-column: 8 / span 5;
+  }
+  .lx-offer-box {
+    padding: 40px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Bloc 10 : sécurité
+ * ------------------------------------------------------------------------ */
+.lx-security {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 32px;
+  margin-top: 32px;
+}
+.lx-security > * {
+  grid-column: 1 / -1;
+}
+.lx-after-rows {
+  margin: 32px 0 0;
+}
+@media (min-width: 1024px) {
+  .lx-security {
+    margin-top: 40px;
+  }
+  .lx-security-text {
+    grid-column: 1 / span 7;
+  }
+  .lx-security-visual {
+    grid-column: 9 / span 4;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Bloc 11 : le fondateur
+ * ------------------------------------------------------------------------ */
+.lx-founder {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 32px;
+  margin-top: 32px;
+}
+.lx-founder > * {
+  grid-column: 1 / -1;
+}
+.lx-founder-text {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: var(--t-h3);
+  font-weight: 400;
+  line-height: 1.4;
+}
+@media (min-width: 1024px) {
+  .lx-founder {
+    margin-top: 40px;
+  }
+  .lx-founder-text {
+    grid-column: 1 / span 8;
+  }
+  .lx-founder.has-photo .lx-founder-photo {
+    grid-column: 1 / span 4;
+  }
+  .lx-founder.has-photo .lx-founder-text {
+    grid-column: 6 / span 6;
+    align-self: end;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Bloc 12 : questions fréquentes (<details> natifs, sans animation)
+ * ------------------------------------------------------------------------ */
+.lx-faq {
+  margin-top: 32px;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-faq-item {
+  border-top: 1px solid var(--filet);
+}
+.lx-faq-item > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 24px;
+  padding-block: 20px;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: var(--t-h3);
+  font-weight: 400;
+  line-height: 1.3;
+}
+.lx-faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.lx-faq-item > summary::after {
+  content: "+";
+  content: "+" / "";
+  font-family: var(--sans);
+  font-size: 28px;
+  line-height: 1;
+}
+.lx-faq-item[open] > summary::after {
+  content: "−";
+  content: "−" / "";
+}
+.lx-faq-item > summary:hover > span {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 0.2em;
+}
+.lx-faq-item > p {
+  margin: 0;
+  padding-bottom: 24px;
+}
+@media (min-width: 1024px) {
+  .lx-faq {
+    max-width: calc((var(--largeur) - 11 * var(--gouttiere)) / 12 * 9 + 8 * var(--gouttiere));
+    margin-top: 40px;
+  }
+}

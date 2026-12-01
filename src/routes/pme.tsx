@@ -1,11 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { MetierPage, metierHead } from "@/components/ia/MetierPage";
-import { metierBySlug } from "@/content/ia/metiers";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-const metier = metierBySlug("pme");
-if (!metier) throw new Error("Contenu manquant : pme");
-
+/**
+ * L'ancienne page PME : l'accueil parle désormais aux PME, les deux pages se
+ * faisaient concurrence. Redirection permanente (décision de Tanguy, 01.12.2026).
+ */
 export const Route = createFileRoute("/pme")({
-  head: () => metierHead(metier),
-  component: () => <MetierPage metier={metier} />,
+  beforeLoad: () => {
+    throw redirect({ to: "/", statusCode: 301 });
+  },
 });

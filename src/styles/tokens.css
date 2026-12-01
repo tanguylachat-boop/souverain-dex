@@ -1,0 +1,62 @@
+/*
+ * Les jetons du système de design (brief de refonte 2027, section 4). Toute
+ * couleur, police, taille et tout espacement du site vient de ce fichier.
+ *
+ * Interdits : dégradés, transparences, flou d'arrière-plan, ombres portées,
+ * toute couleur absente de cette liste. `--signal` ne sert qu'aux numéros de
+ * section, au soulignement des liens au survol et au filet sous l'étiquette
+ * du premier écran : jamais en fond, jamais sur un bouton.
+ */
+:root {
+  /* Couleurs */
+  --encre: #050a24; /* texte principal, fonds sombres, boutons pleins */
+  --papier: #f6f4ef; /* fond de page */
+  --blanc: #ffffff; /* fond des blocs en retrait */
+  --gris: #5a6072; /* texte secondaire, légendes */
+  --filet: #d9d6ce; /* lignes de séparation de 1px */
+  --signal: #d52b1e; /* accent unique */
+  --encre-survol: #1a2147; /* survol du bouton principal */
+
+  /* Familles : Source Serif 4 pour les titres, Inter pour le texte et l'interface */
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Tailles de texte */
+  --t-h1: clamp(40px, 6vw, 76px);
+  --t-h2: clamp(30px, 3.6vw, 48px);
+  --t-h3: 24px;
+  --t-corps: 17px;
+  --t-etiquette: 13px;
+  --t-chiffre: clamp(48px, 6vw, 88px);
+  --t-bouton: 16px;
+  --mesure: 640px; /* largeur maximale d'un paragraphe */
+
+  /* Grille et espacements */
+  --largeur: 1200px;
+  --gouttiere: 24px;
+  --marge: 24px;
+  --espace-section: 80px;
+  --entete: 72px;
+
+  /* Composants */
+  --rayon: 2px;
+  --bouton-hauteur: 52px;
+  --bouton-marge: 28px;
+
+  /* Mouvement : une seule apparition au défilement */
+  --apparition-distance: 12px;
+  --apparition-duree: 400ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --t-corps: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --marge: 48px;
+    --espace-section: 144px;
+  }
+}

@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
-import { Mesh } from "./Mesh";
-import { Words, Eyebrow, T, vars } from "./text";
+import { T, nb } from "./text";
 
 /**
- * Premier écran des pages intérieures : la même nuit que l'accueil, plus
- * court, avec le titre révélé mot à mot et un chapeau.
+ * Premier écran des pages intérieures, dans le système de l'accueil : fond
+ * papier, étiquette soulignée du filet de 2px en signal, titre H1, chapeau,
+ * puis le bouton principal et un lien secondaire. Rien n'y apparaît au
+ * défilement : tout est lisible dès le premier affichage.
  */
 export function PageHero({
   eyebrow,
@@ -20,27 +21,19 @@ export function PageHero({
   meta?: ReactNode;
 }) {
   return (
-    <section className="ia-page-hero ia-night" data-dark-hero="" aria-labelledby="page-title">
-      <Mesh always intensity={0.85} />
-      <div className="ia-hero-grad" aria-hidden="true" />
-      <div className="ia-container">
-        <Eyebrow now>{eyebrow}</Eyebrow>
-        <Words as="h1" id="page-title" className="ia-page-title" text={title} now />
+    <section className="lx-pagehead" aria-labelledby="page-title">
+      <div className="lx-container">
+        <p className="lx-label lx-hero-label">{eyebrow}</p>
+        <h1 id="page-title" className="lx-h1 lx-pagehead-title">
+          {nb(title)}
+        </h1>
         {sub ? (
-          <p className="ia-page-sub" data-rv="" data-now="" style={vars({ "--d": 450 })}>
+          <p className="lx-text lx-pagehead-sub">
             <T>{sub}</T>
           </p>
         ) : null}
-        {meta ? (
-          <div data-rv="" data-now="" style={vars({ "--d": 550 })}>
-            {meta}
-          </div>
-        ) : null}
-        {children ? (
-          <div className="ia-btn-row" data-rv="" data-now="" style={vars({ "--d": 600 })}>
-            {children}
-          </div>
-        ) : null}
+        {meta}
+        {children ? <div className="lx-pagehead-actions">{children}</div> : null}
       </div>
     </section>
   );

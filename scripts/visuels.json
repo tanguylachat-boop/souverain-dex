@@ -1,0 +1,42 @@
+{
+  "endpoint": "marketing-studio/image/flare",
+  "variants": 2,
+  "defaults": {
+    "quality": "max",
+    "resolution": "2k",
+    "enhance_prompt": false
+  },
+  "suffix": "Premium editorial architecture photography, medium-format camera, 45mm lens, f/8, tack-sharp detail, natural daylight with soft directional shadows, high dynamic range, refined neutral grade of warm off-white, pale oak, raw concrete and deep navy accents. Contemporary Swiss design, brand-new and immaculate. Every surface plain and unmarked, with no lettering, logos, flags or signage. No visible faces. No screen showing an interface. Realistic present-day equipment.",
+  "visuals": [
+    {
+      "name": "hero",
+      "aspect_ratio": "3:4",
+      "prompt": "Vertical fine-art photograph in a bright, empty hall of raw concrete and pale oak. One person in a navy jacket, seen from behind and walking away, small in the frame. Three tall windows outside the frame send three beams of low morning sun, so the person casts exactly three separate, long, crisp shadows that fan out across the floor in three different directions. Nothing else in the space. Vast negative space, calm and confident."
+    },
+    {
+      "name": "cas-sanitaire",
+      "aspect_ratio": "3:2",
+      "prompt": "Close-medium photograph of a brand-new heating plant room in a contemporary Swiss apartment building. A matt-white heat pump unit, perfectly aligned copper and brushed stainless-steel pipework, pipes insulated in clean light grey, brass valves and a compact circulation pump, every joint precise. Smooth white walls, light-grey resin floor. A high horizontal window strip pours soft daylight across the pipes, with crisp highlights on the copper. Gentle depth of field toward the back wall. The installation looks flawless, the work of a top craftsman."
+    },
+    {
+      "name": "cas-techniciens",
+      "aspect_ratio": "3:2",
+      "prompt": "Close photograph of a plumber's hands holding a smartphone in a freshly finished high-end bathroom in Geneva. Only the hands and the cuff of a navy work jacket are visible; the plain back of the phone faces the camera. Behind, softly out of focus: large-format pale stone tiles, a floating oak vanity, a brushed-brass tap, a walk-in shower with clear glass, a tidy open toolbox resting on a protective cloth. Soft daylight from a frosted window, quiet reflections on stone and brass."
+    },
+    {
+      "name": "cas-boissons",
+      "aspect_ratio": "3:2",
+      "prompt": "Wide photograph inside a modern beverage distribution warehouse lit by long skylights. Foreground: a perfectly assembled customer order on a wooden pallet, stacked crates of clear and green glass bottles, cleanly shrink-wrapped and ready to ship. Behind it, identical prepared orders lined up in a straight row toward an open loading dock where bright daylight floods across a clean concrete floor. Tall pale-grey steel racking, symmetrical and orderly. Bottles and crates carry no labels and no branding."
+    },
+    {
+      "name": "cas-automobile",
+      "aspect_ratio": "3:2",
+      "prompt": "Photograph of a minimalist car exhibition stand at a regional trade fair, just before opening. A sleek, unbadged contemporary electric saloon in deep navy blue, three-quarter front view, on a pale polished concrete floor under soft warm-white spotlights. In the foreground, slightly out of focus, a slim matt-white pedestal holding a small square plate that shows only a QR code pattern. Behind, a large plain light-grey wall and the quiet hall. The car has no badge, no emblem, no lettering and no licence plate."
+    },
+    {
+      "name": "securite",
+      "aspect_ratio": "3:2",
+      "prompt": "Photograph of a compact server installed in a built-in solid oak cabinet in a contemporary Swiss office, the cabinet door open. A small dark-grey server unit and a network switch with neatly bundled navy network cables, one soft white status light. Beside the cabinet, a large window frames a calm view of the Swiss Alps in clear morning light, slightly out of focus. White walls, pale oak, precise joinery. The scene feels quiet, secure and discreet."
+    }
+  ]
+}

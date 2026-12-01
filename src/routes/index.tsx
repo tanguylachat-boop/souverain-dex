@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { HomePage, homeHead } from "@/components/ia/pages";
+import { HomePage } from "@/components/ia/home/HomePage";
+import { accueilHead } from "@/components/ia/home/head";
 
-/** Page d'accueil en français. Le corps et les balises sont dans components/ia/pages.tsx. */
+/** Page d'accueil en français. Le corps est dans components/ia/home, le contenu dans content/home.ts. */
 export const Route = createFileRoute("/")({
-  head: () => homeHead("fr"),
+  head: accueilHead,
   component: HomePage,
 });

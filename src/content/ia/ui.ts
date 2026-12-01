@@ -80,7 +80,6 @@ export const UI = {
     home: "/",
     fiduciaires: "/fiduciaires",
     administrations: "/administrations",
-    pme: "/pme",
     securite: "/securite",
     ressources: "/ressources",
     mentions: "/mentions-legales",

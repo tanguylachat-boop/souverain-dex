@@ -33,11 +33,11 @@ export const Route = createFileRoute("/politique-de-confidentialite")({
 function PolitiqueConfidentialite() {
   return (
     <IaPage>
-      <section className="ia-plain">
-        <div className="ia-container">
-          <article className="ia-article">
+      <section className="lx-legal">
+        <div className="lx-container">
+          <article className="lx-article">
             <h1>Politique de confidentialité</h1>
-            <p className="is-meta">
+            <p className="lx-meta">
               Conçue pour respecter la loi fédérale sur la protection des données (LPD). Dernière
               mise à jour : 24.10.2026
             </p>

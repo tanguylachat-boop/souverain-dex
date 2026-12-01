@@ -2,13 +2,12 @@ import type { Lang } from "@/content/ia/lang";
 import { content } from "@/content/ia/bundle";
 import type { Resource, ResourceBlock } from "@/content/ia/ressources";
 import { IaPage } from "./Shell";
-import { Hero } from "./Hero";
 import { PageHero } from "./PageHero";
-import { LogoBand, Demo, Problem, Rows, Difference, Sectors, Posts } from "./sections";
+import { Demo, Problem, Rows, Difference, Sectors, Posts } from "./sections";
 import { CtaPanel, DossierCard, DossierButton } from "./forms";
 import { Faq } from "./Faq";
-import { IconArrow, IconCheck } from "./icons";
-import { T, vars } from "./text";
+import { FactsBand, numbering } from "./ds";
+import { T } from "./text";
 import { L, fmtDate, useContent } from "./lang";
 import {
   pageMeta,
@@ -86,19 +85,33 @@ export function homeHead(lang: Lang) {
   };
 }
 
+/**
+ * L'accueil anglais, à /en : ses textes actuels, dans le nouveau système, en
+ * attendant la traduction de la nouvelle page d'accueil (phase 3 du brief de
+ * refonte). Les logos clients sont retirés, comme sur l'accueil français.
+ */
 export function HomePage() {
-  const { home, ressources } = useContent();
-  const { DIFFERENCE, METHOD, ARTICLES_TEASER, FAQ } = home;
+  const { home, ressources, site } = useContent();
+  const { HERO, DIFFERENCE, METHOD, ARTICLES_TEASER, FAQ } = home;
   const teaser: Resource[] = ARTICLES_TEASER.slugs
     .map((slug) => ressources.resourceBySlug(slug))
     .filter((r): r is Resource => !!r);
+  const n = numbering();
   return (
     <IaPage>
-      <Hero />
-      <Demo />
-      <LogoBand />
-      <Problem />
+      <PageHero eyebrow={HERO.eyebrow} title={HERO.title} sub={HERO.sub}>
+        <a className="lx-btn" href={site.bookingHref()}>
+          {HERO.primary.label}
+        </a>
+        <a className="lx-link" href={HERO.secondary.to}>
+          {HERO.secondary.label} →
+        </a>
+      </PageHero>
+      <FactsBand items={site.TRUST} />
+      <Demo num={n()} />
+      <Problem num={n()} />
       <Difference
+        num={n()}
         eyebrow={DIFFERENCE.eyebrow}
         title={DIFFERENCE.title}
         columns={DIFFERENCE.columns}
@@ -106,20 +119,22 @@ export function HomePage() {
       />
       <Rows
         id="methode"
+        num={n()}
         eyebrow={METHOD.eyebrow}
         title={METHOD.title}
         items={METHOD.steps}
         note={METHOD.guarantee}
       />
-      <Sectors />
+      <Sectors num={n()} />
       <Posts
+        num={n()}
         eyebrow={ARTICLES_TEASER.eyebrow}
         title={ARTICLES_TEASER.title}
         items={teaser}
         cta={ARTICLES_TEASER.cta}
       />
-      <CtaPanel />
-      <Faq eyebrow={FAQ.eyebrow} title={FAQ.title} entries={FAQ.entries} />
+      <CtaPanel num={n()} />
+      <Faq num={n()} eyebrow={FAQ.eyebrow} title={FAQ.title} entries={FAQ.entries} />
     </IaPage>
   );
 }
@@ -159,70 +174,68 @@ export function SecuritePage() {
         <DossierButton local />
       </PageHero>
 
-      <section className="ia-section is-tight" aria-labelledby="secs-title">
-        <div className="ia-container">
-          <h2 id="secs-title" className="ia-sr">
+      <section className="lx-section" aria-labelledby="mesures-titre">
+        <div className="lx-container">
+          <h2 id="mesures-titre" className="lx-label lx-sec-label" data-num="01">
             {ui.securite.measuresTitle}
           </h2>
           <nav aria-label={ui.securite.tocLabel}>
-            <ul className="ia-toc" style={{ marginTop: 0 }}>
-              {SECURITE_SECTIONS.map((s, i) => (
-                <li key={s.id} data-rv="" style={vars({ "--d": Math.min(i, 5) * 40 })}>
+            <ul className="lx-toc">
+              {SECURITE_SECTIONS.map((s) => (
+                <li key={s.id}>
                   <a href={`#${s.id}`}>{s.title}</a>
                 </li>
               ))}
             </ul>
           </nav>
-          <div className="ia-secs">
+          <div className="lx-measures">
             {SECURITE_SECTIONS.map((s) => (
-              <article key={s.id} id={s.id} className="ia-sec" data-rv="">
-                <h2>{s.title}</h2>
-                <p className="ia-sec-summary">
-                  <T>{s.summary}</T>
-                </p>
-                <ul>
-                  {s.points.map((point) => (
-                    <li key={point}>
-                      <IconCheck />
-                      <span>
+              <article key={s.id} id={s.id} className="lx-measure" data-rv="">
+                <h3 className="lx-h3">{s.title}</h3>
+                <div>
+                  <p className="lx-text lx-measure-summary">
+                    <T>{s.summary}</T>
+                  </p>
+                  <ul className="lx-points">
+                    {s.points.map((point) => (
+                      <li key={point}>
                         <T>{point}</T>
-                      </span>
+                      </li>
+                    ))}
+                  </ul>
+                  {s.source ? (
+                    <p className="lx-meta">
+                      {ui.securite.sourceLabel}{" "}
+                      <a href={s.source.url} target="_blank" rel="noopener noreferrer">
+                        {s.source.label}
+                      </a>
+                    </p>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+            <article id="engagements" className="lx-measure" data-rv="">
+              <h3 className="lx-h3">{ui.securite.engagementsTitle}</h3>
+              <div>
+                <p className="lx-text lx-measure-summary">{ui.securite.engagementsSummary}</p>
+                <ul className="lx-points">
+                  {SECURITE_ENGAGEMENTS.map((e) => (
+                    <li key={e}>
+                      <T>{e}</T>
                     </li>
                   ))}
                 </ul>
-                {s.source ? (
-                  <p className="ia-sec-source">
-                    {ui.securite.sourceLabel}{" "}
-                    <a href={s.source.url} target="_blank" rel="noopener noreferrer">
-                      {s.source.label}
-                    </a>
-                  </p>
-                ) : null}
-              </article>
-            ))}
-            <article id="engagements" className="ia-sec" data-rv="">
-              <h2>{ui.securite.engagementsTitle}</h2>
-              <p className="ia-sec-summary">{ui.securite.engagementsSummary}</p>
-              <ul>
-                {SECURITE_ENGAGEMENTS.map((e) => (
-                  <li key={e}>
-                    <IconCheck />
-                    <span>
-                      <T>{e}</T>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="ia-sec-source">
-                {ui.securite.versionLine(SECURITE_VERSION.version, SECURITE_VERSION.date)}
-              </p>
+                <p className="lx-meta">
+                  {ui.securite.versionLine(SECURITE_VERSION.version, SECURITE_VERSION.date)}
+                </p>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <DossierCard />
-      <CtaPanel title={ui.securite.ctaTitle} text={ui.securite.ctaText} />
+      <DossierCard num="02" />
+      <CtaPanel num="03" title={ui.securite.ctaTitle} text={ui.securite.ctaText} />
     </IaPage>
   );
 }
@@ -278,11 +291,12 @@ export function ResourcesPage() {
       <PageHero eyebrow={ui.resources.eyebrow} title={ui.resources.title} sub={ui.resources.sub} />
       <Posts
         id="articles"
+        num="01"
         eyebrow={ui.resources.listEyebrow}
         title={ui.resources.listTitle}
         items={ressources.ALL_RESOURCES}
       />
-      <CtaPanel />
+      <CtaPanel num="02" />
     </IaPage>
   );
 }
@@ -346,15 +360,13 @@ function Prose({ block, summaryLabel }: { block: ResourceBlock; summaryLabel: st
     case "quote":
       return (
         <blockquote>
-          <p style={{ margin: 0, color: "inherit", fontSize: "inherit", lineHeight: "inherit" }}>
-            {block.text}
-          </p>
+          <p>{block.text}</p>
         </blockquote>
       );
     case "resume":
       return (
-        <aside className="ia-resume" aria-label={summaryLabel}>
-          <strong>{summaryLabel}</strong>
+        <aside className="lx-resume" aria-label={summaryLabel}>
+          <p className="lx-label">{summaryLabel}</p>
           <ul>
             {block.items.map((item) => (
               <li key={item}>{item}</li>
@@ -364,8 +376,8 @@ function Prose({ block, summaryLabel }: { block: ResourceBlock; summaryLabel: st
       );
     case "example":
       return (
-        <figure className="ia-example">
-          <figcaption>{block.title}</figcaption>
+        <figure className="lx-example">
+          <figcaption className="lx-label">{block.title}</figcaption>
           <dl>
             {block.lines.map((line) => {
               const [label, value = ""] = line.split(/\s*:\s*(.*)/s);
@@ -393,9 +405,9 @@ export function ResourcePage({ r }: { r: Resource }) {
         eyebrow={r.tag}
         title={r.title}
         meta={
-          <p className="ia-article-meta" style={{ color: "rgba(246,249,255,0.7)" }}>
+          <p className="lx-meta lx-article-meta">
             <span>
-              {ui.by} <strong style={{ color: "#f6f9ff" }}>{r.author}</strong>
+              {ui.by} <strong>{r.author}</strong>
             </span>
             <time dateTime={r.published}>{fmtDate(r.published)}</time>
             {r.updated && r.updated !== r.published ? (
@@ -409,17 +421,17 @@ export function ResourcePage({ r }: { r: Resource }) {
           </p>
         }
       />
-      <section className="ia-section is-tight">
-        <div className="ia-container">
-          <article className="ia-article">
+      <section className="lx-section lx-article-wrap">
+        <div className="lx-container">
+          <article className="lx-article">
             {/* La question que l'article traite, visible, comme dans le balisage FAQPage. */}
-            <p className="ia-article-question">{r.question}</p>
-            <p className="is-lead">{r.answer}</p>
+            <p className="lx-label lx-article-question">{r.question}</p>
+            <p className="lx-lead">{r.answer}</p>
             {r.blocks.map((block, i) => (
               <Prose key={i} block={block} summaryLabel={ui.summaryBox} />
             ))}
             {r.sources.length > 0 ? (
-              <section className="ia-sources" aria-labelledby="sources-title">
+              <section className="lx-sources" aria-labelledby="sources-title">
                 <h2 id="sources-title">{ui.sources}</h2>
                 <ol>
                   {r.sources.map((s) => (
@@ -432,21 +444,25 @@ export function ResourcePage({ r }: { r: Resource }) {
                 </ol>
               </section>
             ) : null}
-            <div className="ia-article-links">
-              <L to={ui.paths.fiduciaires} className="ia-btn is-outline">
-                {ui.seeFiduciaires}
-                <IconArrow />
-              </L>
-              <a href={site.bookingHref()} className="ia-btn is-ink">
+            <div className="lx-article-links">
+              <a href={site.bookingHref()} className="lx-btn">
                 {home.HERO.primary.label}
-                <IconArrow />
               </a>
+              <L to={ui.paths.fiduciaires} className="lx-link">
+                {ui.seeFiduciaires} →
+              </L>
             </div>
           </article>
         </div>
       </section>
-      <Posts id="suite" eyebrow={ui.readNext.eyebrow} title={ui.readNext.title} items={others} />
-      <CtaPanel />
+      <Posts
+        id="suite"
+        num="01"
+        eyebrow={ui.readNext.eyebrow}
+        title={ui.readNext.title}
+        items={others}
+      />
+      <CtaPanel num="02" />
     </IaPage>
   );
 }

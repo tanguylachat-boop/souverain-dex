@@ -7,37 +7,18 @@ function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
   const message = error instanceof Error ? error.message : "";
 
   return (
-    <main className="ia-main" style={{ display: "grid", placeItems: "center", padding: "24px" }}>
-      <div style={{ maxWidth: 480, textAlign: "center" }}>
-        <p className="ia-eyebrow" style={{ justifyContent: "center" }}>
-          Erreur
-        </p>
-        <h1
-          className="ia-title"
-          style={{ margin: "16px auto 0", fontSize: "clamp(28px, 4vw, 40px)" }}
-        >
-          Quelque chose n'a pas fonctionné.
-        </h1>
-        <p className="ia-lede" style={{ margin: "14px auto 0" }}>
+    <main className="lx-pagehead">
+      <div className="lx-container">
+        <p className="lx-label">Erreur</p>
+        <h1 className="lx-h1 lx-pagehead-title">Quelque chose n'a pas fonctionné.</h1>
+        <p className="lx-text lx-pagehead-sub">
           Rechargez la page. Si le problème persiste, écrivez à contact@lxstudio.ch.
         </p>
-        {import.meta.env.DEV && message ? (
-          <pre
-            style={{
-              marginTop: 16,
-              textAlign: "left",
-              fontSize: 12,
-              whiteSpace: "pre-wrap",
-              color: "#8a1c1c",
-            }}
-          >
-            {message}
-          </pre>
-        ) : null}
-        <div className="ia-btn-row" style={{ marginTop: 28, justifyContent: "center" }}>
+        {import.meta.env.DEV && message ? <pre className="lx-meta">{message}</pre> : null}
+        <div className="lx-pagehead-actions">
           <button
             type="button"
-            className="ia-btn is-primary"
+            className="lx-btn"
             onClick={() => {
               router.invalidate();
               reset();
@@ -45,8 +26,8 @@ function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
           >
             Réessayer
           </button>
-          <a href="/" className="ia-btn is-outline">
-            Retour à l'accueil
+          <a href="/" className="lx-link">
+            Retour à l'accueil →
           </a>
         </div>
       </div>

@@ -33,11 +33,11 @@ export const Route = createFileRoute("/en/privacy-policy")({
 function PrivacyPolicy() {
   return (
     <IaPage>
-      <section className="ia-plain">
-        <div className="ia-container">
-          <article className="ia-article">
+      <section className="lx-legal">
+        <div className="lx-container">
+          <article className="lx-article">
             <h1>Privacy policy</h1>
-            <p className="is-meta">
+            <p className="lx-meta">
               Designed to comply with the Swiss Federal Act on Data Protection (FADP, revised in
               2023). Last updated: 05.11.2026
             </p>

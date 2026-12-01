@@ -1,0 +1,114 @@
+/*
+ * Les formulaires : diagnostic et dossier sécurité. Bordure grise (contraste
+ * 6:1 sur blanc) plutôt que le filet, trop pâle pour délimiter un champ.
+ * Une erreur se lit dans son texte et dans la bordure épaissie, sans autre
+ * couleur que l'encre.
+ */
+.lx-form-wrap {
+  margin-top: 40px;
+}
+.lx-form {
+  max-width: 800px;
+}
+.lx-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px var(--gouttiere);
+}
+.lx-field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.lx-field input,
+.lx-field select,
+.lx-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--bouton-hauteur);
+  padding: 12px 14px;
+  border: 1px solid var(--gris);
+  border-radius: var(--rayon);
+  background: var(--blanc);
+  color: var(--encre);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.lx-field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.lx-field ::placeholder {
+  color: var(--gris);
+  opacity: 1;
+}
+.lx-field [aria-invalid="true"] {
+  border: 2px solid var(--encre);
+}
+.lx-field-err {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.lx-field .lx-consent {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.lx-consent input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  accent-color: var(--encre);
+}
+.lx-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.lx-form-err {
+  margin: 24px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--encre);
+  border-radius: var(--rayon);
+  background: var(--blanc);
+  font-weight: 500;
+}
+.lx-form-submit {
+  margin-top: 28px;
+}
+.lx-form-ok {
+  max-width: var(--mesure);
+  padding: 32px 0;
+  border-block: 1px solid var(--filet);
+}
+.lx-form-ok p {
+  margin: 0;
+}
+.lx-form-ok p + p {
+  margin-top: 12px;
+}
+.lx-form-ok .lx-btn {
+  margin-top: 24px;
+}
+@media (min-width: 768px) {
+  .lx-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lx-field.is-full {
+    grid-column: 1 / -1;
+  }
+}

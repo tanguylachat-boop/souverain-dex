@@ -1,146 +1,152 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { alternate } from "@/content/ia/lang";
-import { IconArrow, IconChevron, IconClose, IconMenu } from "./icons";
-import { vars } from "./text";
 import { L, useContent } from "./lang";
 
 /**
- * L'en-tête : marque à gauche, « Métiers » avec son panneau, Sécurité,
- * Ressources, le sélecteur de langue, le bouton. En verre quand la page
- * défile (classe `is-scrolled` posée par effects.ts), en clair quand il
- * surplombe un premier écran de nuit (`is-over`). Sous 1024 px, un bouton
- * ouvre le menu plein écran.
+ * L'en-tête fixe, fond papier, filet en bas, 72px. Le nom à gauche, les
+ * liens au centre, la langue et le bouton principal à droite. Sous 1024px,
+ * les liens passent dans un menu plein écran sur fond encre ; dès 600px le
+ * bouton principal reste à côté du bouton de menu.
  */
 export function Header() {
-  const [open, setOpen] = useState(false);
   const { site, ui, lang } = useContent();
   const { NAV } = site;
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  // La même page dans l'autre langue, ou l'accueil de l'autre langue si elle n'existe pas.
+  const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(false);
   const switchTo = alternate(pathname) ?? (lang === "fr" ? "/en" : "/");
-  const switchLang = lang === "fr" ? "en" : "fr";
+  const otherLang = lang === "fr" ? "en" : "fr";
+  const booking = site.bookingHref();
+
+  function closeMenu(focusToggle: boolean) {
+    restoreFocus.current = focusToggle;
+    setOpen(false);
+  }
 
   useEffect(() => {
-    document.body.classList.toggle("ia-menu-open", open);
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
+    if (!open) {
+      if (restoreFocus.current) toggleRef.current?.focus();
+      restoreFocus.current = false;
+      return;
+    }
+    const root = document.documentElement;
+    root.classList.add("lx-menu-open");
+    closeRef.current?.focus();
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        restoreFocus.current = true;
+        setOpen(false);
+        return;
+      }
+      // Le focus reste dans le menu tant qu'il est ouvert.
+      if (event.key !== "Tab" || !menuRef.current) return;
+      const items = menuRef.current.querySelectorAll<HTMLElement>("a[href], button");
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
     window.addEventListener("keydown", onKey);
     return () => {
+      root.classList.remove("lx-menu-open");
       window.removeEventListener("keydown", onKey);
-      document.body.classList.remove("ia-menu-open");
     };
   }, [open]);
 
+  const links = NAV.links.map((link) => (
+    <li key={link.label}>
+      <L
+        to={link.to}
+        hash={"hash" in link ? link.hash : undefined}
+        onClick={() => closeMenu(false)}
+      >
+        {link.label}
+      </L>
+    </li>
+  ));
+
   return (
-    <>
-      <header className="ia-header">
-        <div className="ia-header-in">
-          <L to={ui.paths.home} className="ia-brand" aria-label={ui.brandHome}>
-            <i aria-hidden="true" />
-            <span>{NAV.brand}</span>
+    <header className="lx-header">
+      <div className="lx-container lx-header-in">
+        <L to={ui.paths.home} className="lx-brand" aria-label={ui.brandHome}>
+          {NAV.brand}
+        </L>
+        <nav className="lx-nav" aria-label={ui.mainNav}>
+          <ul>{links}</ul>
+        </nav>
+        <div className="lx-header-end">
+          <L
+            to={switchTo}
+            className="lx-lang"
+            hrefLang={otherLang}
+            lang={otherLang}
+            title={ui.switchTitle}
+            aria-label={ui.switchLabel}
+          >
+            {ui.switchShort}
           </L>
-
-          <nav className="ia-nav" aria-label={ui.mainNav}>
-            <div className="ia-nav-drop">
-              <button type="button" className="ia-nav-item" aria-haspopup="true">
-                {NAV.metiersLabel}
-                <IconChevron size={12} />
-              </button>
-              <div className="ia-nav-panel">
-                {NAV.metiers.map((m) => (
-                  <L key={m.to} to={m.to} className="ia-mega">
-                    <small>{m.label}</small>
-                    <strong>{m.label}</strong>
-                    <span>{m.text}</span>
-                  </L>
-                ))}
-              </div>
-            </div>
-            {NAV.links.map((l) => (
-              <L key={l.to} to={l.to} className="ia-nav-item">
-                {l.label}
-              </L>
-            ))}
-          </nav>
-
-          <div className="ia-header-tools">
-            <L
-              to={switchTo}
-              className="ia-lang"
-              hrefLang={switchLang}
-              lang={switchLang}
-              title={ui.switchTitle}
-              aria-label={ui.switchLabel}
-            >
-              {ui.switchShort}
-            </L>
-            <L to={NAV.cta.to} hash={NAV.cta.hash} className="ia-btn is-cta" data-magnetic="">
-              {NAV.cta.label}
-              <IconArrow />
-            </L>
-            <button
-              type="button"
-              className="ia-burger"
-              aria-expanded={open}
-              aria-controls="ia-menu"
-              aria-label={open ? NAV.closeLabel : NAV.menuLabel}
-              onClick={() => setOpen((o) => !o)}
-            >
-              {open ? <IconClose /> : <IconMenu />}
-            </button>
-          </div>
+          <a className="lx-btn lx-header-cta" href={booking}>
+            {NAV.cta.label}
+          </a>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="lx-menu-toggle"
+            aria-expanded={open}
+            aria-controls="lx-menu"
+            onClick={() => setOpen(true)}
+          >
+            {NAV.menuLabel}
+          </button>
         </div>
-      </header>
-
-      <div id="ia-menu" className={`ia-menu${open ? " is-open" : ""}`} aria-hidden={!open}>
-        {NAV.metiers.map((m, i) => (
-          <L
-            key={m.to}
-            to={m.to}
-            style={vars({ "--i": i })}
-            onClick={() => setOpen(false)}
-            tabIndex={open ? 0 : -1}
-          >
-            {m.label}
-            <small>{m.text}</small>
-          </L>
-        ))}
-        {NAV.links.map((l, i) => (
-          <L
-            key={l.to}
-            to={l.to}
-            style={vars({ "--i": NAV.metiers.length + i })}
-            onClick={() => setOpen(false)}
-            tabIndex={open ? 0 : -1}
-          >
-            {l.label}
-          </L>
-        ))}
-        <L
-          to={switchTo}
-          hrefLang={switchLang}
-          lang={switchLang}
-          style={vars({ "--i": NAV.metiers.length + NAV.links.length })}
-          onClick={() => setOpen(false)}
-          tabIndex={open ? 0 : -1}
-        >
-          {ui.switchLabel}
-          <small>{ui.switchTitle}</small>
-        </L>
-        <L
-          to={NAV.cta.to}
-          hash={NAV.cta.hash}
-          className="ia-btn is-primary"
-          onClick={() => setOpen(false)}
-          tabIndex={open ? 0 : -1}
-        >
-          {NAV.cta.label}
-          <IconArrow />
-        </L>
       </div>
-    </>
+
+      <div
+        id="lx-menu"
+        ref={menuRef}
+        className="lx-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label={ui.mainNav}
+        hidden={!open}
+      >
+        <div className="lx-container lx-menu-top">
+          <span className="lx-brand">{NAV.brand}</span>
+          <button
+            ref={closeRef}
+            type="button"
+            className="lx-menu-toggle"
+            onClick={() => closeMenu(true)}
+          >
+            {NAV.closeLabel}
+          </button>
+        </div>
+        <nav className="lx-container lx-menu-nav" aria-label={ui.mainNav}>
+          <ul>{links}</ul>
+          <L
+            to={switchTo}
+            className="lx-menu-lang"
+            hrefLang={otherLang}
+            lang={otherLang}
+            onClick={() => closeMenu(false)}
+          >
+            {ui.switchLabel}
+          </L>
+          <a className="lx-btn is-light" href={booking}>
+            {NAV.cta.label}
+          </a>
+        </nav>
+      </div>
+    </header>
   );
 }
