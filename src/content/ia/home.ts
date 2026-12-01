@@ -154,12 +154,6 @@ export const SECTORS = {
       title: "Rapports rédigés et documents anonymisés, sur vos serveurs.",
       cta: "Voir pour les administrations",
     },
-    {
-      to: "/pme",
-      kicker: "PME",
-      title: "Mails triés, factures relancées, sans abonnement cloud.",
-      cta: "Voir pour les PME",
-    },
   ],
 } as const;
 

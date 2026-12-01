@@ -18,7 +18,6 @@ export const PAGE_PAIRS: ReadonlyArray<readonly [string, string]> = [
   ["/", "/en"],
   ["/fiduciaires", "/en/fiduciaries"],
   ["/administrations", "/en/public-administrations"],
-  ["/pme", "/en/smes"],
   ["/securite", "/en/security"],
   ["/ressources", "/en/resources"],
   ["/mentions-legales", "/en/legal-notice"],

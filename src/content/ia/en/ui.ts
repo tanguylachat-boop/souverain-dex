@@ -82,7 +82,6 @@ export const UI: UiContent["UI"] = {
     home: "/en",
     fiduciaires: "/en/fiduciaries",
     administrations: "/en/public-administrations",
-    pme: "/en/smes",
     securite: "/en/security",
     ressources: "/en/resources",
     mentions: "/en/legal-notice",

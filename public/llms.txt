@@ -65,8 +65,6 @@ Langues : français (Suisse romande), anglais. Devise : CHF. Mis à jour le 30.1
 - [Polices et administrations](https://lxstudio.ch/administrations) : rapports
   rédigés et documents anonymisés sur les serveurs de la commune, du canton ou
   du corps de police, sous le secret de fonction.
-- [PME](https://lxstudio.ch/pme) : mails triés, factures relancées, devis
-  préparés, sans abonnement cloud.
 - [Sécurité et conformité](https://lxstudio.ch/securite) : où tournent les
   données, architecture, chiffrement, accès et journalisation, sauvegardes,
   mises à jour, fin de contrat, nLPD, secret professionnel, Cloud Act, test
@@ -95,10 +93,9 @@ Installation sur place, dans toute la Suisse sur demande.
 
 LX Studio installs on-premise AI systems (also called local AI or sovereign AI) in its clients' own premises in Switzerland: an open language model running on a machine inside the company, connected to its tools, doing one specific task on its own. No document ever leaves the company's walls. Based in Bassecourt (Jura), serving French-speaking Switzerland and the rest of the country on request. Founded and run by Tanguy Lachat, AI engineer.
 
-- [Home](https://lxstudio.ch/en): the promise, the two-minute demo (narrated in French, written in English), the method, the three sectors, the diagnostic form and the FAQ.
+- [Home](https://lxstudio.ch/en): the promise, the two-minute demo (narrated in French, written in English), the method, the two sectors, the diagnostic form and the FAQ.
 - [Fiduciaries](https://lxstudio.ch/en/fiduciaries): accounting documents read, filed and entered into Bexio at the firm, without a client file leaving it.
 - [Police and public administrations](https://lxstudio.ch/en/public-administrations): reports drafted and documents anonymised on the administration's own servers, under official secrecy.
-- [SMEs](https://lxstudio.ch/en/smes): emails sorted, invoices chased, quotes prepared, without a cloud subscription.
 - [Security and compliance](https://lxstudio.ch/en/security): where the data is processed, architecture, encryption, access control and logging, backups, updates, end of contract, Swiss FADP, professional secrecy, US CLOUD Act, penetration testing. Security dossier as a PDF on request.
 - [Resources](https://lxstudio.ch/en/resources): articles signed by Tanguy Lachat, one question per article, the answer first, sources cited.
 - [What is local AI in a company and why choose it in Switzerland?](https://lxstudio.ch/en/resources/local-ai-switzerland)

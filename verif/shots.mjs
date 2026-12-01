@@ -38,7 +38,6 @@ const SECTIONS = [
 const INNER = [
   "/fiduciaires",
   "/administrations",
-  "/pme",
   "/securite",
   "/ressources",
   "/ressources/fiduciaire-automatiser-saisie-pieces-ia",
@@ -47,7 +46,6 @@ const INNER = [
   "/en",
   "/en/fiduciaries",
   "/en/public-administrations",
-  "/en/smes",
   "/en/security",
   "/en/resources",
   "/en/resources/accounting-firm-automate-bookkeeping-ai",

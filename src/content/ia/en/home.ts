@@ -161,12 +161,6 @@ export const SECTORS: HomeContent["SECTORS"] = {
       title: "Reports drafted and documents anonymised, on your servers.",
       cta: "See it for public administrations",
     },
-    {
-      to: "/en/smes",
-      kicker: "SMEs",
-      title: "Emails sorted, invoices chased, with no cloud subscription.",
-      cta: "See it for SMEs",
-    },
   ],
 };
 
