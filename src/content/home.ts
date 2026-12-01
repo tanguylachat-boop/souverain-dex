@@ -44,7 +44,7 @@ export const HERO = {
   secondary: "Voir les études de cas →",
   visual: {
     file: "hero.webp",
-    alt: "Depuis le bureau en mezzanine d'une PME suisse, un atelier de mécanique de précision dans la lumière du matin, les collines du Jura derrière les baies vitrées.",
+    alt: "Une personne vue de dos traverse un grand hall de béton et de chêne dans la lumière du matin. Elle projette trois ombres sur le sol.",
   },
 } as const;
 
@@ -146,7 +146,7 @@ export const CAS = {
       resultat: "Les clients commandent eux-mêmes, et chaque commande arrive au bon format.",
       visual: {
         file: "cas-boissons.webp",
-        alt: "L'allée d'un entrepôt de boissons, des palettes alignées, la lumière du jour par un portail ouvert.",
+        alt: "Dans un entrepôt de boissons sous une charpente en bois, des commandes prêtes sur palettes, filmées, alignées jusqu'au quai où attend un camion.",
       },
     },
     {
@@ -162,7 +162,7 @@ export const CAS = {
         "À la fin du salon, les vendeurs ont la liste des contacts et le véhicule qui intéressait chacun.",
       visual: {
         file: "cas-automobile.webp",
-        alt: "Un stand automobile sur un salon régional, une voiture de profil sur une moquette sombre.",
+        alt: "Sur un stand de salon, une berline électrique bleu nuit sans logo et, au premier plan, un socle blanc qui porte un code QR.",
       },
     },
     {
