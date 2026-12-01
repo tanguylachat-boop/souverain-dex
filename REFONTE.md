@@ -30,7 +30,7 @@ Retiré du site : la nappe animée (WebGL), la machine animée du premier écran
 - Meta description raccourcie à 157 caractères (fin « Jura, Suisse romande. » retirée, la région reste dans le titre).
 - Formulaire : le message d'erreur du dernier champ suit son libellé sur l'accueil (« Décrivez le service en quelques mots. ») ; le champ « Nombre de collaborateurs » vide affichait « Required » en anglais sur toutes les pages (bug antérieur), il affiche maintenant « Choisissez une taille d'équipe. ».
 - `public/llms.txt` (le résumé lu par les assistants IA) : aligné sur la nouvelle page d'accueil, clients non nommés. Les noms et logos des clients sont retirés du site et du code envoyé au navigateur (`CREDIBILITY`, `public/logos/`).
-- Visuels : six visuels en place (voir 3), dont quatre en version premium par l'API Higgsfield. Restent les cas 3 et 4 (solde de l'API épuisé) et la photo du fondateur.
+- Visuels : six visuels en place (voir 3), tous en version premium par l'API Higgsfield. Le premier écran a changé le 01.12.2026 : une personne et ses trois ombres remplacent l'atelier. Reste la photo du fondateur.
 
 ### Phase 3 : pas commencée
 
@@ -49,21 +49,22 @@ La version `/en` de la nouvelle page d'accueil attend la validation du français
 
 | Fichier | Ratio | Où | État |
 |---|---|---|---|
-| `hero.webp` | 4:5 | Bloc 1, à droite (sous le texte en mobile) | Version premium (API Higgsfield) |
+| `hero.webp` | 4:5 | Bloc 1, à droite (sous le texte en mobile) | Version premium (API Higgsfield), refaite le 01.12.2026 |
 | `cas-sanitaire.webp` | 3:2 | Cas 1 | Version premium (API Higgsfield) |
 | `cas-techniciens.webp` | 3:2 | Cas 2 | Version premium (API Higgsfield) |
-| `cas-boissons.webp` | 3:2 | Cas 3 (visible une fois le cas ouvert) | Première version (Figma), à remplacer |
-| `cas-automobile.webp` | 3:2 | Cas 4 (visible une fois le cas ouvert) | Première version (Figma), à remplacer |
+| `cas-boissons.webp` | 3:2 | Cas 3 (visible une fois le cas ouvert) | Version premium (API Higgsfield), 01.12.2026 |
+| `cas-automobile.webp` | 3:2 | Cas 4 (visible une fois le cas ouvert) | Version premium (API Higgsfield), 01.12.2026 |
 | `securite.webp` | 3:2 | Bloc 10, à droite du texte | Version premium (API Higgsfield) |
 | `fondateur.webp` | 4:5 | Bloc 11 | Manquant : texte seul tant qu'il n'y a pas de vraie photo |
 
 **Comment les visuels sont faits.** Ce sont des images générées, pas des photos : ni banque d'images, ni photos des clients. Aucun visage reconnaissable, aucun texte lisible, aucun logo, aucun écran allumé.
 
 - **Version premium, retenue le 30.11.2026 au soir** (direction « lumière et matières » choisie par Tanguy) : lieux suisses contemporains, béton, chêne, verre, lumière du jour, rappels bleu nuit. Générée par l'API Higgsfield avec le SDK officiel : `npm run visuels -- generer <dossier> [noms]` (prompts dans `scripts/visuels.json`, modèle `marketing-studio/image/flare`, qualité `max`, 2K, deux versions par visuel, la meilleure retenue). La clé est `HF_CREDENTIALS` dans `.env.local`, jamais committée. Facturation au jeton, le coût exact se lit dans la console Higgsfield. Le premier écran est généré en 3:4 (ce modèle n'a pas de 4:5) puis recadré par le haut.
-- **Le solde de l'API s'est épuisé** après 8 images : boissons et automobile n'ont pas pu être générées. Elles gardent la première version (Figma, style documentaire sombre) jusqu'à la recharge : `npm run visuels -- generer <dossier> cas-boissons,cas-automobile`.
-- **Première version** (encore utilisée pour les cas 3 et 4) : générée avec Figma (GPT Image 2.5) d'après les descriptions de l'annexe A, saturation ramenée à 85 %. La voiture (cas 4) n'a aucun logo mais sa silhouette rappelle une berline allemande. Originaux dans le fichier Figma « LX Studio visuels site 2027 ».
+- **Le premier écran, refait le 01.12.2026.** L'atelier de mécanique parlait à l'industrie, un secteur sans étude de cas sur le site, et Tanguy l'a trouvé trop ciblé. Les pages d'accueil de McKinsey, BCG, Bain et Pictet, vues le même jour, ne montrent aucun lieu de travail : un titre, puis une idée (image abstraite, gyroscope en équilibre sur l'eau, ciel d'orage chez Pictet) ou de vraies personnes. L'image porte donc l'idée du titre, « comme si vous étiez 30 » : une personne vue de dos qui projette trois ombres. Deux idées ont été générées en deux versions chacune (une chaise seule, une personne). La personne est en ligne : c'est la plus lisible à la taille affichée.
+- **Coût** : 0,26 USD l'image à ce réglage. Le solde de l'API s'était épuisé après les 8 premières images (30.11.2026) ; boissons, automobile et le nouveau premier écran ont été générés le 01.12.2026, après recharge. Le compte API sert aussi à d'autres productions : son solde baisse aussi sans ce script.
+- **Première version**, plus utilisée nulle part : générée avec Figma (GPT Image 2.5) d'après les descriptions de l'annexe A. Originaux dans le fichier Figma « LX Studio visuels site 2027 ».
 
-Contrôles faits sur les versions premium, en gros plan : écrans des machines unis, marquages minuscules illisibles (clavier des commandes numériques, ports du commutateur, étiquettes de la pompe), aucun logo sur le portable, le téléphone ou le serveur. Le téléphone du cas 2 a trois objectifs, comme beaucoup de modèles récents, sans marque.
+Contrôles faits sur les versions premium, en gros plan : écrans des machines unis, marquages minuscules illisibles (clavier des commandes numériques, ports du commutateur, étiquettes de la pompe), aucun logo sur le portable, le téléphone ou le serveur. Le téléphone du cas 2 a trois objectifs, comme beaucoup de modèles récents, sans marque. Visuels du 01.12.2026 : la personne est vue de dos, sans visage ni logo sur les vêtements ; camion blanc sans marque, plaque minuscule illisible ; bouteilles et caisses sans étiquette ; voiture sans logo, ni sur la calandre ni sur les jantes ; code QR flou au premier plan.
 
 **Deux fichiers par visuel.** `nom.webp` en plein format (1024 px de large en 4:5, 1536 px en 3:2) et `nom-640.webp` (4:5) ou `nom-800.webp` (3:2) pour les écrans étroits ; le navigateur choisit selon la largeur affichée (`srcset` et `sizes`, `src/components/ia/ds.tsx`). Le petit fichier est facultatif.
 
@@ -90,7 +91,7 @@ Pour remplacer un visuel : déposer le fichier WebP avec ce nom exact dans `publ
 17. **Contenus devenus inutilisés**, gardés pour la phase 3 : l'ancien premier écran français dans `src/content/ia/home.ts`. Les références clients (`CREDIBILITY`) et les logos ont été supprimés.
 18. **Pied de page** : « Agents hébergés en Suisse. » au lieu de « Hébergement en Suisse. » (voir 5).
 19. **`public/llms.txt`** reprend les textes de l'accueil, prix de l'audit et garantie compris : si l'un d'eux change, le mettre à jour aussi.
-20. **Style des visuels** : l'annexe A demandait une photographie documentaire, sombre et désaturée. Après un premier essai dans ce style, Tanguy a demandé des images « hyper premium » et a choisi la direction « lumière et matières » (voir 3). Les visuels des cas sont des images d'illustration placées à côté de cas réels : un lecteur peut les prendre pour des photos des clients. Aucune mention « image d'illustration » n'est ajoutée, le brief n'en prévoit pas : à décider.
+20. **Style des visuels** : l'annexe A demandait une photographie documentaire, sombre et désaturée. Après un premier essai dans ce style, Tanguy a demandé des images « hyper premium » et a choisi la direction « lumière et matières » (voir 3). Les visuels des cas sont des images d'illustration placées à côté de cas réels : un lecteur peut les prendre pour des photos des clients. Aucune mention « image d'illustration » n'est ajoutée, le brief n'en prévoit pas : à décider. Depuis le 01.12.2026, le premier écran ne montre plus un lieu mais l'idée du titre (voir 3).
 21. **Tous les visuels en chargement différé, premier écran compris** : en mobile, il est sous le pli et le plus grand élément du premier écran est le titre, que l'image ralentissait (Lighthouse mobile 94 ou 95 en chargement immédiat, 95 sur trois passages en différé). Sur desktop, il reste l'élément le plus grand et s'affiche à 0,6 s.
 
 ## 5. Points légaux
@@ -132,7 +133,8 @@ Sur le build local servi par wrangler (jamais de serveur de développement) :
 - Tirets longs : 80 fichiers et 29 pages rendues, zéro.
 - Lighthouse mobile 13.5.0 (trois passages) : accueil performance 95, accessibilité 100, bonnes pratiques 100, SEO 100 ; LCP 2,4 s, CLS 0, TBT 0. /fiduciaires : 95, 100, 100, 100.
 - Avec les visuels premium (trois passages) : accueil mobile 95, 100, 100, 100 ; LCP 2,6 s (élément : le H1), CLS 0, TBT 0. Desktop : 100, 100, 100, 100, LCP 0,6 s (élément : le visuel du premier écran). Fichier servi vérifié à 390 px (écran 3x : plein format) et à 1440 px (écran 2x : plein format pour le hero, `-800` pour les cas et la sécurité), aucune erreur de console.
-- `npm run visuels` : sans clé, il s'arrête sans rien envoyer ; avec la clé, 8 images générées et téléchargées ; solde épuisé, l'échec est affiché avec la raison donnée par l'API.
+- Avec les six visuels premium et le nouveau premier écran (01.12.2026, trois passages) : accueil mobile 95, 100, 100, 100 ; LCP 2,5 s (élément : le H1), CLS 0, TBT 0. Desktop : 100, 100, 100, 100, LCP 0,5 s (élément : le visuel du premier écran). Fichiers servis vérifiés à 390 et 1440 px, aucune erreur de console. Tirets longs : 81 fichiers et 29 pages, zéro.
+- `npm run visuels` : sans clé, il s'arrête sans rien envoyer ; avec la clé, 8 images générées et téléchargées ; solde épuisé, l'échec est affiché avec la raison donnée par l'API. Le 01.12.2026 : deux fois 8 demandes refusées faute de solde (rien de facturé), puis 8 sur 8 après recharge.
 - Largeurs 390, 768, 1024 et 1440 : aucun débordement horizontal, aucune erreur de console. Premier écran à 390 × 844 : étiquette, H1, sous-titre et bouton visibles sans défiler.
 - Clavier : lien d'évitement en premier, menu mobile (focus dans le menu, boucle, Échap, retour du focus sur « Menu »), ancres arrêtées sous l'en-tête fixe, `<details>` natifs, contour de focus de 2px.
 - Mouvement réduit : aucun élément masqué.
