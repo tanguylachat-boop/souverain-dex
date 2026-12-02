@@ -1,66 +1,184 @@
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import {
+  CalendarDays,
+  Cpu,
+  Database,
+  FileText,
+  LayoutGrid,
+  Lock,
+  Mail,
+  Network,
+  Plug,
+  Receipt,
+  Sheet,
+  User,
+  Users,
+} from "lucide-react";
 import { SERVICES } from "@/content/home";
 import { Section } from "../ds";
+import { num } from "./num";
 import { T } from "../text";
 
+const ICONS = {
+  erp: LayoutGrid,
+  compta: Receipt,
+  crm: Users,
+  mail: Mail,
+  agenda: CalendarDays,
+  docs: FileText,
+  db: Database,
+  sheet: Sheet,
+} as const;
+
+/** Durée d'un agent pendant la visite guidée. */
+const TOUR_MS = 3500;
+
+/** Les flux entre deux couches : des points qui circulent vers la couche suivante. */
+function Flow({ k }: { k: number }) {
+  return (
+    <div className="lx-arch-link" aria-hidden="true" style={{ "--k": k } as CSSProperties}>
+      <span className="lx-arch-flow" />
+    </div>
+  );
+}
+
+/** La mémoire en train d'indexer : 24 blocs qui s'allument tour à tour. */
+function Chunks() {
+  return (
+    <div className="lx-arch-chunks" aria-hidden="true">
+      {Array.from({ length: 24 }, (_, i) => (
+        <span key={i} style={{ "--i": (i * 7) % 24 } as CSSProperties} />
+      ))}
+    </div>
+  );
+}
+
 /**
- * Bloc 4. Le schéma de ce que nous installons, en trois étapes reliées par une
- * flèche : vos outils, la mémoire d'entreprise qui en garde ce que sait votre
- * entreprise, puis un agent par service, qu'on choisit avec les onglets
- * (onglets ARIA : flèches, Début et Fin au clavier). Les cinq panneaux sont
- * rendus côté serveur ; seuls les inactifs portent `hidden`. Étapes empilées
- * en mobile, de gauche à droite dès 1024px.
+ * Bloc 4. L'architecture sur un panneau encre, en quatre couches reliées par
+ * des flux animés : vos logiciels, le cœur (modèle, mémoire d'entreprise,
+ * orchestrateur), un agent par service, vos équipes et leurs accès. Puis six
+ * raisons, en cartes à faire glisser sur mobile.
+ *
+ * Les agents sont des onglets ARIA (flèches, Début et Fin). Tant que personne
+ * n'en a choisi un, une visite guidée passe de l'un à l'autre toutes les
+ * 3,5 s, seulement quand le schéma est à l'écran et jamais avec le mouvement
+ * réduit. Les cinq panneaux sont rendus côté serveur ; les inactifs portent
+ * `hidden`.
  */
 export function Services() {
-  const { architecture, rows } = SERVICES;
+  const { architecture, rows, values } = SERVICES;
   const [active, setActive] = useState(0);
+  const [tour, setTour] = useState(true);
+  const scheme = useRef<HTMLDivElement>(null);
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   const base = useId();
 
+  useEffect(() => {
+    const el = scheme.current;
+    if (!tour || !el || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer: number | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        window.clearInterval(timer);
+        if (entry?.isIntersecting) {
+          timer = window.setInterval(() => setActive((i) => (i + 1) % rows.length), TOUR_MS);
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      window.clearInterval(timer);
+    };
+  }, [tour, rows.length]);
+
+  function choose(i: number) {
+    setTour(false);
+    setActive(i);
+  }
+
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     const last = rows.length - 1;
+    const next = active === last ? 0 : active + 1;
+    const previous = active === 0 ? last : active - 1;
     const moves: Record<string, number> = {
-      ArrowRight: active === last ? 0 : active + 1,
-      ArrowLeft: active === 0 ? last : active - 1,
+      ArrowRight: next,
+      ArrowDown: next,
+      ArrowLeft: previous,
+      ArrowUp: previous,
       Home: 0,
       End: last,
     };
-    const next = moves[event.key];
-    if (next === undefined) return;
+    const target = moves[event.key];
+    if (target === undefined) return;
     event.preventDefault();
-    setActive(next);
-    tabs.current[next]?.focus();
+    choose(target);
+    tabs.current[target]?.focus();
   }
 
   return (
-    <Section id="services" num={SERVICES.num} label={SERVICES.label} title={SERVICES.title}>
-      <div className="lx-archi" data-rv="">
-        <div className="lx-archi-step">
-          <p className="lx-label" data-num="1">
-            {architecture.sources.label}
-          </p>
-          <ul className="lx-archi-tools">
-            {architecture.sources.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
+    <Section
+      id="services"
+      num={SERVICES.num}
+      label={SERVICES.label}
+      title={SERVICES.title}
+      lede={SERVICES.lede}
+    >
+      <div className="lx-arch" ref={scheme} data-rv="">
+        <div className="lx-arch-col" style={{ "--k": 0 } as CSSProperties}>
+          <p className="lx-arch-title">{architecture.sources.label}</p>
+          <ul className="lx-arch-tools">
+            {architecture.sources.items.map((item) => {
+              const Icon = ICONS[item.icon];
+              return (
+                <li key={item.name}>
+                  <Icon aria-hidden="true" size={18} strokeWidth={1.5} />
+                  {item.name}
+                </li>
+              );
+            })}
           </ul>
-          <p className="lx-archi-note">
-            <T>{architecture.sources.text}</T>
+          <p className="lx-arch-caption">
+            <Plug aria-hidden="true" size={16} strokeWidth={1.5} />
+            <span>
+              <T>{architecture.sources.connectors}</T>
+            </span>
           </p>
         </div>
-        <div className="lx-archi-step lx-archi-memory">
-          <p className="lx-label" data-num="2">
-            {architecture.memory.label}
+
+        <Flow k={1} />
+
+        <div className="lx-arch-col" style={{ "--k": 2 } as CSSProperties}>
+          <p className="lx-arch-title">{architecture.core.label}</p>
+          <p className="lx-arch-chip">
+            <Cpu aria-hidden="true" size={18} strokeWidth={1.5} />
+            <T>{architecture.core.model}</T>
           </p>
-          <p className="lx-archi-memory-text">
-            <T>{architecture.memory.text}</T>
+          <div className="lx-arch-memory">
+            <p className="lx-arch-memory-name">
+              {architecture.core.memory}
+              <span className="lx-arch-tag">{architecture.core.memoryTag}</span>
+            </p>
+            <Chunks />
+            <p className="lx-arch-memory-text">
+              <T>{architecture.core.memoryText}</T>
+            </p>
+          </div>
+          <p className="lx-arch-chip">
+            <Network aria-hidden="true" size={18} strokeWidth={1.5} />
+            <T>{architecture.core.orchestrator}</T>
           </p>
         </div>
-        <div className="lx-archi-step lx-archi-agents">
-          <p className="lx-label" data-num="3" id={`${base}-agents`}>
+
+        <Flow k={3} />
+
+        <div className="lx-arch-col" style={{ "--k": 4 } as CSSProperties}>
+          <p className="lx-arch-title" id={`${base}-agents`}>
             {architecture.agents.label}
           </p>
-          <div className="lx-archi-tabs" role="tablist" aria-labelledby={`${base}-agents`}>
+          <div className="lx-arch-tabs" role="tablist" aria-labelledby={`${base}-agents`}>
             {rows.map((row, i) => (
               <button
                 key={row.service}
@@ -73,8 +191,9 @@ export function Services() {
                 aria-selected={i === active}
                 aria-controls={`${base}-panel-${i}`}
                 tabIndex={i === active ? 0 : -1}
-                className="lx-archi-tab"
-                onClick={() => setActive(i)}
+                className="lx-arch-tab"
+                data-audit={row.service === "Audit" ? "" : undefined}
+                onClick={() => choose(i)}
                 onKeyDown={onKeyDown}
               >
                 {row.service}
@@ -88,19 +207,53 @@ export function Services() {
               id={`${base}-panel-${i}`}
               aria-labelledby={`${base}-tab-${i}`}
               hidden={i !== active}
-              className="lx-archi-panel"
+              className="lx-arch-panel"
             >
               <h3 className="lx-h3">{row.service}</h3>
-              <p className="lx-text">
+              <p>
                 <T>{row.text}</T>
               </p>
             </div>
           ))}
         </div>
+
+        <Flow k={5} />
+
+        <div className="lx-arch-col" style={{ "--k": 6 } as CSSProperties}>
+          <p className="lx-arch-title">{architecture.team.label}</p>
+          <ul className="lx-arch-people">
+            {architecture.team.people.map((person) => (
+              <li key={person.role}>
+                <span className="lx-arch-person">
+                  <User aria-hidden="true" size={16} strokeWidth={1.5} />
+                  {person.role}
+                </span>
+                <span className="lx-arch-access">
+                  <Lock aria-hidden="true" size={13} strokeWidth={1.75} />
+                  {architecture.team.accessLabel} : {person.access}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="lx-arch-caption">
+            <span>
+              <T>{architecture.team.text}</T>
+            </span>
+          </p>
+        </div>
       </div>
-      <p className="lx-archi-decision" data-rv="">
-        <T>{architecture.decision}</T>
-      </p>
+
+      <ul className="lx-arch-values lx-swipe">
+        {values.map((value, i) => (
+          <li key={value.title} data-rv="">
+            <p className="lx-arch-value-num">{num(i)}</p>
+            <h3 className="lx-h3">{value.title}</h3>
+            <p className="lx-text">
+              <T>{value.text}</T>
+            </p>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }

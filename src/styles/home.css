@@ -739,164 +739,404 @@
 }
 
 /* --------------------------------------------------------------------------
- * Bloc 4 : le schéma de ce que nous installons. Trois étapes reliées par une
- * flèche : vos outils, la mémoire d'entreprise (en encre, au centre), un
- * agent par service avec ses onglets. Empilées en mobile, la flèche pointe
- * vers le bas ; en ligne dès 1024px, elle pointe vers la droite.
+ * Bloc 4 : l'architecture, sur un panneau encre. Quatre couches reliées par
+ * des flux animés : vos logiciels, le cœur (modèle, mémoire d'entreprise,
+ * orchestrateur), un agent par service, vos équipes et leurs accès. Couches
+ * empilées sous 1024px (les flux descendent), en ligne au-delà (ils vont vers
+ * la droite). Mouvement réduit : flux et mémoire immobiles, pas de visite.
  * ------------------------------------------------------------------------ */
-.lx-archi {
+.lx-arch {
   display: grid;
-  gap: 44px;
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 48px;
-}
-.lx-archi-step {
-  position: relative;
-  box-sizing: border-box;
-  min-width: 0;
   padding: 24px 20px;
-  background: var(--blanc);
-  border: 1px solid var(--filet);
+  color: var(--papier);
+  background: var(--encre);
   border-radius: var(--rayon);
 }
-.lx-archi-step > .lx-label::before {
-  content: attr(data-num) "  ";
-  content: attr(data-num) "  " / "";
-  color: var(--signal);
+.lx-arch-col {
+  min-width: 0;
 }
-/* La flèche : un trait et sa pointe, dans l'espace entre deux étapes. */
-.lx-archi-step:not(:last-child)::after,
-.lx-archi-step:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: 50%;
+.lx-arch-title {
+  margin: 0 0 14px;
+  font-family: var(--sans);
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(246 244 239 / 0.62);
 }
-.lx-archi-step:not(:last-child)::after {
-  bottom: -36px;
-  width: 1px;
-  height: 28px;
-  background: var(--encre);
-  transform: translateX(-50%);
-}
-.lx-archi-step:not(:last-child)::before {
-  bottom: -36px;
-  width: 8px;
-  height: 8px;
-  border-right: 1px solid var(--encre);
-  border-bottom: 1px solid var(--encre);
-  transform: translateX(-50%) rotate(45deg);
-}
-.lx-archi-tools {
-  display: flex;
-  flex-wrap: wrap;
+
+/* Vos logiciels */
+.lx-arch-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin: 16px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.lx-archi-tools li {
-  padding: 8px 12px;
-  font-size: 15px;
+.lx-arch-tools li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
   font-weight: 500;
-  background: var(--papier);
-  border: 1px solid var(--filet);
+  line-height: 1.25;
+  background: rgb(246 244 239 / 0.04);
+  border: 1px solid rgb(246 244 239 / 0.16);
   border-radius: var(--rayon);
 }
-.lx-archi-note {
-  margin: 16px 0 0;
-  font-size: 15px;
-  color: var(--gris);
+.lx-arch-tools svg {
+  flex: none;
+  color: rgb(246 244 239 / 0.72);
 }
-.lx-archi-memory {
-  color: var(--blanc);
-  background: var(--encre);
-  border-color: var(--encre);
+.lx-arch-caption {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgb(246 244 239 / 0.72);
 }
-.lx-archi-memory > .lx-label {
-  color: rgb(255 255 255 / 0.72);
+.lx-arch-caption svg {
+  flex: none;
+  margin-top: 2px;
 }
-.lx-archi-memory-text {
-  margin: 16px 0 0;
+
+/* Les flux : une ligne discrète et des points qui avancent dessus. */
+.lx-arch-link {
+  position: relative;
+  height: 48px;
+}
+.lx-arch-link::before,
+.lx-arch-flow {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.lx-arch-link::before {
+  content: "";
+  width: 1px;
+  background: rgb(246 244 239 / 0.2);
+}
+.lx-arch-flow {
+  width: 4px;
+  background-image: radial-gradient(circle at 2px 2px, var(--papier) 1.6px, transparent 2.2px);
+  background-repeat: repeat-y;
+  background-size: 4px 12px;
+  animation: lx-flow-y 0.9s linear infinite;
+}
+@keyframes lx-flow-y {
+  to {
+    background-position: 0 12px;
+  }
+}
+@keyframes lx-flow-x {
+  to {
+    background-position: 12px 0;
+  }
+}
+
+/* Le cœur : le modèle, la mémoire d'entreprise en clair, l'orchestrateur. */
+.lx-arch-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  border: 1px solid rgb(246 244 239 / 0.16);
+  border-radius: var(--rayon);
+}
+.lx-arch-chip svg {
+  flex: none;
+  color: rgb(246 244 239 / 0.72);
+}
+.lx-arch-memory {
+  margin: 10px 0;
+  padding: 18px 16px;
+  color: var(--encre);
+  background: var(--papier);
+  border-radius: var(--rayon);
+  box-shadow:
+    0 0 0 1px rgb(246 244 239 / 0.5),
+    0 0 36px rgb(246 244 239 / 0.14);
+}
+.lx-arch-memory-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
   font-family: var(--serif);
   font-size: 22px;
-  line-height: 1.3;
+  font-weight: 600;
+  line-height: 1.2;
 }
-/* Les onglets : défilent de côté en mobile, sur plusieurs lignes dès 1024px. */
-.lx-archi-tabs {
+.lx-arch-tag {
+  padding: 2px 6px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--blanc);
+  background: var(--signal);
+  border-radius: var(--rayon);
+}
+.lx-arch-chunks {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  margin: 14px 0;
+}
+.lx-arch-chunks span {
+  aspect-ratio: 1;
+  background: var(--encre);
+  border-radius: 1px;
+  opacity: 0.12;
+  animation: lx-chunk 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.15s);
+}
+@keyframes lx-chunk {
+  0%,
+  45%,
+  70%,
+  100% {
+    opacity: 0.12;
+  }
+  55% {
+    opacity: 0.85;
+  }
+}
+.lx-arch-memory-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--gris);
+}
+
+/* Un agent par service : les onglets, l'agent d'audit marqué en signal. */
+.lx-arch-tabs {
   display: flex;
   gap: 8px;
-  margin: 16px -20px 0;
+  margin: 0 -20px;
   padding: 0 20px 4px;
   overflow-x: auto;
   scrollbar-width: none;
 }
-.lx-archi-tabs::-webkit-scrollbar {
+.lx-arch-tabs::-webkit-scrollbar {
   display: none;
 }
-.lx-archi-tab {
+.lx-arch-tab {
+  display: flex;
   flex: none;
+  align-items: center;
+  gap: 10px;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 14px;
   font-family: var(--sans);
   font-size: 15px;
   font-weight: 500;
-  color: var(--encre);
-  background: var(--blanc);
-  border: 1px solid var(--filet);
+  color: var(--papier);
+  background: transparent;
+  border: 1px solid rgb(246 244 239 / 0.22);
   border-radius: var(--rayon);
   cursor: pointer;
+  transition:
+    color 200ms ease-out,
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
 }
-.lx-archi-tab:hover {
-  border-color: var(--encre);
+.lx-arch-tab::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: rgb(246 244 239 / 0.4);
+  border-radius: 50%;
 }
-.lx-archi-tab[aria-selected="true"] {
-  color: var(--blanc);
-  background: var(--encre);
-  border-color: var(--encre);
+.lx-arch-tab[data-audit]::before,
+.lx-arch-tab[aria-selected="true"]::before {
+  background: var(--signal);
 }
-.lx-archi-panel {
-  margin-top: 20px;
+.lx-arch-tab:hover {
+  border-color: var(--papier);
 }
-.lx-archi-panel .lx-text {
-  margin-top: 8px;
+.lx-arch-tab[aria-selected="true"] {
+  color: var(--encre);
+  background: var(--papier);
+  border-color: var(--papier);
 }
-.lx-archi-decision {
-  margin: 32px 0 0;
-  font-weight: 500;
+.lx-arch-panel {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid rgb(246 244 239 / 0.16);
+  border-radius: var(--rayon);
+  animation: lx-panel 320ms ease-out;
 }
-.lx-archi-decision::before {
-  content: "✓  ";
-  content: "✓  " / "";
+.lx-arch-panel .lx-h3 {
+  font-size: 20px;
+  color: var(--papier);
+}
+.lx-arch-panel p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgb(246 244 239 / 0.82);
+}
+@keyframes lx-panel {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Vos équipes : chaque rôle et ses accès. */
+.lx-arch-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lx-arch-people li {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid rgb(246 244 239 / 0.16);
+  border-radius: var(--rayon);
+}
+.lx-arch-person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.lx-arch-access {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: rgb(246 244 239 / 0.72);
+}
+.lx-arch-access svg {
+  flex: none;
   color: var(--signal);
 }
-@media (min-width: 1024px) {
-  .lx-archi {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr);
-    gap: 48px;
-    margin-top: 64px;
-  }
-  .lx-archi-step {
-    padding: 32px 28px;
-  }
-  .lx-archi-step:not(:last-child)::after {
-    top: 50%;
-    right: -40px;
-    bottom: auto;
-    left: auto;
-    width: 32px;
-    height: 1px;
-    transform: translateY(-50%);
-  }
-  .lx-archi-step:not(:last-child)::before {
-    top: 50%;
-    right: -40px;
-    bottom: auto;
-    left: auto;
-    transform: translateY(-50%) rotate(-45deg);
-  }
-  .lx-archi-tabs {
-    flex-wrap: wrap;
+
+/* Les six raisons, sous le schéma : cartes à faire glisser sous 768px (.lx-swipe,
+   qui règle l'affichage, les marges latérales et le retrait), grille au-delà. */
+.lx-arch-values {
+  margin-top: 48px;
+  list-style: none;
+}
+.lx-arch-values > li {
+  padding-block: 24px;
+  border-top: 1px solid var(--filet);
+}
+.lx-arch-value-num {
+  margin: 0 0 12px;
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--signal);
+}
+.lx-arch-values .lx-text {
+  margin: 8px 0 0;
+}
+
+@media (min-width: 768px) {
+  .lx-arch-values {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gouttiere);
     margin-inline: 0;
     padding: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .lx-arch {
+    grid-template-columns:
+      minmax(0, 1fr) 40px minmax(0, 1.2fr) 40px minmax(0, 1.15fr)
+      40px minmax(0, 0.95fr);
+    align-items: center;
+    margin-top: 64px;
+    padding: 40px 36px;
+  }
+  .lx-arch-tools,
+  .lx-arch-people {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lx-arch-link {
+    align-self: stretch;
+    height: auto;
+    min-height: 120px;
+  }
+  .lx-arch-link::before,
+  .lx-arch-flow {
+    top: 50%;
+    right: 4px;
+    bottom: auto;
+    left: 4px;
+    transform: translateY(-50%);
+  }
+  .lx-arch-link::before {
+    width: auto;
+    height: 1px;
+  }
+  .lx-arch-flow {
+    width: auto;
+    height: 4px;
+    background-repeat: repeat-x;
+    background-size: 12px 4px;
+    animation-name: lx-flow-x;
+  }
+  .lx-arch-tabs {
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
     overflow: visible;
+  }
+  .lx-arch-values {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 64px;
+  }
+}
+/* Montée en séquence quand le schéma arrive à l'écran (classe .in posée par
+   useReveal) : couches et flux apparaissent l'un après l'autre, 140 ms d'écart. */
+html.js .lx-arch:not(.in) > * {
+  opacity: 0;
+}
+.lx-arch.in > * {
+  animation: lx-arch-in 520ms ease-out both;
+  animation-delay: calc(var(--k, 0) * 140ms);
+}
+@keyframes lx-arch-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .lx-arch:not(.in) > * {
+    opacity: 1;
+  }
+  .lx-arch.in > *,
+  .lx-arch-flow,
+  .lx-arch-chunks span,
+  .lx-arch-panel {
+    animation: none;
   }
 }

@@ -99,32 +99,59 @@ export const CONSTAT = {
   ],
 } as const;
 
-/** Bloc 4 : la solution, un agent par service. */
+/**
+ * Bloc 4 : l'architecture (demande de Tanguy du 02.12.2026 : « montrer
+ * l'architecture gagnante, comment le système connaît vraiment l'entreprise »).
+ * Le schéma suit la vision validée du 18.11.2026 (connecteurs qui lisent et
+ * agissent, mémoire d'entreprise, orchestrateur, agents spécialisés,
+ * validation humaine, sécurité et permissions). Les textes des agents Vente,
+ * Bureau, Communication et Direction sont ceux du brief ; l'agent d'audit
+ * reprend le contrôle mensuel de la méthode (bloc 8). Aucun nom de logiciel :
+ * des familles d'outils.
+ */
 export const SERVICES = {
   num: "02",
-  label: "Ce que nous installons",
-  title: "Un agent dans chaque service. Tous connaissent votre entreprise.",
-  /**
-   * Le schéma du bloc (demande de Tanguy du 02.12.2026) : d'où viennent les
-   * connaissances, où elles vivent, qui s'en sert. Textes repris de ce qui est
-   * déjà validé : les outils de la méthode (bloc 8), la mémoire d'entreprise
-   * de « Ce qui est compris » (bloc 9), la vision « sans les remplacer » du
-   * positionnement, la décision gardée par les employés (FAQ).
-   */
+  label: "L'architecture",
+  title: "Le système qui fait vraiment avancer votre entreprise.",
+  lede: "Il se branche sur vos logiciels et apprend ce que sait votre entreprise. Chaque agent fait le travail de son service, et chaque employé garde ses propres accès.",
   architecture: {
     sources: {
-      label: "Vos outils",
-      items: ["Bexio", "Messagerie", "Agenda", "Dossiers"],
-      text: "Les agents s'y branchent, sans rien remplacer.",
+      label: "Vos logiciels",
+      items: [
+        { icon: "erp", name: "ERP" },
+        { icon: "compta", name: "Comptabilité" },
+        { icon: "crm", name: "CRM" },
+        { icon: "mail", name: "Messagerie" },
+        { icon: "agenda", name: "Agenda" },
+        { icon: "docs", name: "Documents" },
+        { icon: "db", name: "Bases de données" },
+        { icon: "sheet", name: "Tableurs" },
+      ],
+      connectors: "Connecteurs : ils lisent et agissent dans vos logiciels",
     },
-    memory: {
-      label: "La mémoire d'entreprise",
-      text: "Vos documents, vos modèles et l'historique de chaque dossier, triés et structurés.",
+    core: {
+      label: "Le cœur",
+      model: "Modèle d'IA hébergé en Suisse",
+      memory: "Mémoire d'entreprise",
+      memoryTag: "RAG",
+      memoryText:
+        "Vos documents, vos modèles et l'historique de chaque dossier, indexés pour être retrouvés en quelques secondes.",
+      orchestrator: "Orchestrateur : chaque tâche va au bon agent",
     },
     agents: {
       label: "Un agent par service",
     },
-    decision: "Vos employés gardent la décision et la relation client.",
+    team: {
+      label: "Vos équipes",
+      text: "Chaque employé a son propre assistant, qui ne voit que ce que son rôle autorise.",
+      accessLabel: "Accès",
+      people: [
+        { role: "Direction", access: "Tout" },
+        { role: "Bureau", access: "Offres, factures" },
+        { role: "Vente", access: "Clients, offres" },
+        { role: "Terrain", access: "Interventions" },
+      ],
+    },
   },
   rows: [
     {
@@ -140,12 +167,38 @@ export const SERVICES = {
       text: "Il rédige et publie vos contenus, et assure le suivi de vos clients après chaque prestation.",
     },
     {
-      service: "Chaque employé",
-      text: "Il a son propre assistant, qui a lu tous vos dossiers et retrouve une information en quelques secondes.",
-    },
-    {
       service: "Direction",
       text: "Il lit l'ensemble de vos données et vous montre chaque mois où vous perdez de l'argent, et où en gagner.",
+    },
+    {
+      service: "Audit",
+      text: "Chaque mois, il compare les résultats de chaque agent à la mesure de départ et prépare le rapport.",
+    },
+  ],
+  values: [
+    {
+      title: "Branché sur l'existant",
+      text: "Il se connecte à vos logiciels, à votre ERP et à vos bases de données, sans les remplacer.",
+    },
+    {
+      title: "Une seule mémoire",
+      text: "Tout ce que sait votre entreprise au même endroit, retrouvé en quelques secondes.",
+    },
+    {
+      title: "Un agent par service",
+      text: "Chaque agent fait le travail de son service, avec vos procédures et vos modèles.",
+    },
+    {
+      title: "Un agent d'audit",
+      text: "Chaque mois, les résultats sont comparés à la mesure de départ.",
+    },
+    {
+      title: "Chacun ses accès",
+      text: "Chaque employé ne voit que ce que son rôle autorise.",
+    },
+    {
+      title: "Vous gardez la décision",
+      text: "Vos employés gardent la décision et la relation client.",
     },
   ],
 } as const;
