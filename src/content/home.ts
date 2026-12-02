@@ -55,9 +55,9 @@ export const HERO = {
 /**
  * Le bandeau des clients, juste après le premier écran (demande de Tanguy du
  * 02.12.2026). Un logo quand le client en a fourni un, sinon son nom. Les
- * logos sont passés en encre, d'une seule couleur, et celui du groupe
- * Facchinetti sans les marques BMW, MINI et BMW Motorrad, qui ne sont pas nos
- * clients. La liste vient des notes clients et des sites clients hébergés sur
+ * logos sont passés en encre, d'une seule couleur, sauf ceux du groupe
+ * Facchinetti (le logo officiel complet, avec BMW, MINI et BMW Motorrad) et
+ * de Taxi D'Andrea, gardés tels quels à la demande de Tanguy. La liste vient des notes clients et des sites clients hébergés sur
  * Vercel ; chaque nom attend l'accord du client avant la mise en production.
  * Largeur et hauteur : la taille affichée, réglée à l'oeil pour que chaque
  * logo pèse autant que les autres.
@@ -67,7 +67,7 @@ export const CLIENTS = {
   items: [
     {
       name: "Groupe Facchinetti",
-      logo: { file: "groupe-facchinetti.webp", width: 240, height: 17 },
+      logo: { file: "groupe-facchinetti.webp", width: 178, height: 43 },
     },
     { name: "Richoz Sanitaire", logo: { file: "richoz-sanitaire.webp", width: 123, height: 35 } },
     { name: "Oasis Drink" },
@@ -75,7 +75,7 @@ export const CLIENTS = {
     { name: "Le 31", logo: { file: "le-31.webp", width: 40, height: 52 } },
     { name: "Jura Concierge" },
     { name: "11 Football Performance" },
-    { name: "Taxi D'Andrea" },
+    { name: "Taxi D'Andrea", logo: { file: "taxi-dandrea.webp", width: 40, height: 40 } },
   ],
 } as const;
 
@@ -104,6 +104,28 @@ export const SERVICES = {
   num: "02",
   label: "Ce que nous installons",
   title: "Un agent dans chaque service. Tous connaissent votre entreprise.",
+  /**
+   * Le schéma du bloc (demande de Tanguy du 02.12.2026) : d'où viennent les
+   * connaissances, où elles vivent, qui s'en sert. Textes repris de ce qui est
+   * déjà validé : les outils de la méthode (bloc 8), la mémoire d'entreprise
+   * de « Ce qui est compris » (bloc 9), la vision « sans les remplacer » du
+   * positionnement, la décision gardée par les employés (FAQ).
+   */
+  architecture: {
+    sources: {
+      label: "Vos outils",
+      items: ["Bexio", "Messagerie", "Agenda", "Dossiers"],
+      text: "Les agents s'y branchent, sans rien remplacer.",
+    },
+    memory: {
+      label: "La mémoire d'entreprise",
+      text: "Vos documents, vos modèles et l'historique de chaque dossier, triés et structurés.",
+    },
+    agents: {
+      label: "Un agent par service",
+    },
+    decision: "Vos employés gardent la décision et la relation client.",
+  },
   rows: [
     {
       service: "Vente",

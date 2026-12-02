@@ -667,7 +667,8 @@
     padding-inline: var(--marge);
     animation: none;
   }
-  .lx-marquee-copy {
+  /* Deux classes : passe devant .lx-marquee-track > li (display: flex). */
+  .lx-marquee-track > .lx-marquee-copy {
     display: none;
   }
 }
@@ -734,5 +735,168 @@
   /* Chiffres : le chiffre clé tient sur une ligne dans la carte. */
   .lx-figures.lx-swipe .lx-figure {
     font-size: 40px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Bloc 4 : le schéma de ce que nous installons. Trois étapes reliées par une
+ * flèche : vos outils, la mémoire d'entreprise (en encre, au centre), un
+ * agent par service avec ses onglets. Empilées en mobile, la flèche pointe
+ * vers le bas ; en ligne dès 1024px, elle pointe vers la droite.
+ * ------------------------------------------------------------------------ */
+.lx-archi {
+  display: grid;
+  gap: 44px;
+  margin-top: 48px;
+}
+.lx-archi-step {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 24px 20px;
+  background: var(--blanc);
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+}
+.lx-archi-step > .lx-label::before {
+  content: attr(data-num) "  ";
+  content: attr(data-num) "  " / "";
+  color: var(--signal);
+}
+/* La flèche : un trait et sa pointe, dans l'espace entre deux étapes. */
+.lx-archi-step:not(:last-child)::after,
+.lx-archi-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+}
+.lx-archi-step:not(:last-child)::after {
+  bottom: -36px;
+  width: 1px;
+  height: 28px;
+  background: var(--encre);
+  transform: translateX(-50%);
+}
+.lx-archi-step:not(:last-child)::before {
+  bottom: -36px;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid var(--encre);
+  border-bottom: 1px solid var(--encre);
+  transform: translateX(-50%) rotate(45deg);
+}
+.lx-archi-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lx-archi-tools li {
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: 500;
+  background: var(--papier);
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+}
+.lx-archi-note {
+  margin: 16px 0 0;
+  font-size: 15px;
+  color: var(--gris);
+}
+.lx-archi-memory {
+  color: var(--blanc);
+  background: var(--encre);
+  border-color: var(--encre);
+}
+.lx-archi-memory > .lx-label {
+  color: rgb(255 255 255 / 0.72);
+}
+.lx-archi-memory-text {
+  margin: 16px 0 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.3;
+}
+/* Les onglets : défilent de côté en mobile, sur plusieurs lignes dès 1024px. */
+.lx-archi-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 16px -20px 0;
+  padding: 0 20px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.lx-archi-tabs::-webkit-scrollbar {
+  display: none;
+}
+.lx-archi-tab {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--encre);
+  background: var(--blanc);
+  border: 1px solid var(--filet);
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+.lx-archi-tab:hover {
+  border-color: var(--encre);
+}
+.lx-archi-tab[aria-selected="true"] {
+  color: var(--blanc);
+  background: var(--encre);
+  border-color: var(--encre);
+}
+.lx-archi-panel {
+  margin-top: 20px;
+}
+.lx-archi-panel .lx-text {
+  margin-top: 8px;
+}
+.lx-archi-decision {
+  margin: 32px 0 0;
+  font-weight: 500;
+}
+.lx-archi-decision::before {
+  content: "✓  ";
+  content: "✓  " / "";
+  color: var(--signal);
+}
+@media (min-width: 1024px) {
+  .lx-archi {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 3fr) minmax(0, 6fr);
+    gap: 48px;
+    margin-top: 64px;
+  }
+  .lx-archi-step {
+    padding: 32px 28px;
+  }
+  .lx-archi-step:not(:last-child)::after {
+    top: 50%;
+    right: -40px;
+    bottom: auto;
+    left: auto;
+    width: 32px;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+  .lx-archi-step:not(:last-child)::before {
+    top: 50%;
+    right: -40px;
+    bottom: auto;
+    left: auto;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+  .lx-archi-tabs {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
   }
 }
