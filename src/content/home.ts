@@ -52,6 +52,33 @@ export const HERO = {
   },
 } as const;
 
+/**
+ * Le bandeau des clients, juste après le premier écran (demande de Tanguy du
+ * 02.12.2026). Un logo quand le client en a fourni un, sinon son nom. Les
+ * logos sont passés en encre, d'une seule couleur, sauf ceux du groupe
+ * Facchinetti (le logo officiel complet, avec BMW, MINI et BMW Motorrad) et
+ * de Taxi D'Andrea, gardés tels quels à la demande de Tanguy. La liste vient des notes clients et des sites clients hébergés sur
+ * Vercel ; chaque nom attend l'accord du client avant la mise en production.
+ * Largeur et hauteur : la taille affichée, réglée à l'oeil pour que chaque
+ * logo pèse autant que les autres.
+ */
+export const CLIENTS = {
+  label: "Ils nous ont confié un projet",
+  items: [
+    {
+      name: "Groupe Facchinetti",
+      logo: { file: "groupe-facchinetti.webp", width: 178, height: 43 },
+    },
+    { name: "Richoz Sanitaire", logo: { file: "richoz-sanitaire.webp", width: 123, height: 35 } },
+    { name: "Oasis Drink" },
+    { name: "MACC Clean", logo: { file: "macc-clean.webp", width: 64, height: 44 } },
+    { name: "Le 31", logo: { file: "le-31.webp", width: 40, height: 52 } },
+    { name: "Jura Concierge" },
+    { name: "11 Football Performance" },
+    { name: "Taxi D'Andrea", logo: { file: "taxi-dandrea.webp", width: 40, height: 40 } },
+  ],
+} as const;
+
 /** Bloc 2 : le bandeau de faits. */
 export const FAITS = [
   "Audit avant toute installation",
@@ -72,11 +99,60 @@ export const CONSTAT = {
   ],
 } as const;
 
-/** Bloc 4 : la solution, un agent par service. */
+/**
+ * Bloc 4 : l'architecture (demande de Tanguy du 02.12.2026 : « montrer
+ * l'architecture gagnante, comment le système connaît vraiment l'entreprise »).
+ * Le schéma suit la vision validée du 18.11.2026 (connecteurs qui lisent et
+ * agissent, mémoire d'entreprise, orchestrateur, agents spécialisés,
+ * validation humaine, sécurité et permissions). Les textes des agents Vente,
+ * Bureau, Communication et Direction sont ceux du brief ; l'agent d'audit
+ * reprend le contrôle mensuel de la méthode (bloc 8). Aucun nom de logiciel :
+ * des familles d'outils.
+ */
 export const SERVICES = {
   num: "02",
-  label: "Ce que nous installons",
-  title: "Un agent dans chaque service. Tous connaissent votre entreprise.",
+  label: "L'architecture",
+  title: "Le système qui fait vraiment avancer votre entreprise.",
+  lede: "Il se branche sur vos logiciels et apprend ce que sait votre entreprise. Chaque agent fait le travail de son service, et chaque employé garde ses propres accès.",
+  architecture: {
+    sources: {
+      label: "Vos logiciels",
+      items: [
+        { icon: "erp", name: "ERP" },
+        { icon: "compta", name: "Comptabilité" },
+        { icon: "crm", name: "CRM" },
+        { icon: "mail", name: "Messagerie" },
+        { icon: "agenda", name: "Agenda" },
+        { icon: "docs", name: "Documents" },
+        { icon: "db", name: "Bases de données" },
+        { icon: "sheet", name: "Tableurs" },
+      ],
+      connectors: "Connecteurs : ils lisent et agissent dans vos logiciels",
+    },
+    core: {
+      label: "Le cœur",
+      model: "Modèle d'IA hébergé en Suisse",
+      memory: "Mémoire d'entreprise",
+      memoryTag: "RAG",
+      memoryText:
+        "Vos documents, vos modèles et l'historique de chaque dossier, indexés pour être retrouvés en quelques secondes.",
+      orchestrator: "Orchestrateur : chaque tâche va au bon agent",
+    },
+    agents: {
+      label: "Un agent par service",
+    },
+    team: {
+      label: "Vos équipes",
+      text: "Chaque employé a son propre assistant, qui ne voit que ce que son rôle autorise.",
+      accessLabel: "Accès",
+      people: [
+        { role: "Direction", access: "Tout" },
+        { role: "Bureau", access: "Offres, factures" },
+        { role: "Vente", access: "Clients, offres" },
+        { role: "Terrain", access: "Interventions" },
+      ],
+    },
+  },
   rows: [
     {
       service: "Vente",
@@ -91,12 +167,38 @@ export const SERVICES = {
       text: "Il rédige et publie vos contenus, et assure le suivi de vos clients après chaque prestation.",
     },
     {
-      service: "Chaque employé",
-      text: "Il a son propre assistant, qui a lu tous vos dossiers et retrouve une information en quelques secondes.",
-    },
-    {
       service: "Direction",
       text: "Il lit l'ensemble de vos données et vous montre chaque mois où vous perdez de l'argent, et où en gagner.",
+    },
+    {
+      service: "Audit",
+      text: "Chaque mois, il compare les résultats de chaque agent à la mesure de départ et prépare le rapport.",
+    },
+  ],
+  values: [
+    {
+      title: "Branché sur l'existant",
+      text: "Il se connecte à vos logiciels, à votre ERP et à vos bases de données, sans les remplacer.",
+    },
+    {
+      title: "Une seule mémoire",
+      text: "Tout ce que sait votre entreprise au même endroit, retrouvé en quelques secondes.",
+    },
+    {
+      title: "Un agent par service",
+      text: "Chaque agent fait le travail de son service, avec vos procédures et vos modèles.",
+    },
+    {
+      title: "Un agent d'audit",
+      text: "Chaque mois, les résultats sont comparés à la mesure de départ.",
+    },
+    {
+      title: "Chacun ses accès",
+      text: "Chaque employé ne voit que ce que son rôle autorise.",
+    },
+    {
+      title: "Vous gardez la décision",
+      text: "Vos employés gardent la décision et la relation client.",
     },
   ],
 } as const;
@@ -110,9 +212,9 @@ export const CAS = {
   num: "03",
   label: "Études de cas",
   title: "Ce qui tourne déjà, chez nos clients et chez nous.",
-  sub: "Par discrétion, nos clients ne sont pas nommés.",
   parts: { situation: "Situation", intervention: "Intervention", resultat: "Résultat" },
-  openCount: 2,
+  /** Le bouton qui déplie la situation et l'intervention de chaque cas. */
+  more: "Situation et intervention",
   items: [
     {
       label: "Chauffage et sanitaire, Suisse romande",

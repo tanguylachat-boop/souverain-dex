@@ -1,5 +1,6 @@
 import { IaPage } from "../Shell";
 import { Hero } from "./Hero";
+import { Clients } from "./Clients";
 import { Faits } from "./Faits";
 import { Constat } from "./Constat";
 import { Services } from "./Services";
@@ -18,6 +19,7 @@ export function HomePage() {
   return (
     <IaPage>
       <Hero />
+      <Clients />
       <Faits />
       <Constat />
       <Services />
