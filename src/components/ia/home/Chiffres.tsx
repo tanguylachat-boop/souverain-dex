@@ -6,7 +6,7 @@ import { T } from "../text";
 export function Chiffres() {
   return (
     <Section id="contexte" num={CHIFFRES.num} label={CHIFFRES.label} title={CHIFFRES.title}>
-      <ul className="lx-figures">
+      <ul className="lx-figures lx-swipe">
         {CHIFFRES.items.map((item) => (
           <li key={item.href} data-rv="">
             <p className="lx-figure">{item.figure}</p>

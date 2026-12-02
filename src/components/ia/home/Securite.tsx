@@ -18,7 +18,7 @@ export function Securite() {
           ratio="3x2"
         />
       </div>
-      <div className="lx-rows">
+      <div className="lx-rows lx-swipe">
         {SECURITE.rows.map((row) => (
           <div key={row.title} className="lx-row" data-rv="">
             <h3 className="lx-h3">{row.title}</h3>

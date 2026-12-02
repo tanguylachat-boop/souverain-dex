@@ -11,7 +11,7 @@ export function Methode() {
   const [sizeHead, priceHead] = METHODE.prices.head;
   return (
     <Section id="methode" num={METHODE.num} label={METHODE.label} title={METHODE.title}>
-      <ol className="lx-steps">
+      <ol className="lx-steps lx-swipe">
         {METHODE.steps.map((step, i) => (
           <li key={step.title} data-rv="" data-num={num(i)}>
             <h3 className="lx-h3">{step.title}</h3>

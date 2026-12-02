@@ -52,6 +52,33 @@ export const HERO = {
   },
 } as const;
 
+/**
+ * Le bandeau des clients, juste après le premier écran (demande de Tanguy du
+ * 02.12.2026). Un logo quand le client en a fourni un, sinon son nom. Les
+ * logos sont passés en encre, d'une seule couleur, et celui du groupe
+ * Facchinetti sans les marques BMW, MINI et BMW Motorrad, qui ne sont pas nos
+ * clients. La liste vient des notes clients et des sites clients hébergés sur
+ * Vercel ; chaque nom attend l'accord du client avant la mise en production.
+ * Largeur et hauteur : la taille affichée, réglée à l'oeil pour que chaque
+ * logo pèse autant que les autres.
+ */
+export const CLIENTS = {
+  label: "Ils nous ont confié un projet",
+  items: [
+    {
+      name: "Groupe Facchinetti",
+      logo: { file: "groupe-facchinetti.webp", width: 240, height: 17 },
+    },
+    { name: "Richoz Sanitaire", logo: { file: "richoz-sanitaire.webp", width: 123, height: 35 } },
+    { name: "Oasis Drink" },
+    { name: "MACC Clean", logo: { file: "macc-clean.webp", width: 64, height: 44 } },
+    { name: "Le 31", logo: { file: "le-31.webp", width: 40, height: 52 } },
+    { name: "Jura Concierge" },
+    { name: "11 Football Performance" },
+    { name: "Taxi D'Andrea" },
+  ],
+} as const;
+
 /** Bloc 2 : le bandeau de faits. */
 export const FAITS = [
   "Audit avant toute installation",
@@ -110,9 +137,9 @@ export const CAS = {
   num: "03",
   label: "Études de cas",
   title: "Ce qui tourne déjà, chez nos clients et chez nous.",
-  sub: "Par discrétion, nos clients ne sont pas nommés.",
   parts: { situation: "Situation", intervention: "Intervention", resultat: "Résultat" },
-  openCount: 2,
+  /** Le bouton qui déplie la situation et l'intervention de chaque cas. */
+  more: "Situation et intervention",
   items: [
     {
       label: "Chauffage et sanitaire, Suisse romande",
