@@ -89,6 +89,16 @@ export function MetierPage({ metier }: { metier: Metier }) {
         columns={DIFFERENCE.columns}
         rows={metier.difference.rows}
       />
+      {metier.legal ? (
+        <Rows
+          id="cadre-legal"
+          num={n()}
+          eyebrow={metier.legal.eyebrow}
+          title={metier.legal.title}
+          items={metier.legal.items}
+          note={metier.legal.note}
+        />
+      ) : null}
       <Rows
         id="methode"
         num={n()}
