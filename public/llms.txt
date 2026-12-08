@@ -59,8 +59,9 @@ Langues : français (Suisse romande), anglais. Devise : CHF. Mis à jour le 30.1
   administrative, la méthode, la garantie 90 jours, la
   sécurité, les questions fréquentes et le formulaire de diagnostic.
 - [Fiduciaires](https://lxstudio.ch/fiduciaires) : pièces comptables lues,
-  classées et saisies dans Bexio au cabinet, sans qu'un dossier client ne
-  sorte.
+  classées et proposées en écritures dans Bexio, rapprochement bancaire et
+  relances, sur une machine du cabinet ou un serveur dédié en Suisse ; le cadre
+  légal (LPD, secret professionnel, conservation des pièces, Cloud Act).
 - [Polices et administrations](https://lxstudio.ch/administrations) : rapports
   rédigés et documents anonymisés sur les serveurs de la commune, du canton ou
   du corps de police, sous le secret de fonction.
