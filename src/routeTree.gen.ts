@@ -20,6 +20,7 @@ import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as PmeRouteImport } from './routes/pme'
 import { Route as PolitiqueDeConfidentialiteRouteImport } from './routes/politique-de-confidentialite'
 import { Route as SecuriteRouteImport } from './routes/securite'
+import { Route as AutomatisationsIaSplatRouteImport } from './routes/automatisations-ia.$'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as EnIndexRouteImport } from './routes/en.index'
@@ -88,6 +89,11 @@ const PolitiqueDeConfidentialiteRoute =
 const SecuriteRoute = SecuriteRouteImport.update({
   id: '/securite',
   path: '/securite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutomatisationsIaSplatRoute = AutomatisationsIaSplatRouteImport.update({
+  id: '/automatisations-ia/$',
+  path: '/automatisations-ia/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -168,6 +174,7 @@ export interface FileRoutesByFullPath {
   '/pme': typeof PmeRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/securite': typeof SecuriteRoute
+  '/automatisations-ia/$': typeof AutomatisationsIaSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/fiduciaries': typeof EnFiduciariesRoute
   '/en/legal-notice': typeof EnLegalNoticeRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/pme': typeof PmeRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/securite': typeof SecuriteRoute
+  '/automatisations-ia/$': typeof AutomatisationsIaSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/fiduciaries': typeof EnFiduciariesRoute
   '/en/legal-notice': typeof EnLegalNoticeRoute
@@ -221,6 +229,7 @@ export interface FileRoutesById {
   '/pme': typeof PmeRoute
   '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
   '/securite': typeof SecuriteRoute
+  '/automatisations-ia/$': typeof AutomatisationsIaSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/en/fiduciaries': typeof EnFiduciariesRoute
   '/en/legal-notice': typeof EnLegalNoticeRoute
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
     | '/pme'
     | '/politique-de-confidentialite'
     | '/securite'
+    | '/automatisations-ia/$'
     | '/blog/$slug'
     | '/en/fiduciaries'
     | '/en/legal-notice'
@@ -275,6 +285,7 @@ export interface FileRouteTypes {
     | '/pme'
     | '/politique-de-confidentialite'
     | '/securite'
+    | '/automatisations-ia/$'
     | '/blog/$slug'
     | '/en/fiduciaries'
     | '/en/legal-notice'
@@ -301,6 +312,7 @@ export interface FileRouteTypes {
     | '/pme'
     | '/politique-de-confidentialite'
     | '/securite'
+    | '/automatisations-ia/$'
     | '/blog/$slug'
     | '/en/fiduciaries'
     | '/en/legal-notice'
@@ -328,6 +340,7 @@ export interface RootRouteChildren {
   PmeRoute: typeof PmeRoute
   PolitiqueDeConfidentialiteRoute: typeof PolitiqueDeConfidentialiteRoute
   SecuriteRoute: typeof SecuriteRoute
+  AutomatisationsIaSplatRoute: typeof AutomatisationsIaSplatRoute
   BlogSlugRoute: typeof BlogSlugRoute
   EnFiduciariesRoute: typeof EnFiduciariesRoute
   EnLegalNoticeRoute: typeof EnLegalNoticeRoute
@@ -420,6 +433,13 @@ declare module '@tanstack/react-router' {
       path: '/securite'
       fullPath: '/securite'
       preLoaderRoute: typeof SecuriteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/automatisations-ia/$': {
+      id: '/automatisations-ia/$'
+      path: '/automatisations-ia/$'
+      fullPath: '/automatisations-ia/$'
+      preLoaderRoute: typeof AutomatisationsIaSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -528,6 +548,7 @@ const rootRouteChildren: RootRouteChildren = {
   PmeRoute: PmeRoute,
   PolitiqueDeConfidentialiteRoute: PolitiqueDeConfidentialiteRoute,
   SecuriteRoute: SecuriteRoute,
+  AutomatisationsIaSplatRoute: AutomatisationsIaSplatRoute,
   BlogSlugRoute: BlogSlugRoute,
   EnFiduciariesRoute: EnFiduciariesRoute,
   EnLegalNoticeRoute: EnLegalNoticeRoute,

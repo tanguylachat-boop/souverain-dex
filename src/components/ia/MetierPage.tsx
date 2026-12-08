@@ -31,7 +31,10 @@ export function metierHead(metier: Metier) {
     links,
     scripts: [
       jsonLd([
-        { ...webPage(seo), mainEntity: { "@id": `${SITE_URL}${metier.path}#service` } },
+        {
+          ...webPage(seo, { breadcrumb: true }),
+          mainEntity: { "@id": `${SITE_URL}${metier.path}#service` },
+        },
         faqSchema(metier.path, metier.faq),
         breadcrumbs(
           [

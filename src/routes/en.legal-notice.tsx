@@ -19,11 +19,14 @@ export const Route = createFileRoute("/en/legal-notice")({
       links,
       scripts: [
         jsonLd([
-          webPage(SEO),
-          breadcrumbs([
-            { name: "Home", path: "/en" },
-            { name: "Legal notice", path: "/en/legal-notice" },
-          ]),
+          webPage(SEO, { breadcrumb: true }),
+          breadcrumbs(
+            [
+              { name: "Home", path: "/en" },
+              { name: "Legal notice", path: "/en/legal-notice" },
+            ],
+            SEO.path,
+          ),
         ]),
       ],
     };
