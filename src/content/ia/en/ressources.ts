@@ -126,6 +126,9 @@ export const RESOURCES: ReadonlyArray<Resource> = [
   },
   {
     slug: "chatgpt-swiss-data-protection-act",
+    seoTitle: "Swiss data protection law and AI tools: what companies risk",
+    seoDescription:
+      "Putting client data into ChatGPT makes your company responsible under the Swiss FADP: what the law requires, the real risks, the US CLOUD Act and safe use.",
     title: "ChatGPT and the Swiss Data Protection Act: what your company really risks",
     summary:
       "Putting client data into ChatGPT makes your company responsible under the Swiss FADP. What the law says, the risks, the US CLOUD Act, how to protect yourself.",

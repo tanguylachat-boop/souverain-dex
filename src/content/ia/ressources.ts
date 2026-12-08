@@ -20,6 +20,13 @@ export type Resource = {
   question: string;
   answer: string;
   keyword: string;
+  /**
+   * Titre et description pour Google, quand ils diffèrent du titre (H1) et du
+   * résumé de l'article : calés sur les recherches réelles de la Search
+   * Console (08.12.2026).
+   */
+  seoTitle?: string;
+  seoDescription?: string;
   published: string;
   /** Date de la dernière modification de fond (sitemap, dateModified). */
   updated?: string;
@@ -35,6 +42,9 @@ const AUTHOR = "Tanguy Lachat";
 export const RESOURCES: ReadonlyArray<Resource> = [
   {
     slug: "ia-locale-entreprise-suisse",
+    seoTitle: "IA locale en entreprise : matériel, usages et démarrage",
+    seoDescription:
+      "Faire tourner l'IA sur une machine de l'entreprise, sans cloud : ce que ça change, quel matériel prévoir et par où commencer en Suisse.",
     title: "IA locale en entreprise : utiliser l'IA sans que vos données quittent la Suisse",
     summary:
       "Ce qu'est une IA locale, dite aussi souveraine ou on-premise, ce qu'elle change pour une entreprise suisse, quel matériel il faut et comment démarrer.",
@@ -361,6 +371,9 @@ export const RESOURCES: ReadonlyArray<Resource> = [
   },
   {
     slug: "fiduciaire-automatiser-saisie-pieces-ia",
+    seoTitle: "Automatisation fiduciaire : saisir les pièces avec l'IA",
+    seoDescription:
+      "Une IA installée au cabinet lit les pièces, les classe et propose les écritures dans Bexio, sans qu'un dossier sorte. Ce qu'elle fait, par où commencer.",
     title: "Fiduciaire : automatiser la saisie des pièces avec une IA installée au cabinet",
     summary:
       "Comment une IA installée au cabinet lit les pièces, les classe et propose les écritures dans Bexio sans qu'un dossier ne sorte, et par où commencer.",

@@ -152,7 +152,7 @@ export function securiteHead(lang: Lang) {
     links,
     scripts: [
       jsonLd([
-        webPage(SEO),
+        webPage(SEO, { breadcrumb: true }),
         breadcrumbs(
           [
             { name: ui.breadcrumbHome, path: ui.paths.home },
@@ -257,7 +257,7 @@ export function resourcesHead(lang: Lang) {
     scripts: [
       jsonLd([
         {
-          ...webPage(SEO),
+          ...webPage(SEO, { breadcrumb: true }),
           "@type": "CollectionPage",
           mainEntity: { "@id": `${SITE_URL}${SEO.path}#list` },
         },
@@ -308,7 +308,12 @@ export function resourceHead(lang: Lang, r: Resource) {
   const { ui } = content(lang);
   const path = ui.resourcePath(r.slug);
   const image = og(lang, r.slug, r.slug);
-  const { meta, links } = pageMeta({ path, title: r.title, description: r.summary, image });
+  const { meta, links } = pageMeta({
+    path,
+    title: r.seoTitle ?? r.title,
+    description: r.seoDescription ?? r.summary,
+    image,
+  });
   return {
     meta: [
       ...meta,

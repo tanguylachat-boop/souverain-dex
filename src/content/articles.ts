@@ -27,6 +27,9 @@ export type Article = {
   question: string;
   /** A standalone answer, quotable out of context. */
   answer: string;
+  /** Title and description for Google when they differ from the H1 and the summary. */
+  seoTitle?: string;
+  seoDescription?: string;
   published: string;
   readingMinutes: number;
   tag: string;
@@ -109,6 +112,9 @@ export const ARTICLES: ReadonlyArray<Article> = [
   },
   {
     slug: "ou-vivent-vos-donnees-quand-vous-utilisez-lia",
+    seoTitle: "Où sont stockées vos données quand vous utilisez l'IA ?",
+    seoDescription:
+      "Sur votre matériel, chez un hébergeur documenté ou dans un service grand public : les trois options réelles pour vos données, et laquelle choisir.",
     title:
       "Où vivent vos données quand vous utilisez l'IA, et pourquoi la question se tranche au départ",
     summary:
@@ -176,6 +182,9 @@ export const ARTICLES: ReadonlyArray<Article> = [
   },
   {
     slug: "combien-coute-une-automatisation-ia-pme-suisse",
+    seoTitle: "Automatisation IA pour PME suisse : combien ça coûte",
+    seoDescription:
+      "Entre 2'000 et 10'000 CHF par projet en Suisse romande : ce que ces prix couvrent, et les trois lignes à vérifier dans un devis avant de signer.",
     title: "Combien coûte une automatisation IA pour une PME suisse ?",
     summary:
       "Le marché romand affiche entre 2'000 et 10'000 CHF par projet. Ce que ces fourchettes recouvrent, et comment vérifier qu'un devis tient avant de le signer.",

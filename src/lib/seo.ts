@@ -219,7 +219,16 @@ export function breadcrumbs(trail: ReadonlyArray<{ name: string; path: string }>
   };
 }
 
-export function webPage({ path, title, description, image }: PageSeo) {
+/**
+ * La WebPage d'une page. `breadcrumb` ne la relie au fil d'Ariane que si la page
+ * en publie un avec le même @id : une référence sans liste est lue par Google
+ * comme un fil d'Ariane vide (« Champ itemListElement manquant », Search Console,
+ * 08.12.2026, sur l'accueil).
+ */
+export function webPage(
+  { path, title, description, image }: PageSeo,
+  { breadcrumb = false }: { breadcrumb?: boolean } = {},
+) {
   const url = absolute(path);
   return {
     "@type": "WebPage",
@@ -230,7 +239,7 @@ export function webPage({ path, title, description, image }: PageSeo) {
     inLanguage: inLanguage(langOf(path)),
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
-    breadcrumb: { "@id": `${url}#breadcrumb` },
+    ...(breadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
     ...(image
       ? { primaryImageOfPage: { "@type": "ImageObject", url: image, width: 1200, height: 630 } }
       : {}),
