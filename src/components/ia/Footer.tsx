@@ -48,7 +48,11 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <p className="lx-footer-base">{FOOTER.baseline}</p>
+        <p className="lx-footer-base">
+          {FOOTER.baseline}
+          <br />
+          {FOOTER.sister.lead} <a href={FOOTER.sister.href}>{FOOTER.sister.label}</a>
+        </p>
       </div>
     </footer>
   );
