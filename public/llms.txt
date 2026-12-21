@@ -8,7 +8,7 @@
 > anglais (https://lxstudio.ch/en).
 
 Contact : contact@lxstudio.ch · +41 78 703 88 00 · Rue des Romains 25, 2854 Bassecourt
-Langues : français (Suisse romande), anglais. Devise : CHF. Mis à jour le 30.11.2026.
+Langues : français (Suisse romande), anglais. Devise : CHF. Mis à jour le 21.12.2026.
 
 ## Ce que fait LX Studio
 
@@ -91,10 +91,10 @@ Installation sur place, dans toute la Suisse sur demande.
 
 ## English
 
-LX Studio installs on-premise AI systems (also called local AI or sovereign AI) in its clients' own premises in Switzerland: an open language model running on a machine inside the company, connected to its tools, doing one specific task on its own. No document ever leaves the company's walls. Based in Bassecourt (Jura), serving French-speaking Switzerland and the rest of the country on request. Founded and run by Tanguy Lachat, AI engineer.
+LX Studio installs AI agents in every department of small and mid-sized companies in French-speaking Switzerland. Sales: an agent finds new clients, answers every request within the hour and follows up on every quote until it gets an answer. Back office: it prepares quotes and invoices from past ones and chases late payments. Each employee gets an assistant that has read every company file. Each company has its own AI, isolated from the others, either on site (a machine in the company's premises, also called local, on-premise or sovereign AI: the setup for professions bound by secrecy) or on a dedicated server in a Swiss data centre. No file is sent to a consumer AI service. Based in Bassecourt (Jura), serving French-speaking Switzerland and the rest of the country on request. Founded and run by Tanguy Lachat, AI engineer.
 
 - [Home](https://lxstudio.ch/en): the promise, the two-minute demo (narrated in French, written in English), the method, the two sectors, the diagnostic form and the FAQ.
-- [Fiduciaries](https://lxstudio.ch/en/fiduciaries): accounting documents read, filed and entered into Bexio at the firm, without a client file leaving it.
+- [Fiduciaries](https://lxstudio.ch/en/fiduciaries): accounting documents read, filed and proposed as journal entries in Bexio for the firm to validate, on a machine at the firm or a dedicated server in Switzerland.
 - [Police and public administrations](https://lxstudio.ch/en/public-administrations): reports drafted and documents anonymised on the administration's own servers, under official secrecy.
 - [Security and compliance](https://lxstudio.ch/en/security): where the data is processed, architecture, encryption, access control and logging, backups, updates, end of contract, Swiss FADP, professional secrecy, US CLOUD Act, penetration testing. Security dossier as a PDF on request.
 - [Resources](https://lxstudio.ch/en/resources): articles signed by Tanguy Lachat, one question per article, the answer first, sources cited.

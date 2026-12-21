@@ -42,7 +42,7 @@ const AUTHOR = "Tanguy Lachat";
 export const RESOURCES: ReadonlyArray<Resource> = [
   {
     slug: "ia-locale-entreprise-suisse",
-    seoTitle: "IA locale en entreprise : matériel, usages et démarrage",
+    seoTitle: "IA locale en entreprise suisse : matériel, usages et démarrage",
     seoDescription:
       "Faire tourner l'IA sur une machine de l'entreprise, sans cloud : ce que ça change, quel matériel prévoir et par où commencer en Suisse.",
     title: "IA locale en entreprise : utiliser l'IA sans que vos données quittent la Suisse",
