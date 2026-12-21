@@ -26,6 +26,10 @@ const abs = (p: string) => (p === "/" ? `${SITE_URL}/` : `${SITE_URL}${p}`);
  * (les articles portent leur propre date `updated`).
  */
 const PAGES_UPDATED = "2026-11-30";
+/** Pages fixes changées depuis : leur propre date. */
+const PAGE_UPDATED: Readonly<Record<string, string>> = {
+  "/fiduciaires": "2026-12-21",
+};
 const NOINDEX = new Set([
   "/mentions-legales",
   "/politique-de-confidentialite",
@@ -49,7 +53,7 @@ function lastmod(path: string): string {
     if (!r) throw new Error(`Article inconnu dans le sitemap : ${path}`);
     return r.updated ?? r.published;
   }
-  return PAGES_UPDATED;
+  return PAGE_UPDATED[path] ?? PAGES_UPDATED;
 }
 
 const paths: string[] = [];

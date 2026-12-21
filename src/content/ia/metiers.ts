@@ -197,6 +197,10 @@ export const METIERS: ReadonlyArray<Metier> = [
         a: "Il la met de côté avec la raison, et vous la traitez à la main. Rien n'est saisi sans un niveau de confiance suffisant, et vous gardez la validation finale.",
       },
       {
+        q: "Travaillez-vous aussi avec des cabinets à Lausanne, Genève ou Neuchâtel ?",
+        a: "Oui. LX Studio est basé à Bassecourt, dans le Jura, et travaille avec les fiduciaires de toute la Suisse romande : Jura, Jura bernois, Neuchâtel, Vaud, Genève, Fribourg et Valais. Ailleurs en Suisse, sur demande.",
+      },
+      {
         q: "Combien ça coûte ?",
         a: "Sur devis après le diagnostic, selon le nombre de mandats et le volume de pièces. Le devis détaille les heures et ce qui est compris.",
       },

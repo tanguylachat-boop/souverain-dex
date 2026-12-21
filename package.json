@@ -19,6 +19,7 @@
     "demo": "node scripts/demo/render.mjs",
     "demo:voix": "python3 scripts/demo/voix.py",
     "sitemap": "node scripts/sitemap.ts",
+    "indexnow": "node scripts/indexnow.ts",
     "visuels": "node scripts/visuels.ts",
     "assets": "npm run og && npm run dossier:pdf && npm run sitemap"
   },
