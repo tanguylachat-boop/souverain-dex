@@ -90,6 +90,11 @@ export const FOOTER: SiteContent["FOOTER"] = {
     },
   ],
   baseline: "LX Studio, Bassecourt, Jura. Agents hosted in Switzerland.",
+  sister: {
+    lead: "Also by LX Studio:",
+    label: "LX Atelier, 3D property visualisation",
+    href: "https://www.lxatelier.ch/",
+  },
 };
 
 export const SEO_BASE: SiteContent["SEO_BASE"] = {

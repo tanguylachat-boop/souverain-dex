@@ -103,6 +103,12 @@ export const FOOTER = {
    * est servi par Vercel (États-Unis) ; ce sont les agents qui sont en Suisse.
    */
   baseline: "LX Studio, Bassecourt, Jura. Agents hébergés en Suisse.",
+  /** L'autre activité de LX Studio, sur son propre site. */
+  sister: {
+    lead: "Autre activité de LX Studio :",
+    label: "LX Atelier, visualisation 3D immobilière",
+    href: "https://www.lxatelier.ch/",
+  },
 } as const;
 
 export const SEO_BASE = {
