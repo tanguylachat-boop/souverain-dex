@@ -1,55 +1,80 @@
 /*
- * Les jetons du système de design (brief de refonte 2027, section 4). Toute
+ * Les jetons du système de design, version « Aube » (27.12.2026). Toute
  * couleur, police, taille et tout espacement du site vient de ce fichier.
  *
- * Interdits : dégradés, transparences, flou d'arrière-plan, ombres portées,
- * toute couleur absente de cette liste. `--signal` ne sert qu'aux numéros de
- * section, au soulignement des liens au survol et au filet sous l'étiquette
- * du premier écran : jamais en fond, jamais sur un bouton.
+ * L'idée : la nuit d'un patron qui finit ses offres à 21:40, puis l'aube. La
+ * nuit porte les promesses, le blanc porte les preuves, et une seule couleur
+ * vive, le feu, montre où regarder. Le dégradé de l'aube (pêche, feu, rouge,
+ * pourpre, crépuscule, nuit) est la signature : premier écran, cartes, appel
+ * final.
  */
 :root {
-  /* Couleurs */
-  --encre: #050a24; /* texte principal, fonds sombres, boutons pleins */
-  --papier: #f6f4ef; /* fond de page */
-  --blanc: #ffffff; /* fond des blocs en retrait */
-  --gris: #5a6072; /* texte secondaire, légendes */
-  --filet: #d9d6ce; /* lignes de séparation de 1px */
-  --signal: #d52b1e; /* accent unique */
-  --encre-survol: #1a2147; /* survol du bouton principal */
+  /* La nuit */
+  --nuit: #050820; /* fonds sombres */
+  --nuit-2: #0d1236; /* cartes posées sur la nuit */
+  --nuit-3: #1b2252; /* survols sur la nuit */
+  --gris-nuit: #b6bcda; /* texte secondaire sur la nuit (9:1) */
+  --filet-nuit: rgb(255 255 255 / 0.16);
 
-  /* Familles : Source Serif 4 pour les titres, Inter pour le texte et l'interface */
-  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Le jour */
+  --encre: #0a0d26; /* texte sur fond clair */
+  --blanc: #ffffff;
+  --brume: #f1f2f9; /* fonds clairs en retrait */
+  --gris: #545a75; /* texte secondaire sur blanc (6,6:1) */
+  --filet: #dfe1ec;
+
+  /* L'aube */
+  --peche: #ffc7a6;
+  --feu: #ff5a36; /* l'accent, sur la nuit seulement */
+  --rouge: #de2f1b; /* boutons (blanc dessus : 4,6:1) */
+  --rouge-texte: #c4240f; /* le même en texte sur fond clair (5,2:1 sur la brume) */
+  --rouge-nuit: #b41a16;
+  --pourpre: #8e1550;
+  --crepuscule: #3a1a7a;
+  --aube-haut: #b8405e; /* la moyenne du haut de l'aube, derrière la barre d'état */
+
+  /* Noms des feuilles des pages intérieures */
+  --papier: var(--blanc);
+  --signal: var(--rouge-texte);
+
+  /* Familles : Bricolage Grotesque serrée pour les titres, Inter pour le texte */
+  --titre: "Bricolage Grotesque", "Bricolage secours", "Arial Narrow", Arial, sans-serif;
+  --serif: var(--titre);
+  --sans: "Inter", "Inter secours", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   /* Tailles de texte */
-  --t-h1: clamp(40px, 6vw, 76px);
-  --t-h2: clamp(30px, 3.6vw, 48px);
-  --t-h3: 24px;
+  --t-geant: clamp(38px, 13.3vw, 62px); /* « ceux qui sont 50. » tient sur une ligne */
+  --t-h1: clamp(38px, 5.4vw, 72px);
+  --t-h2: clamp(38px, 10.2vw, 44px);
+  --t-h3: 22px;
   --t-corps: 17px;
-  --t-etiquette: 13px;
-  --t-chiffre: clamp(48px, 6vw, 88px);
-  --t-bouton: 16px;
+  --t-etiquette: 14px;
+  --t-bouton: 17px;
   --mesure: 640px; /* largeur maximale d'un paragraphe */
 
   /* Grille et espacements */
   --largeur: 1200px;
   --gouttiere: 24px;
-  --marge: 24px;
-  --espace-section: 80px;
-  --entete: 72px;
+  --marge: 20px;
+  --espace-section: 88px;
+  --entete: 64px;
 
-  /* Composants */
-  --rayon: 2px;
-  --bouton-hauteur: 52px;
+  /* Formes */
+  --rayon: 14px;
+  --rayon-carte: 28px;
+  --rayon-pilule: 999px;
+  --bouton-hauteur: 58px;
   --bouton-marge: 28px;
 
-  /* Mouvement : une seule apparition au défilement */
-  --apparition-distance: 12px;
-  --apparition-duree: 400ms;
+  /* Mouvement */
+  --elan: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (min-width: 768px) {
   :root {
+    --t-geant: clamp(64px, min(9vw, 13.2svh), 132px);
+    --t-h2: clamp(46px, 5vw, 72px);
+    --t-h3: 24px;
     --t-corps: 18px;
   }
 }
@@ -58,5 +83,6 @@
   :root {
     --marge: 48px;
     --espace-section: 144px;
+    --entete: 80px;
   }
 }

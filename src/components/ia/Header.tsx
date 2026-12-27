@@ -1,19 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { alternate } from "@/content/ia/lang";
+import { Marque } from "./ds";
+import { followScroll } from "./effects";
 import { L, useContent } from "./lang";
 
 /**
- * L'en-tête fixe, fond papier, filet en bas, 72px. Le nom à gauche, les
- * liens au centre, la langue et le bouton principal à droite. Sous 1024px,
- * les liens passent dans un menu plein écran sur fond encre ; dès 600px le
- * bouton principal reste à côté du bouton de menu.
+ * L'en-tête fixe : transparent sur l'aube en haut de page, sur fond de
+ * nuit ensuite. Le nom à gauche, les liens au centre, la langue et
+ * le bouton principal à droite. Sous 1024px, les liens passent dans un menu
+ * plein écran ; dès 600px le bouton principal reste à côté du menu.
  */
 export function Header() {
   const { site, ui, lang } = useContent();
   const { NAV } = site;
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
+  const [top, setTop] = useState(true);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -26,6 +29,8 @@ export function Header() {
     restoreFocus.current = focusToggle;
     setOpen(false);
   }
+
+  useEffect(() => followScroll(() => setTop(window.scrollY < 16)), []);
 
   useEffect(() => {
     if (!open) {
@@ -76,10 +81,10 @@ export function Header() {
   ));
 
   return (
-    <header className="lx-header">
+    <header className={`lx-header${top ? " is-haut" : ""}`}>
       <div className="lx-container lx-header-in">
         <L to={ui.paths.home} className="lx-brand" aria-label={ui.brandHome}>
-          {NAV.brand}
+          <Marque name={NAV.brand} />
         </L>
         <nav className="lx-nav" aria-label={ui.mainNav}>
           <ul>{links}</ul>
@@ -91,7 +96,7 @@ export function Header() {
             hrefLang={otherLang}
             lang={otherLang}
             title={ui.switchTitle}
-            aria-label={ui.switchLabel}
+            aria-label={`${ui.switchShort}, ${ui.switchLabel}`}
           >
             {ui.switchShort}
           </L>
@@ -121,11 +126,13 @@ export function Header() {
         hidden={!open}
       >
         <div className="lx-container lx-menu-top">
-          <span className="lx-brand">{NAV.brand}</span>
+          <span className="lx-brand">
+            <Marque name={NAV.brand} />
+          </span>
           <button
             ref={closeRef}
             type="button"
-            className="lx-menu-toggle"
+            className="lx-menu-toggle is-close"
             onClick={() => closeMenu(true)}
           >
             {NAV.closeLabel}

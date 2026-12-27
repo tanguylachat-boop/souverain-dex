@@ -86,19 +86,9 @@ function Honeypot({ id }: { id: string }) {
 }
 
 /* --------------------------------------------------------------------------
- * Le formulaire de diagnostic. Les champs ne changent pas d'une page à
- * l'autre ; la page d'accueil remplace seulement le libellé du dernier champ
- * et écrit ses messages au « nous » (brief de refonte, bloc 13).
+ * Le formulaire de diagnostic des pages intérieures.
  * ------------------------------------------------------------------------ */
-export type ContactFormText = {
-  taskLabel?: string;
-  /** Le message quand le dernier champ est vide, accordé à son libellé. */
-  taskError?: string;
-  successText?: string;
-  error?: string;
-};
-
-export function ContactForm({ text = {} }: { text?: ContactFormText }) {
+function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -114,8 +104,7 @@ export function ContactForm({ text = {} }: { text?: ContactFormText }) {
         import("@/lib/forms"),
         import("@/lib/contact"),
       ]);
-      const messages = { ...ui.formErrors, task: text.taskError ?? ui.formErrors.task };
-      const parsed = diagnosticSchema(messages, FORM.sizes).safeParse(input);
+      const parsed = diagnosticSchema(ui.formErrors, FORM.sizes).safeParse(input);
       if (!parsed.success) {
         setErrors(fieldErrors(parsed.error));
         setStatus("idle");
@@ -137,7 +126,7 @@ export function ContactForm({ text = {} }: { text?: ContactFormText }) {
     return (
       <div className="lx-form-ok" role="status">
         <p className="lx-h3">{FORM.success.title}</p>
-        <p>{text.successText ?? FORM.success.text}</p>
+        <p>{FORM.success.text}</p>
         {href ? (
           <a className="lx-btn" href={href}>
             {FORM.success.cta}
@@ -209,7 +198,7 @@ export function ContactForm({ text = {} }: { text?: ContactFormText }) {
             ))}
           </select>
         </Field>
-        <Field name="task" label={text.taskLabel ?? FORM.fields.task} error={errors.task} full>
+        <Field name="task" label={FORM.fields.task} error={errors.task} full>
           <textarea
             id="f-task"
             name="task"
@@ -223,7 +212,7 @@ export function ContactForm({ text = {} }: { text?: ContactFormText }) {
       <Honeypot id="f-website" />
       {status === "error" ? (
         <p id="form-error" className="lx-form-err" role="alert">
-          {text.error ?? FORM.error}
+          {FORM.error}
         </p>
       ) : null}
       <button type="submit" className="lx-btn lx-form-submit" disabled={status === "sending"}>
@@ -235,42 +224,52 @@ export function ContactForm({ text = {} }: { text?: ContactFormText }) {
 
 /* --------------------------------------------------------------------------
  * L'appel final des pages intérieures : titre, chapeau, le formulaire de
- * diagnostic et, à côté, le téléphone, l'e-mail et la réservation.
+ * diagnostic et, à côté, le téléphone, l'e-mail et la réservation. Tant que
+ * l'envoi d'e-mails n'est pas configuré (`__ENVOI_PRET__`), la réservation
+ * remplace le formulaire : personne ne remplit sept champs pour une erreur.
  * ------------------------------------------------------------------------ */
-export function CtaPanel({ num, title, text }: { num?: string; title?: string; text?: string }) {
+export function CtaPanel({ title, text }: { title?: string; text?: string }) {
   const { home, site, ui } = useContent();
   const { FORM } = home;
   const { SITE } = site;
   const booking = site.bookingHref("");
+  const contacts = (
+    <ul className="lx-cta-side">
+      <li>
+        <span className="lx-label">{ui.byPhone}</span>
+        <a href={SITE.phoneHref}>{SITE.phone}</a>
+      </li>
+      <li>
+        <span className="lx-label">{ui.byEmail}</span>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </li>
+      {booking && __ENVOI_PRET__ ? (
+        <li>
+          <span className="lx-label">{ui.inCalendar}</span>
+          <a href={booking}>{FORM.success.cta}</a>
+        </li>
+      ) : null}
+    </ul>
+  );
   return (
-    <Section
-      id={FORM.id}
-      num={num}
-      label={FORM.eyebrow}
-      title={title ?? FORM.title}
-      lede={text ?? FORM.text}
-    >
-      <div className="lx-cta">
-        <div className="lx-cta-form">
-          <ContactForm />
+    <Section id={FORM.id} label={FORM.eyebrow} title={title ?? FORM.title} lede={text ?? FORM.text}>
+      {__ENVOI_PRET__ ? (
+        <div className="lx-cta">
+          <div className="lx-cta-form">
+            <ContactForm />
+          </div>
+          {contacts}
         </div>
-        <ul className="lx-cta-side">
-          <li>
-            <span className="lx-label">{ui.byPhone}</span>
-            <a href={SITE.phoneHref}>{SITE.phone}</a>
-          </li>
-          <li>
-            <span className="lx-label">{ui.byEmail}</span>
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          </li>
+      ) : (
+        <div className="lx-cta-direct">
           {booking ? (
-            <li>
-              <span className="lx-label">{ui.inCalendar}</span>
-              <a href={booking}>{FORM.success.cta}</a>
-            </li>
+            <a className="lx-btn" href={booking}>
+              {FORM.success.cta}
+            </a>
           ) : null}
-        </ul>
-      </div>
+          {contacts}
+        </div>
+      )}
     </Section>
   );
 }
@@ -278,7 +277,7 @@ export function CtaPanel({ num, title, text }: { num?: string; title?: string; t
 /* --------------------------------------------------------------------------
  * Le dossier sécurité : trois champs, puis le PDF s'ouvre et part par mail.
  * ------------------------------------------------------------------------ */
-export function DossierCard({ num }: { num?: string }) {
+export function DossierCard() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [mailed, setMailed] = useState(true);
@@ -315,7 +314,6 @@ export function DossierCard({ num }: { num?: string }) {
   return (
     <Section
       id="dossier"
-      num={num}
       label={SECURITE_DOSSIER.eyebrow}
       title={SECURITE_DOSSIER.title}
       lede={SECURITE_DOSSIER.text}

@@ -1,37 +1,35 @@
 import { IaPage } from "../Shell";
 import { Hero } from "./Hero";
-import { Clients } from "./Clients";
-import { Faits } from "./Faits";
-import { Constat } from "./Constat";
-import { Services } from "./Services";
-import { Image } from "./Image";
-import { Cas } from "./Cas";
-import { Chiffres } from "./Chiffres";
+import { Journee } from "./Journee";
+import { Devenir } from "./Devenir";
+import { Garantie } from "./Garantie";
+import { Preuve } from "./Preuve";
 import { Methode } from "./Methode";
-import { Engagement } from "./Engagement";
-import { Securite } from "./Securite";
+import { Constantes } from "./Constantes";
 import { Fondateur } from "./Fondateur";
 import { Faq } from "./Faq";
-import { Diagnostic } from "./Diagnostic";
+import { Final } from "./Final";
+import { Barre } from "./Barre";
 
-/** La page d'accueil en français, bloc par bloc (brief de refonte 2027, section 6). */
+/**
+ * La page d'accueil en français. L'ordre suit l'envie du visiteur : ce qu'il
+ * devient (premier écran, journée, cartes), le risque levé (garantie), la
+ * preuve, puis seulement comment on fait.
+ */
 export function HomePage() {
   return (
     <IaPage>
       <Hero />
-      <Clients />
-      <Faits />
-      <Constat />
-      <Services />
-      <Image />
-      <Cas />
-      <Chiffres />
+      <Journee />
+      <Devenir />
+      <Garantie />
+      <Preuve />
       <Methode />
-      <Engagement />
-      <Securite />
+      <Constantes />
       <Fondateur />
       <Faq />
-      <Diagnostic />
+      <Final />
+      <Barre />
     </IaPage>
   );
 }

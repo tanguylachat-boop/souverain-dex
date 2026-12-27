@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import type { Resource } from "@/content/ia/ressources";
 import { Section } from "./ds";
 import { T } from "./text";
@@ -10,11 +11,11 @@ const lineNum = (index: number) => String(index + 1).padStart(2, "0");
  * La démo (accueil anglais, en attendant sa traduction) : la vidéo native,
  * rien ne se charge avant le clic sur lecture, et son texte replié dessous.
  * ------------------------------------------------------------------------ */
-export function Demo({ num }: { num?: string }) {
+export function Demo() {
   const { home } = useContent();
   const { DEMO } = home;
   return (
-    <Section id="demo" num={num} label={DEMO.eyebrow} title={DEMO.title} lede={DEMO.text}>
+    <Section id="demo" label={DEMO.eyebrow} title={DEMO.title} lede={DEMO.text}>
       <div className="lx-demo" data-rv="">
         <video
           className="lx-video"
@@ -47,23 +48,31 @@ export function Demo({ num }: { num?: string }) {
   );
 }
 
+/** Les faits sous le premier écran de l'accueil anglais, en pastilles cochées. */
+export function FactsBand({ items }: { items: ReadonlyArray<string> }) {
+  return (
+    <div className="lx-container">
+      <ul className="lx-facts">
+        {items.map((item) => (
+          <li key={item}>
+            <Check aria-hidden="true" size={16} strokeWidth={3} />
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /* --------------------------------------------------------------------------
  * Le problème : lignes numérotées séparées par des filets.
  * ------------------------------------------------------------------------ */
-export function Problem({
-  num,
-  title,
-  blocks,
-}: {
-  num?: string;
-  title?: string;
-  blocks?: readonly string[];
-}) {
+export function Problem({ title, blocks }: { title?: string; blocks?: readonly string[] }) {
   const { home } = useContent();
   const { PROBLEM } = home;
   const items = blocks ?? PROBLEM.blocks;
   return (
-    <Section id="probleme" num={num} label={PROBLEM.eyebrow} title={title ?? PROBLEM.title}>
+    <Section id="probleme" label={PROBLEM.eyebrow} title={title ?? PROBLEM.title}>
       <ol className="lx-lines">
         {items.map((text, i) => (
           <li key={text} data-rv="" data-num={lineNum(i)}>
@@ -83,7 +92,6 @@ export function Problem({
  * ------------------------------------------------------------------------ */
 export function Rows({
   id,
-  num,
   eyebrow,
   title,
   lede,
@@ -91,7 +99,6 @@ export function Rows({
   note,
 }: {
   id: string;
-  num?: string;
   eyebrow: string;
   title: string;
   lede?: string;
@@ -99,7 +106,7 @@ export function Rows({
   note?: string;
 }) {
   return (
-    <Section id={id} num={num} label={eyebrow} title={title} lede={lede ? <T>{lede}</T> : null}>
+    <Section id={id} label={eyebrow} title={title} lede={lede ? <T>{lede}</T> : null}>
       <div className="lx-rows">
         {items.map((item, i) => (
           <div key={item.title} className="lx-row" data-rv="">
@@ -127,13 +134,11 @@ export function Rows({
  * En mobile, chaque ligne s'empile et chaque cellule rappelle sa colonne.
  * ------------------------------------------------------------------------ */
 export function Difference({
-  num,
   eyebrow,
   title,
   columns,
   rows,
 }: {
-  num?: string;
   eyebrow: string;
   title: string;
   columns: ReadonlyArray<string>;
@@ -141,7 +146,7 @@ export function Difference({
 }) {
   const [generic = "", lx = ""] = columns;
   return (
-    <Section id="difference" num={num} label={eyebrow} title={title}>
+    <Section id="difference" label={eyebrow} title={title}>
       <div className="lx-compare" role="table" aria-label={`${generic} / ${lx}`}>
         <div className="lx-compare-row is-head" role="row">
           <span className="lx-compare-cell" role="columnheader" />
@@ -173,11 +178,11 @@ export function Difference({
 /* --------------------------------------------------------------------------
  * Par métier (accueil anglais) : trois lignes, chacune vers sa page.
  * ------------------------------------------------------------------------ */
-export function Sectors({ num }: { num?: string }) {
+export function Sectors() {
   const { home } = useContent();
   const { SECTORS } = home;
   return (
-    <Section id="secteurs" num={num} label={SECTORS.eyebrow} title={SECTORS.title}>
+    <Section id="secteurs" label={SECTORS.eyebrow} title={SECTORS.title}>
       <ul className="lx-sectors">
         {SECTORS.cards.map((card) => (
           <li key={card.to} data-rv="">
@@ -198,7 +203,6 @@ export function Sectors({ num }: { num?: string }) {
  * ------------------------------------------------------------------------ */
 export function Posts({
   id = "posts",
-  num,
   eyebrow,
   title,
   items,
@@ -206,7 +210,6 @@ export function Posts({
   limit,
 }: {
   id?: string;
-  num?: string;
   eyebrow: string;
   title: string;
   items: ReadonlyArray<Resource>;
@@ -218,7 +221,6 @@ export function Posts({
   return (
     <Section
       id={id}
-      num={num}
       label={eyebrow}
       title={title}
       aside={

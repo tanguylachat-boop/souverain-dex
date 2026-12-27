@@ -15,8 +15,6 @@ import {
   Users,
 } from "lucide-react";
 import { SERVICES } from "@/content/home";
-import { Section } from "../ds";
-import { num } from "./num";
 import { T } from "../text";
 
 const ICONS = {
@@ -54,10 +52,9 @@ function Chunks() {
 }
 
 /**
- * Bloc 4. L'architecture sur un panneau encre, en quatre couches reliées par
- * des flux animés : vos logiciels, le cœur (modèle, mémoire d'entreprise,
- * orchestrateur), un agent par service, vos équipes et leurs accès. Puis six
- * raisons, en cartes à faire glisser sur mobile.
+ * L'architecture, repliée sous la méthode : quatre couches reliées par des
+ * flux animés, vos logiciels, le cœur (modèle, mémoire d'entreprise,
+ * orchestrateur), un agent par service, vos équipes et leurs accès.
  *
  * Les agents sont des onglets ARIA (flèches, Début et Fin). Tant que personne
  * n'en a choisi un, une visite guidée passe de l'un à l'autre toutes les
@@ -65,8 +62,8 @@ function Chunks() {
  * réduit. Les cinq panneaux sont rendus côté serveur ; les inactifs portent
  * `hidden`.
  */
-export function Services() {
-  const { architecture, rows, values } = SERVICES;
+export function Architecture() {
+  const { architecture, rows } = SERVICES;
   const [active, setActive] = useState(0);
   const [tour, setTour] = useState(true);
   const scheme = useRef<HTMLDivElement>(null);
@@ -119,14 +116,14 @@ export function Services() {
   }
 
   return (
-    <Section
-      id="services"
-      num={SERVICES.num}
-      label={SERVICES.label}
-      title={SERVICES.title}
-      lede={SERVICES.lede}
-    >
-      <div className="lx-arch" ref={scheme} data-rv="">
+    <>
+      <h3 className="lx-h3">
+        <T>{SERVICES.title}</T>
+      </h3>
+      <p className="lx-capot-lede">
+        <T>{SERVICES.lede}</T>
+      </p>
+      <div className="lx-arch in" ref={scheme}>
         <div className="lx-arch-col" style={{ "--k": 0 } as CSSProperties}>
           <p className="lx-arch-title">{architecture.sources.label}</p>
           <ul className="lx-arch-tools">
@@ -209,7 +206,7 @@ export function Services() {
               hidden={i !== active}
               className="lx-arch-panel"
             >
-              <h3 className="lx-h3">{row.service}</h3>
+              <h4 className="lx-h3">{row.service}</h4>
               <p>
                 <T>{row.text}</T>
               </p>
@@ -242,18 +239,6 @@ export function Services() {
           </p>
         </div>
       </div>
-
-      <ul className="lx-arch-values lx-swipe">
-        {values.map((value, i) => (
-          <li key={value.title} data-rv="">
-            <p className="lx-arch-value-num">{num(i)}</p>
-            <h3 className="lx-h3">{value.title}</h3>
-            <p className="lx-text">
-              <T>{value.text}</T>
-            </p>
-          </li>
-        ))}
-      </ul>
-    </Section>
+    </>
   );
 }

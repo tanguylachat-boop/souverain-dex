@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 import { T, nb } from "./text";
 
 /**
- * Premier écran des pages intérieures, dans le système de l'accueil : fond
- * papier, étiquette soulignée du filet de 2px en signal, titre H1, chapeau,
- * puis le bouton principal et un lien secondaire. Rien n'y apparaît au
- * défilement : tout est lisible dès le premier affichage.
+ * Premier écran des pages intérieures, dans le système de l'accueil : l'aube
+ * et le X de verre, l'étiquette en pastille, le titre H1, le chapeau, puis le
+ * bouton principal et un lien secondaire. Rien n'y apparaît au défilement :
+ * tout est lisible dès le premier affichage.
  */
 export function PageHero({
   eyebrow,
@@ -23,7 +23,7 @@ export function PageHero({
   return (
     <section className="lx-pagehead" aria-labelledby="page-title">
       <div className="lx-container">
-        <p className="lx-label lx-hero-label">{eyebrow}</p>
+        <p className="lx-label lx-pastille">{eyebrow}</p>
         <h1 id="page-title" className="lx-h1 lx-pagehead-title">
           {nb(title)}
         </h1>

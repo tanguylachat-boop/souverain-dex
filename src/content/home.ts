@@ -1,12 +1,15 @@
 /**
- * La page d'accueil en français (brief de refonte 2027, section 6). Les
- * textes sont définitifs : ils ne se reformulent pas ici. Les espaces
- * insécables (U+00A0, écrites \u00a0 dans le code) collent un nombre à son unité.
+ * La page d'accueil en français, refaite le 27.12.2026 sur la demande de
+ * Tanguy : « des promesses très fortes, pas nos fonctionnalités, mais la
+ * version que nos clients veulent devenir ». Chaque bloc montre l'entreprise
+ * ou la journée que le client obtient ; le « comment » vient après, replié.
  *
- * Les valeurs variables sont regroupées dans `home` (brief, section 9). Une
- * valeur à `null` masque la phrase ou le bloc correspondant, sans texte de
- * substitution. Rien n'est inventé : ni chiffre, ni témoignage, ni nom de
- * client, ni logo, ni membre d'équipe, ni certification, ni prix.
+ * Les promesses dures (réponse dans l'heure, relance jusqu'à la réponse,
+ * garantie 90 jours) sont celles déjà validées pour la mise en ligne du
+ * 02.12.2026. Rien n'est inventé : ni chiffre, ni témoignage, ni certification,
+ * ni prix. Les espaces insécables s'écrivent \u00a0.
+ *
+ * Une valeur à `null` ou `false` dans `home` masque la phrase ou le bloc.
  */
 
 export const home: {
@@ -18,11 +21,11 @@ export const home: {
 } = {
   capaciteMensuelle: null, // nombre d'installations par mois
   prochainePlace: null, // ex. "février 2027"
-  garantieActive: true, // false masque l'encadré de garantie et la question FAQ associée
+  garantieActive: true, // false masque le bloc de garantie, la ligne du premier écran et la question FAQ
   // true affiche le prix de l'audit (tableau du bloc 8, question « Combien ça coûte ? »).
   // Non validé par Tanguy pour la mise en ligne du 02.12.2026 (annexe B, point 5).
   prixAuditPublic: false,
-  photoFondateur: false, // true affiche public/visuels/fondateur.webp, une vraie photo
+  photoFondateur: true, // public/visuels/fondateur-detoure.webp, la photo du site personnel de Tanguy, détourée
 };
 
 /**
@@ -39,35 +42,47 @@ export const SEO = {
     "LX Studio installe dans chaque service de votre PME des agents IA qui prospectent, répondent, préparent les offres et facturent. Données hébergées en Suisse.",
 } as const;
 
-/** Bloc 1 : le premier écran. */
-export const HERO = {
-  label: "Agents d'entreprise · PME de Suisse romande · Hébergement suisse",
-  title: "Vous êtes 10. Faites tourner votre entreprise comme si vous étiez 30.",
-  sub: "LX Studio installe dans chaque service de votre PME des agents qui prospectent, répondent, préparent les offres, facturent et relancent. Ils connaissent tous vos dossiers. Vos données restent en Suisse.",
-  primary: "Réserver un diagnostic de 30 minutes",
-  secondary: "Voir les études de cas →",
-  visual: {
-    file: "hero.webp",
-    alt: "Une personne vue de dos traverse un grand hall de béton et de chêne dans la lumière du matin. Elle projette trois ombres sur le sol.",
-  },
-} as const;
+/**
+ * Bloc 1 : le premier écran. Le titre est écrit en lignes pour que « 10 »
+ * (éclatant) et « 50 » (éteint) portent la promesse à eux seuls.
+ */
+export type Segment = { text: string; tone?: "vif" | "eteint" };
+
+export const HERO: {
+  label: string;
+  title: ReadonlyArray<ReadonlyArray<Segment>>;
+  sub: string;
+  primary: string;
+
+  promise: string;
+} = {
+  label: "Agents IA pour PME romandes",
+  title: [
+    [{ text: "Vous êtes " }, { text: "10", tone: "vif" }, { text: "." }],
+    [{ text: "Passez devant" }],
+    [{ text: "ceux qui sont " }, { text: "50", tone: "eteint" }, { text: "." }],
+  ],
+  sub: "Devenez l'entreprise qui répond la première, qui n'oublie aucune offre et qui vous laisse rentrer à 17\u00a0heures.",
+  primary: "Réserver mon diagnostic offert",
+  promise: "Rentable en 90\u00a0jours, ou nous travaillons sans être payés.",
+};
 
 /**
- * Le bandeau des clients, juste après le premier écran (demande de Tanguy du
+ * Le bandeau des clients, au bas du premier écran (demande de Tanguy du
  * 02.12.2026). Un logo quand le client en a fourni un, sinon son nom. Les
- * logos sont passés en encre, d'une seule couleur, sauf ceux du groupe
- * Facchinetti (le logo officiel complet, avec BMW, MINI et BMW Motorrad) et
- * de Taxi D'Andrea, gardés tels quels à la demande de Tanguy. La liste vient des notes clients et des sites clients hébergés sur
- * Vercel ; chaque nom attend l'accord du client avant la mise en production.
- * Largeur et hauteur : la taille affichée, réglée à l'oeil pour que chaque
- * logo pèse autant que les autres.
+ * logos sont passés en blanc, d'une seule couleur, sauf (`color`) ceux du
+ * groupe Facchinetti (le logo officiel complet, avec BMW, MINI et BMW
+ * Motorrad) et de Taxi D'Andrea, gardés en couleurs à la demande de Tanguy.
+ * La liste vient des notes clients et des sites clients hébergés sur Vercel ;
+ * l'accord écrit de chaque client reste à obtenir. Largeur et hauteur : la
+ * taille affichée, réglée à l'oeil pour que chaque logo pèse autant que les autres.
  */
 export const CLIENTS = {
   label: "Ils nous ont confié un projet",
   items: [
     {
       name: "Groupe Facchinetti",
-      logo: { file: "groupe-facchinetti.webp", width: 178, height: 43 },
+      logo: { file: "groupe-facchinetti.webp", width: 178, height: 43, color: true },
     },
     { name: "Richoz Sanitaire", logo: { file: "richoz-sanitaire.webp", width: 123, height: 35 } },
     { name: "Oasis Drink" },
@@ -75,32 +90,121 @@ export const CLIENTS = {
     { name: "Le 31", logo: { file: "le-31.webp", width: 40, height: 52 } },
     { name: "Jura Concierge" },
     { name: "11 Football Performance" },
-    { name: "Taxi D'Andrea", logo: { file: "taxi-dandrea.webp", width: 40, height: 40 } },
-  ],
-} as const;
-
-/** Bloc 2 : le bandeau de faits. */
-export const FAITS = [
-  "Audit avant toute installation",
-  "Résultats contrôlés chaque mois",
-  "Données hébergées en Suisse",
-  "Code et documentation remis au client",
-] as const;
-
-/** Bloc 3 : le problème. */
-export const CONSTAT = {
-  num: "01",
-  label: "Le constat",
-  title: "Vous avez plus de travail que de bras, et personne à engager.",
-  lines: [
-    "Des offres partent en retard. D'autres ne sont jamais relancées.",
-    "Vos meilleurs employés passent leurs journées à chercher des informations et à recopier des données.",
-    "Tout ce que sait votre entreprise est dans la tête de trois personnes.",
+    {
+      name: "Taxi D'Andrea",
+      logo: { file: "taxi-dandrea.webp", width: 40, height: 40, color: true },
+    },
   ],
 } as const;
 
 /**
- * Bloc 4 : l'architecture (demande de Tanguy du 02.12.2026 : « montrer
+ * Bloc 2 : la journée du client, ce soir puis 90 jours après. C'est la
+ * version de lui-même qu'il veut devenir. Les réponses et les offres sont
+ * préparées par les agents, toujours relues par le client avant de partir.
+ * Images d'illustration (IA), sans visage du personnage principal.
+ */
+export const JOURNEE = {
+  title: "Votre journée, ce soir et 90\u00a0jours après",
+  note: "90\u00a0jours comptés depuis la mise en service. Images d'illustration.",
+  steps: [
+    {
+      id: "soir",
+      when: "Ce soir",
+      time: "21:40",
+      title: "Vous faites encore des offres à la table de la cuisine.",
+      text: "Trois clients attendent une réponse. Demain, l'un d'eux aura signé ailleurs.",
+      alt: "La nuit, un homme vu de dos travaille seul à la table de sa cuisine, entre des classeurs et un ordinateur portable. Son repas est resté dans l'assiette.",
+    },
+    {
+      id: "matin",
+      when: "90\u00a0jours après",
+      time: "07:12",
+      title: "Le travail est déjà fait.",
+      text: "Les demandes de la nuit ont leur réponse, prête à partir. Vous relisez, vous envoyez, le café est encore chaud.",
+      alt: "Le même homme, vu de dos, une tasse fumante à la main, regarde le soleil se lever sur les collines du Jura depuis son balcon.",
+    },
+    {
+      id: "signature",
+      when: "90\u00a0jours après",
+      time: "10:30",
+      title: "Votre offre est arrivée la première. Le client signe.",
+      text: "Préparée à partir de vos anciennes offres, avec vos prix. Vos concurrents, eux, cherchent encore le dossier.",
+      alt: "Une poignée de main devant l'entrée d'une maison en bois rénovée, en plein soleil.",
+    },
+    {
+      id: "retour",
+      when: "90\u00a0jours après",
+      time: "17:00",
+      title: "Vous rentrez.",
+      text: "Les relances partent, les factures suivent, les retards de paiement sont rappelés. Sans vous.",
+      alt: "En fin de journée, l'homme remonte le chemin de sa maison. Un enfant en pull rouge court vers lui, les bras ouverts.",
+    },
+    {
+      id: "samedi",
+      when: "90\u00a0jours après",
+      time: "Samedi",
+      title: "Personne ne vous appelle.",
+      text: "Ce que sait votre entreprise n'est plus seulement dans votre tête. Votre équipe trouve la réponse toute seule.",
+      alt: "Un samedi clair sur une crête du Jura, l'homme et un enfant marchent main dans la main, vus de dos.",
+    },
+  ],
+} as const;
+
+/**
+ * Bloc 3 : « Vous devenez l'entreprise... », une phrase que chaque carte
+ * termine. Les trois chiffres et leurs sources ont été vérifiés le 30.11.2026 :
+ * AXA (communiqué du 09.07.2026, 41 %) et SECO (communiqué du 31.03.2026, plus
+ * de 60 % en 2022) sur la page liée ; HBR (mars 2011, 42 entreprises
+ * américaines) par des reprises publiques, l'article étant réservé aux abonnés.
+ */
+export const DEVENIR = {
+  title: "Vous devenez l'entreprise",
+  lede: "LX Studio installe des agents dans chaque service de votre PME. Ils répondent, relancent, préparent vos offres et facturent, parce qu'ils connaissent tous vos dossiers.",
+  cards: [
+    {
+      objet: "carte-bulle",
+      title: "qui répond la première.",
+      text: "Chaque demande reçoit sa réponse dans l'heure. Chez vos concurrents, elle attend lundi.",
+      stat: {
+        figure: "7\u00a0fois",
+        text: "plus de chances de qualifier une demande quand on y répond dans l'heure plutôt qu'une heure plus tard.",
+        source: "Harvard Business Review, 2011, étude menée aux États-Unis",
+        href: "https://hbr.org/2011/03/the-short-life-of-online-sales-leads",
+      },
+    },
+    {
+      objet: "carte-coche",
+      title: "qui n'oublie plus rien.",
+      text: "Chaque offre est relancée jusqu'à la réponse. Chaque facture en retard est rappelée. Votre argent rentre.",
+      stat: {
+        figure: "Plus de 60\u00a0%",
+        text: "des entreprises suisses jugent leur charge administrative élevée ou plutôt élevée.",
+        source: "SECO, baromètre de la bureaucratie 2022",
+        href: "https://www.admin.ch/fr/newnsb/lqdJeTQKen33tEA0OcvsR",
+      },
+    },
+    {
+      objet: "carte-barres",
+      title: "qui grandit sans recruter.",
+      text: "Plus de clients, la même équipe. Vos gens retrouvent leur métier, la paperasse se fait toute seule.",
+      stat: {
+        figure: "41\u00a0%",
+        text: "des PME suisses citent la pénurie de main-d'oeuvre comme leur principal défi.",
+        source: "AXA, étude sur le marché de l'emploi des PME, 2026",
+        href: "https://www.axa.ch/fr/aproposdaxa/medias/communiques-presse/derniers-communiques-presse/2026/20260709-etude-marche-emploi-pme-2026.html",
+      },
+    },
+    {
+      objet: "carte-interrupteur",
+      title: "qui tourne sans vous.",
+      text: "Imaginez un apprenti qui connaît chaque client, chaque offre et chaque procédure de la maison. Et qui ne part jamais.",
+    },
+  ],
+} as const;
+
+/**
+ * L'architecture, repliée sous la méthode depuis le 27.12.2026 (la page
+ * parle d'abord de ce que le client devient ; demande de Tanguy du 02.12.2026 : « montrer
  * l'architecture gagnante, comment le système connaît vraiment l'entreprise »).
  * Le schéma suit la vision validée du 18.11.2026 (connecteurs qui lisent et
  * agissent, mémoire d'entreprise, orchestrateur, agents spécialisés,
@@ -110,8 +214,7 @@ export const CONSTAT = {
  * des familles d'outils.
  */
 export const SERVICES = {
-  num: "02",
-  label: "L'architecture",
+  open: "Pour les curieux : le système en entier",
   title: "Le système qui fait vraiment avancer votre entreprise.",
   lede: "Il se branche sur vos logiciels et apprend ce que sait votre entreprise. Chaque agent fait le travail de son service, et chaque employé garde ses propres accès.",
   architecture: {
@@ -175,156 +278,94 @@ export const SERVICES = {
       text: "Chaque mois, il compare les résultats de chaque agent à la mesure de départ et prépare le rapport.",
     },
   ],
-  values: [
-    {
-      title: "Branché sur l'existant",
-      text: "Il se connecte à vos logiciels, à votre ERP et à vos bases de données, sans les remplacer.",
-    },
-    {
-      title: "Une seule mémoire",
-      text: "Tout ce que sait votre entreprise au même endroit, retrouvé en quelques secondes.",
-    },
-    {
-      title: "Un agent par service",
-      text: "Chaque agent fait le travail de son service, avec vos procédures et vos modèles.",
-    },
-    {
-      title: "Un agent d'audit",
-      text: "Chaque mois, les résultats sont comparés à la mesure de départ.",
-    },
-    {
-      title: "Chacun ses accès",
-      text: "Chaque employé ne voit que ce que son rôle autorise.",
-    },
-    {
-      title: "Vous gardez la décision",
-      text: "Vos employés gardent la décision et la relation client.",
-    },
-  ],
 } as const;
 
-/** Bloc 5 : l'image forte, section sombre. */
-export const IMAGE =
-  "Imaginez un apprenti qui, en trois semaines, connaît chaque client, chaque offre et chaque procédure de votre entreprise. Et qui ne part jamais.";
-
-/** Bloc 6 : les études de cas. Les deux premières sont dépliées, les suivantes s'ouvrent au clic. */
-export const CAS = {
-  num: "03",
-  label: "Études de cas",
-  title: "Ce qui tourne déjà, chez nos clients et chez nous.",
-  parts: { situation: "Situation", intervention: "Intervention", resultat: "Résultat" },
-  /** Le bouton qui déplie la situation et l'intervention de chaque cas. */
-  more: "Situation et intervention",
+/**
+ * Bloc 5 : la preuve. Le premier cas en grand, avec les vrais écrans du
+ * système (version de démonstration, données fictives), puis les autres en
+ * cartes : avant, après, et le « comment » replié. Cas validés par Tanguy le
+ * 02.12.2026 ; cas du salon corrigé le 30.11.2026 d'après son bilan.
+ */
+export const PREUVE = {
+  label: "Ce qui tourne déjà",
+  title: "D'autres sont déjà passés devant.",
+  before: "Avant",
+  after: "Après",
+  how: "Comment on l'a fait",
+  main: {
+    tag: "Chauffage et sanitaire, Suisse romande",
+    title: "De la demande de la régie à la facture, sans ressaisie.",
+    before:
+      "Chaque demande d'intervention était lue, recopiée, planifiée, puis facturée à la main.",
+    after:
+      "Une demande reçue devient une intervention planifiée et une facture prête, sans qu'une ligne soit recopiée.",
+    how: "Un agent lit chaque demande, en extrait l'adresse, le contact et la nature de la panne, propose le créneau dans l'agenda, génère le bon de travail et prépare la facture dans Bexio.",
+    flow: ["Demande reçue", "Intervention planifiée", "Facture prête"],
+    caption: "Écrans de démonstration, données fictives.",
+    laptopAlt:
+      "Le planning du système : la journée de huit techniciens, chaque intervention dans sa couleur.",
+    phoneAlt:
+      "L'application du technicien sur son téléphone : ses interventions du jour, avec l'adresse et le contact.",
+  },
   items: [
     {
-      label: "Chauffage et sanitaire, Suisse romande",
-      title: "De la demande de la régie à la facture, sans ressaisie.",
-      situation:
-        "Les demandes d'intervention arrivent par e-mail de plusieurs régies, chacune avec son format. Chaque demande devait être lue, recopiée, planifiée, puis facturée à la main.",
-      intervention:
-        "Un agent lit chaque demande, en extrait l'adresse, le contact et la nature de la panne, propose le créneau dans l'agenda, génère le bon de travail et prépare la facture dans Bexio.",
-      resultat:
-        "Une demande reçue devient une intervention planifiée et une facture prête, sans qu'une ligne soit recopiée.",
-      visual: {
-        file: "cas-sanitaire.webp",
-        alt: "Une chaufferie neuve, avec son ballon d'eau chaude et ses tuyaux en cuivre et en inox alignés sous une fenêtre en bandeau.",
-      },
-    },
-    {
-      label: "Installateur sanitaire, Genève",
+      tag: "Installateur sanitaire",
+      place: "Genève",
       title: "Le bureau et les techniciens travaillent sur le même écran.",
-      situation:
-        "Les interventions étaient réparties entre le bureau et les techniciens par téléphone et sur papier.",
-      intervention:
-        "Une application mobile pour les techniciens, un tableau des interventions pour le bureau, des notifications dans les deux sens, les rapports en PDF et la facturation reliée à Bexio.",
-      resultat:
+      before: "Les interventions passaient du bureau aux techniciens par téléphone et sur papier.",
+      after:
         "Le technicien clôt son intervention sur place, et le bureau a le rapport et la facture sans attendre son retour.",
+      how: "Une application mobile pour les techniciens, un tableau des interventions pour le bureau, des notifications dans les deux sens, les rapports en PDF et la facturation reliée à Bexio.",
       visual: {
         file: "cas-techniciens.webp",
         alt: "Un installateur, téléphone en main, dans une salle de bain haut de gamme qu'il vient de terminer, sa caisse à outils posée sur une bâche.",
       },
     },
     {
-      label: "Distributeur de boissons, Suisse romande",
+      tag: "Distributeur de boissons",
+      place: "Suisse romande",
       title: "Les commandes arrivent complètes, sans téléphone.",
-      situation: "Les commandes des clients étaient prises une à une, à la main.",
-      intervention: "Un système de commande sur mesure, relié à la préparation et au suivi.",
-      resultat: "Les clients commandent eux-mêmes, et chaque commande arrive au bon format.",
+      before: "Les commandes des clients étaient prises une à une, à la main.",
+      after: "Les clients commandent eux-mêmes, et chaque commande arrive au bon format.",
+      how: "Un système de commande sur mesure, relié à la préparation et au suivi.",
       visual: {
         file: "cas-boissons.webp",
         alt: "Dans un entrepôt de boissons sous une charpente en bois, des commandes prêtes sur palettes, filmées, alignées jusqu'au quai où attend un camion.",
       },
     },
     {
-      label: "Concession automobile, Jura",
+      tag: "Concession automobile",
+      place: "Jura",
       title: "Chaque visiteur du stand devient un contact exploitable.",
-      situation:
+      before:
         "Sur un salon, les contacts étaient notés à la main et une partie se perdait avant le suivi.",
-      // Corrigé le 30.11.2026 d'après le bilan du salon (projet LX Salon) : les QR étaient
-      // sur les affiches et sur les voitures exposées, et le résultat se compte en contacts.
-      intervention:
-        "Un code QR sur les affiches et sur les voitures exposées, qui ouvre la fiche du modèle et enregistre le contact du visiteur.",
-      resultat:
+      after:
         "À la fin du salon, les vendeurs ont la liste des contacts et le véhicule qui intéressait chacun.",
+      how: "Un code QR sur les affiches et sur les voitures exposées, qui ouvre la fiche du modèle et enregistre le contact du visiteur.",
       visual: {
         file: "cas-automobile.webp",
         alt: "Sur un stand de salon, une berline électrique bleu nuit sans logo et, au premier plan, un socle blanc qui porte un code QR.",
       },
     },
     {
-      label: "Chez nous",
+      tag: "Chez nous",
+      place: "Bassecourt",
       title: "Notre propre entreprise tourne avec ces agents.",
-      situation:
+      before:
         "Une petite structure, avec la prospection, les offres, la facturation et la communication à assurer en parallèle des projets clients.",
-      intervention:
-        "Un agent par fonction : prospection, tri des e-mails et préparation des réponses, devis, factures, relances, contenus. Tous s'appuient sur une mémoire d'entreprise qui contient nos procédures, nos modèles et l'historique de chaque dossier.",
-      resultat:
+      after:
         "Chaque matin, les messages de prospection, les réponses et le contenu du jour sont prêts à être validés.",
+      how: "Un agent par fonction : prospection, tri des e-mails et préparation des réponses, devis, factures, relances, contenus. Tous s'appuient sur une mémoire d'entreprise qui contient nos procédures, nos modèles et l'historique de chaque dossier.",
     },
   ],
-  note: "En cours : déploiement dans un cabinet fiduciaire romand, sur site, pour le traitement des pièces comptables.",
+  note: "En cours : déploiement dans un cabinet fiduciaire romand pour le traitement des pièces comptables.",
   noteLink: { label: "Voir pour les fiduciaires →", to: "/fiduciaires" },
 } as const;
 
-/**
- * Bloc 7 : trois chiffres et leurs sources, rien d'autre. Vérifiés le
- * 30.11.2026 : AXA (communiqué du 09.07.2026, 41 %) et SECO (communiqué du
- * 31.03.2026, plus de 60 % en 2022) sur la page liée ; HBR (mars 2011,
- * « nearly seven times as likely to qualify the lead », 42 entreprises
- * américaines) par des reprises publiques, l'article étant réservé aux
- * abonnés (voir REFONTE.md).
- */
-export const CHIFFRES = {
-  num: "04",
-  label: "Le contexte",
-  title: "Trois chiffres qui expliquent pourquoi cela ne peut plus attendre.",
-  items: [
-    {
-      figure: "41\u00a0%",
-      text: "des PME suisses citent la pénurie de main-d'oeuvre comme leur principal défi.",
-      source: "AXA, étude sur le marché de l'emploi des PME, 2026",
-      href: "https://www.axa.ch/fr/aproposdaxa/medias/communiques-presse/derniers-communiques-presse/2026/20260709-etude-marche-emploi-pme-2026.html",
-    },
-    {
-      figure: "Plus de 60\u00a0%",
-      text: "des entreprises suisses jugent leur charge administrative élevée ou plutôt élevée.",
-      source: "SECO, baromètre de la bureaucratie 2022",
-      href: "https://www.admin.ch/fr/newnsb/lqdJeTQKen33tEA0OcvsR",
-    },
-    {
-      figure: "7\u00a0fois",
-      text: "plus de chances de qualifier une demande quand on y répond dans l'heure plutôt qu'une heure plus tard.",
-      source: "Harvard Business Review, 2011, étude menée aux États-Unis",
-      href: "https://hbr.org/2011/03/the-short-life-of-online-sales-leads",
-    },
-  ],
-} as const;
-
-/** Bloc 8 : la méthode, quatre étapes et le prix de l'audit. */
+/** Bloc 6 : la méthode, quatre étapes et le prix de l'audit. */
 export const METHODE = {
-  num: "05",
   label: "La méthode",
-  title: "On mesure avant d'installer. On contrôle après.",
+  title: "Quatre étapes. La première est offerte.",
   steps: [
     {
       title: "Diagnostic",
@@ -354,51 +395,37 @@ export const METHODE = {
   },
 } as const;
 
-/** Bloc 9 : l'offre et la garantie, section sombre. */
-export const ENGAGEMENT = {
-  num: "06",
-  label: "L'engagement",
-  title: "Si ça ne rapporte pas plus que ça ne coûte, nous travaillons sans être payés.",
-  includedTitle: "Ce qui est compris",
-  included: [
-    "L'audit complet de vos process",
-    "Un agent par service, configuré sur vos procédures",
-    "La mémoire d'entreprise : vos documents, modèles et historiques, triés et structurés",
-    "Le branchement sur vos outils existants",
-    "La formation de votre équipe",
-    "Un rapport de résultats chaque mois",
-    "L'hébergement en Suisse, chez vous ou en datacenter suisse",
-    "Le code et la documentation, qui vous appartiennent",
-  ],
-  guarantee: {
-    title: "Garantie 90 jours",
-    text: "Si, 90 jours après la mise en service, le système ne vous a pas rapporté plus qu'il ne vous a coûté, nous suspendons le mensuel et continuons à travailler jusqu'à ce que ce soit le cas. Le calcul se fait sur les chiffres de l'audit.",
-  },
+/** Bloc 4 : la garantie, la promesse la plus forte du site. Texte validé le 02.12.2026. */
+export const GARANTIE = {
+  figure: "90",
+  unit: "jours",
+  title: "Rentable en 90\u00a0jours. Sinon, nous travaillons sans être payés.",
+  text: "Si, 90\u00a0jours après la mise en service, le système ne vous a pas rapporté plus qu'il ne vous a coûté, nous suspendons le mensuel et continuons à travailler jusqu'à ce que ce soit le cas. Le calcul se fait sur les chiffres de l'audit.",
   /** La ligne de capacité : chaque phrase n'apparaît que si sa valeur est renseignée dans `home`. */
   capacity: (count: number) =>
     `Nous installons ${count} ${count === 1 ? "entreprise" : "entreprises"} par mois.`,
   nextSlot: (when: string) => `Prochaine place : ${when}.`,
-  cta: "Réserver un diagnostic de 30 minutes",
+  cta: "Réserver mon diagnostic offert",
 } as const;
 
-/** Bloc 10 : la sécurité. Seul bloc de la home où le mot « IA » apparaît dans le texte courant. */
-export const SECURITE = {
-  num: "07",
-  label: "Sécurité",
-  title: "Vos données restent en Suisse. Chez vous, si vous le voulez.",
-  text: "Chaque entreprise a sa propre IA, isolée des autres. Elle tourne sur votre serveur ou dans un datacenter suisse, selon votre taille et vos obligations. Aucun dossier n'est envoyé à un service en ligne grand public.",
-  rows: [
+/** Bloc 7 : ce qui ne change pas, les trois peurs levées (données, décision, dépendance). */
+export const CONSTANTES = {
+  title: "Ce qui ne changera jamais.",
+  items: [
     {
-      title: "Sur site",
-      text: "Une machine dans vos locaux. Rien ne sort du bâtiment. C'est la configuration des métiers soumis au secret professionnel.",
+      icon: "donnees",
+      title: "Vos données restent en Suisse.",
+      text: "Sur votre serveur ou dans un datacenter suisse. Aucun dossier n'est envoyé à un service en ligne grand public.",
     },
     {
-      title: "Datacenter suisse",
-      text: "Un serveur dédié, hébergé en Suisse, pour les entreprises qui ne veulent pas de matériel chez elles.",
+      icon: "decision",
+      title: "La décision vous appartient.",
+      text: "Les agents préparent, votre équipe valide. La relation client reste la vôtre.",
     },
     {
-      title: "Conçu pour la nLPD",
-      text: "Les mesures sont détaillées dans le dossier sécurité.",
+      icon: "propriete",
+      title: "Le système aussi.",
+      text: "Le code et la documentation vous sont remis. Vous n'êtes l'otage de personne, même pas de nous.",
     },
   ],
   link: { label: "Lire le dossier sécurité →", to: "/securite" },
@@ -408,27 +435,27 @@ export const SECURITE = {
   },
 } as const;
 
-/** Bloc 11 : le fondateur. La photo n'apparaît que si `home.photoFondateur` vaut true et que le fichier est livré. */
+/** Bloc 8 : le fondateur. La photo n'apparaît que si `home.photoFondateur` vaut true et que le fichier est livré. */
 export const FONDATEUR = {
-  num: "08",
   label: "Qui répond de l'installation",
+  title: "Vous parlez à celui qui installe.",
   text: "Tanguy Lachat, fondateur de LX Studio, à Bassecourt dans le Jura. Il conduit chaque audit et reste votre interlocuteur après la mise en service.",
+  call: "Appeler Tanguy",
   visual: {
-    file: "fondateur.webp",
-    alt: "Tanguy Lachat, fondateur de LX Studio.",
+    file: "fondateur-detoure.webp",
+    alt: "Tanguy Lachat, fondateur de LX Studio, en chemise blanche.",
   },
 } as const;
 
 /**
- * Bloc 12 : questions fréquentes. Les quatre nouvelles en tête, puis les
+ * Bloc 9 : questions fréquentes. Les quatre nouvelles en tête, puis les
  * questions gardées de l'ancienne page (matériel, connexion, outils,
  * disparition de LX Studio). La question marquée `garantie` disparaît avec
  * `home.garantieActive: false`, celle marquée `prix` avec
  * `home.prixAuditPublic: false`. Ces réponses alimentent aussi le FAQPage.
  */
 export const FAQ = {
-  num: "09",
-  label: "Questions fréquentes",
+  title: "Ce qu'on nous demande avant de signer.",
   entries: [
     {
       q: "Est-ce que ça remplace mes employés ?",
@@ -477,23 +504,20 @@ export function faqEntries(): ReadonlyArray<{ q: string; a: string }> {
 }
 
 /**
- * Bloc 13 : l'appel final et le formulaire. Le formulaire et ses champs
- * restent ceux du site (content/ia/home.ts, FORM) ; seuls le libellé du
- * dernier champ et les messages, passés au « nous », sont propres à
- * l'accueil. Le texte de consentement n'est pas touché.
+ * Bloc 10 : l'appel final. Il ouvre la réservation, le téléphone et
+ * l'e-mail ; le formulaire n'est plus ici (il reste sur les pages métier,
+ * et seulement quand l'envoi d'e-mails est configuré).
  */
-export const DIAGNOSTIC = {
-  num: "10",
-  label: "Diagnostic",
-  title:
-    "Dites-nous où vous perdez le plus. Nous vous disons en 30 minutes ce qu'un agent peut y faire.",
-  sub: "Réponse sous un jour ouvré. Le diagnostic est offert et n'engage à rien.",
-  form: {
-    taskLabel: "Le service qui vous coûte le plus de temps",
-    successText:
-      "Nous vous répondons sous un jour ouvré. Pour aller plus vite, vous pouvez réserver directement un créneau de 30 minutes.",
-    error:
-      "L'envoi n'a pas abouti. Écrivez-nous directement à contact@lxstudio.ch ou appelez le 078 703 88 00.",
-    taskError: "Décrivez le service en quelques mots.",
-  },
+export const FINAL = {
+  title: ["Dans 90\u00a0jours, vous serez toujours\u00a010.", "Mais plus la même entreprise."],
+  sub: "30\u00a0minutes pour voir où vous perdez le plus, et ce qu'un agent peut y faire. Offert, sans engagement.",
+  primary: "Réserver mon diagnostic offert",
+  or: "ou directement",
+  badge: "LX Studio · Bassecourt · Jura · Suisse romande · ",
+} as const;
+
+/** La barre d'action collée en bas de l'écran, sur téléphone seulement. */
+export const BARRE = {
+  primary: "Diagnostic offert",
+  call: "Appeler LX Studio",
 } as const;

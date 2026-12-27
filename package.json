@@ -14,13 +14,14 @@
     "og": "node scripts/og.ts",
     "dossier:pdf": "node scripts/dossier-pdf.ts",
     "verif": "node verif/shots.mjs",
-    "verif:webkit": "node verif/webkit.mjs",
+    "verif:webkit": "ENGINE=webkit node verif/shots.mjs",
     "verif:dashes": "node verif/dashes.mjs",
     "demo": "node scripts/demo/render.mjs",
     "demo:voix": "python3 scripts/demo/voix.py",
     "sitemap": "node scripts/sitemap.ts",
     "indexnow": "node scripts/indexnow.ts",
     "visuels": "node scripts/visuels.ts",
+    "objets": "node scripts/objets/rendre.ts",
     "assets": "npm run og && npm run dossier:pdf && npm run sitemap"
   },
   "dependencies": {

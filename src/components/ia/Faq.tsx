@@ -10,14 +10,12 @@ import { L, useContent } from "./lang";
  */
 export function Faq({
   id = "faq",
-  num,
   eyebrow,
   title,
   entries,
   dossierOnPage = false,
 }: {
   id?: string;
-  num?: string;
   eyebrow: string;
   title: string;
   entries: ReadonlyArray<{ q: string; a: string; dossier?: boolean }>;
@@ -26,7 +24,7 @@ export function Faq({
   const { securite, ui } = useContent();
   const button = securite.SECURITE_DOSSIER.button;
   return (
-    <Section id={id} num={num} label={eyebrow} title={title}>
+    <Section id={id} label={eyebrow} title={title}>
       <div className="lx-faq">
         {entries.map((entry) => (
           <details key={entry.q} className="lx-faq-item" data-rv="">

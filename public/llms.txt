@@ -8,10 +8,14 @@
 > anglais (https://lxstudio.ch/en).
 
 Contact : contact@lxstudio.ch · +41 78 703 88 00 · Rue des Romains 25, 2854 Bassecourt
-Langues : français (Suisse romande), anglais. Devise : CHF. Mis à jour le 21.12.2026.
+Langues : français (Suisse romande), anglais. Devise : CHF. Mis à jour le 27.12.2026.
 
 ## Ce que fait LX Studio
 
+- **La promesse.** Une PME de 10 personnes qui passe devant celles de 50 : elle
+  répond la première, n'oublie aucune offre, grandit sans recruter, et son
+  dirigeant rentre à 17 heures. Rentable en 90 jours, ou LX Studio travaille
+  sans être payé.
 - **Un agent dans chaque service.** Vente : il trouve de nouveaux clients,
   répond à chaque demande dans l'heure et relance chaque offre jusqu'à la
   réponse. Bureau : il prépare les offres et les factures à partir des
@@ -54,10 +58,11 @@ Langues : français (Suisse romande), anglais. Devise : CHF. Mis à jour le 21.1
 
 ## Pages
 
-- [Accueil](https://lxstudio.ch/) : un agent dans chaque service, les études
-  de cas, trois chiffres sourcés sur la pénurie de main-d'oeuvre et la charge
-  administrative, la méthode, la garantie 90 jours, la
-  sécurité, les questions fréquentes et le formulaire de diagnostic.
+- [Accueil](https://lxstudio.ch/) : ce que devient une PME équipée, la même
+  journée avant et 90 jours après, trois chiffres sourcés sur la réponse aux
+  demandes, la pénurie de main-d'oeuvre et la charge administrative, la
+  garantie 90 jours, les études de cas, la méthode, la sécurité, les questions
+  fréquentes et la réservation du diagnostic offert.
 - [Fiduciaires](https://lxstudio.ch/fiduciaires) : pièces comptables lues,
   classées et proposées en écritures dans Bexio, rapprochement bancaire et
   relances, sur une machine du cabinet ou un serveur dédié en Suisse ; le cadre

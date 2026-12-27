@@ -27,48 +27,67 @@
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Bricolage Grotesque (Mathieu Triay, licence OFL), réduite à une seule largeur
+ * (85 %) et aux graisses 500 à 800 : 32 Ko pour tous les titres du site. */
 @font-face {
-  font-family: "Source Serif 4";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 500 800;
   font-display: swap;
-  src: url("/fonts/source-serif-4-latin-400-normal.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/bricolage-grotesque-latin-85-wght-normal.woff2") format("woff2");
+}
+/* Les polices de secours ont les mêmes proportions : rien ne bouge quand les
+ * vraies arrivent, et le premier texte compte dès son premier affichage. */
+@font-face {
+  font-family: "Inter secours";
+  src: local("Arial"), local("Roboto");
+  size-adjust: 107.1%;
+  ascent-override: 90.5%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Source Serif 4";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/source-serif-4-latin-600-normal.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-family: "Bricolage secours";
+  font-weight: 500 800;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
+  size-adjust: 85%;
+  ascent-override: 109%;
+  descent-override: 32%;
+  line-gap-override: 0%;
 }
 
 /* --------------------------------------------------------------------------
  * Éléments de base
  * ------------------------------------------------------------------------ */
 html {
-  background: var(--papier);
+  /* La nuit derrière la page : le rebond du défilement reste sombre en haut. */
+  background: var(--nuit);
   color: var(--encre);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   /* Les ancres s'arrêtent sous l'en-tête fixe. */
   scroll-padding-top: calc(var(--entete) + 24px);
 }
+/* Une section a déjà sa marge en haut : une ancre l'arrête juste sous l'en-tête. */
+section[id] {
+  scroll-margin-top: -24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 
 body {
   margin: 0;
-  background: var(--papier);
+  /* Safari teinte la barre d'état de l'iPhone avec cette couleur : celle du haut
+     de l'aube. La page elle-même est peinte par ses blocs. */
+  background: var(--aube-haut);
   color: var(--encre);
   font-family: var(--sans);
   font-size: var(--t-corps);
   font-weight: 400;
-  line-height: 1.6;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -93,10 +112,11 @@ a:hover {
   outline: 2px solid var(--encre);
   outline-offset: 2px;
 }
-.lx-dark :focus-visible,
+.lx-nuit :focus-visible,
+.lx-header :focus-visible,
 .lx-footer :focus-visible,
-.lx-menu :focus-visible {
-  outline-color: var(--papier);
+.lx-pagehead :focus-visible {
+  outline-color: var(--blanc);
 }
 
 img {
@@ -155,9 +175,9 @@ img {
   min-width: 0;
 }
 
-/* Le contenu passe sous l'en-tête fixe. */
+/* L'en-tête flotte par-dessus : chaque premier bloc réserve sa hauteur. */
 .lx-main {
-  padding-top: var(--entete);
+  background: var(--blanc);
 }
 
 /* --------------------------------------------------------------------------
@@ -165,37 +185,28 @@ img {
  * ------------------------------------------------------------------------ */
 .lx-h1,
 .lx-h2,
-.lx-h3,
-.lx-figure {
+.lx-h3 {
   margin: 0;
-  font-family: var(--serif);
+  font-family: var(--titre);
+  font-weight: 700;
   color: inherit;
+  text-wrap: balance;
 }
 .lx-h1 {
   font-size: var(--t-h1);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 .lx-h2 {
+  max-width: 15em;
   font-size: var(--t-h2);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  max-width: 19em;
-  text-wrap: balance;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 .lx-h3 {
   font-size: var(--t-h3);
-  font-weight: 600;
-  line-height: 1.25;
-}
-.lx-figure {
-  font-size: var(--t-chiffre);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
 }
 
 .lx-text {
@@ -212,12 +223,21 @@ img {
   font-size: var(--t-etiquette);
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--gris);
 }
-.lx-dark .lx-label {
-  color: var(--papier);
+/* L'étiquette en pastille, au-dessus d'un titre. */
+.lx-pastille {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 34px;
+  padding: 0 16px;
+  border: 1.5px solid currentColor;
+  border-radius: var(--rayon-pilule);
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  line-height: 1.2;
+  color: inherit;
 }
 
 /* --------------------------------------------------------------------------
@@ -225,43 +245,78 @@ img {
  * ------------------------------------------------------------------------ */
 .lx-btn {
   box-sizing: border-box;
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 12px;
   min-height: var(--bouton-hauteur);
-  padding: 0 var(--bouton-marge);
+  padding: 8px var(--bouton-marge);
   border: 0;
-  border-radius: var(--rayon);
-  background: var(--encre);
-  color: var(--papier);
+  border-radius: var(--rayon-pilule);
+  background: linear-gradient(180deg, var(--rouge), var(--rouge-nuit));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 10px 30px -8px rgb(222 47 27 / 0.6);
+  color: var(--blanc);
   font-family: var(--sans);
   font-size: var(--t-bouton);
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
+  text-wrap: balance;
   cursor: pointer;
+  transition:
+    transform 260ms var(--elan),
+    box-shadow 260ms var(--elan),
+    filter 260ms ease-out;
 }
-.lx-btn:hover {
-  background: var(--encre-survol);
+.lx-btn:active {
+  transform: scale(0.97);
 }
 .lx-btn[disabled] {
   cursor: progress;
 }
-/* Sous 480px, la marge intérieure passe à 16px pour que « Réserver un
- * diagnostic de 30 minutes » tienne sur une ligne (390px de large). */
-@media (max-width: 479px) {
-  .lx-btn {
-    padding-inline: 16px;
+@media (hover: hover) {
+  .lx-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.35),
+      0 18px 40px -10px rgb(222 47 27 / 0.75);
+  }
+  .lx-btn:active {
+    transform: scale(0.98);
   }
 }
-/* Version claire, pour les fonds sombres. */
-.lx-btn.is-light {
-  background: var(--papier);
-  color: var(--encre);
+/* Sur un petit téléphone, « Réserver mon diagnostic offert » tient sur une ligne. */
+@media (max-width: 479px) {
+  .lx-btn {
+    gap: 9px;
+    padding-inline: 20px;
+    font-size: 16px;
+  }
 }
-.lx-btn.is-light:hover {
+/* Version claire, sur les fonds vifs. */
+.lx-btn.is-light {
   background: var(--blanc);
+  color: var(--encre);
+  box-shadow: 0 14px 34px -12px rgb(5 8 32 / 0.6);
+}
+/* Version contour, à côté d'un bouton plein. */
+.lx-btn.is-contour {
+  background: transparent;
+  color: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+/* La flèche des appels principaux avance au survol. */
+.lx-fleche {
+  flex: none;
+  transition: transform 260ms var(--elan);
+}
+.lx-btn:hover .lx-fleche {
+  transform: translateX(4px);
 }
 
 /* Bouton secondaire : un lien souligné, la flèche est un caractère du texte. */
@@ -275,48 +330,83 @@ img {
 .lx-link:hover {
   text-decoration-color: var(--signal);
 }
+.lx-pagehead .lx-link:hover,
+.lx-nuit .lx-link:hover {
+  text-decoration-color: var(--feu);
+}
 
 /* --------------------------------------------------------------------------
- * Sections : un filet de 1px pleine largeur, puis la ligne d'en-tête
- * (numéro en --signal, étiquette), puis le titre.
+ * Sections : blanc ou nuit. L'étiquette en pastille, puis le titre.
  * ------------------------------------------------------------------------ */
 .lx-section {
-  border-top: 1px solid var(--filet);
-  padding-top: 24px;
-  padding-bottom: var(--espace-section);
-}
-
-/* Section sombre : fond encre, texte papier, sans filet. */
-.lx-dark {
-  background: var(--encre);
-  color: var(--papier);
   padding-block: var(--espace-section);
+  background: var(--blanc);
+  color: var(--encre);
 }
-/* Après une section sombre, le bord de la bande sert de séparation. */
-.lx-dark + .lx-section {
-  border-top: 0;
-  padding-top: var(--espace-section);
+.lx-section + .lx-section {
+  border-top: 1px solid var(--filet);
 }
-
-.lx-sec-label {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
+.lx-nuit {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: var(--espace-section);
+  background: var(--nuit);
+  color: var(--blanc);
 }
-/* Le numéro est décoratif (brief : « le seul élément décoratif du site ») :
- * dessiné par la feuille de style, il n'est pas lu par les lecteurs d'écran. */
-.lx-sec-label[data-num]::before {
-  content: attr(data-num);
-  content: attr(data-num) / "";
-  color: var(--signal);
-}
-
 .lx-sec-title {
-  margin-top: 32px;
+  margin-top: 20px;
 }
-@media (min-width: 1024px) {
-  .lx-sec-title {
-    margin-top: 40px;
+.lx-sec-head {
+  margin-top: 20px;
+}
+.lx-sec-head .lx-sec-title {
+  margin-top: 0;
+}
+.lx-sec-sub {
+  margin-top: 20px;
+  color: var(--gris);
+}
+.lx-nuit .lx-sec-sub {
+  color: var(--gris-nuit);
+}
+/* Le mot qui porte la couleur dans un titre. */
+.is-vif {
+  color: var(--rouge-texte);
+}
+.lx-nuit .is-vif,
+.lx-hero .is-vif {
+  color: var(--feu);
+}
+
+/* Le ciel de l'aube : trois lueurs qui dérivent lentement derrière un bloc. */
+.lx-ciel {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: clip;
+  pointer-events: none;
+}
+.lx-ciel img {
+  position: absolute;
+  max-width: none;
+}
+/* Un grain très fin : sans lui, un dégradé sombre se voit en bandes. */
+.lx-hero .lx-ciel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+@keyframes lx-derive-a {
+  to {
+    transform: translate3d(9%, 5%, 0) scale(1.12);
+  }
+}
+@keyframes lx-derive-b {
+  to {
+    transform: translate3d(-8%, 7%, 0) scale(1.16);
   }
 }
 
@@ -327,12 +417,9 @@ img {
 .lx-visual {
   position: relative;
   margin: 0;
-  background: var(--encre);
-  border-radius: var(--rayon);
+  background: var(--brume);
+  border-radius: var(--rayon-carte);
   overflow: hidden;
-}
-.lx-visual.is-4x5 {
-  aspect-ratio: 4 / 5;
 }
 .lx-visual.is-3x2 {
   aspect-ratio: 3 / 2;
@@ -344,24 +431,50 @@ img {
 }
 
 /* --------------------------------------------------------------------------
- * Apparition au défilement : opacité 0 vers 1, 12px vers le haut, 400ms,
- * une fois. Sans script, ou avec prefers-reduced-motion, tout est posé.
+ * Apparition au défilement, une fois. `--d` décale un élément de son voisin.
+ * Un titre (`lx-mots`) monte mot par mot derrière un cache. Sans script, ou
+ * avec prefers-reduced-motion, tout est posé.
  * ------------------------------------------------------------------------ */
-html.js [data-rv]:not(.in) {
-  opacity: 0;
-  transform: translateY(var(--apparition-distance));
-}
 [data-rv] {
   transition:
-    opacity var(--apparition-duree) ease-out,
-    transform var(--apparition-duree) ease-out;
+    opacity 800ms ease-out,
+    transform 900ms var(--elan);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+html.js [data-rv]:not(.in) {
+  opacity: 0;
+  transform: translateY(32px);
+}
+.lx-mot {
+  display: inline-block;
+  overflow: clip;
+  /* De la place pour les jambages et les accents. */
+  margin-block: -0.14em;
+  padding-block: 0.14em;
+  vertical-align: top;
+}
+.lx-mot > span {
+  display: inline-block;
+  transition: transform 900ms var(--elan);
+  transition-delay: calc(var(--i) * 45ms);
+}
+html.js .lx-mots[data-rv]:not(.in) {
+  opacity: 1;
+  transform: none;
+}
+html.js .lx-mots:not(.in) .lx-mot > span {
+  transform: translateY(125%) rotate(3deg);
 }
 @media (prefers-reduced-motion: reduce) {
-  html.js [data-rv]:not(.in) {
+  html.js [data-rv]:not(.in),
+  html.js .lx-mots:not(.in) .lx-mot > span {
     opacity: 1;
     transform: none;
   }
-  [data-rv] {
+  [data-rv],
+  .lx-mot > span,
+  .lx-btn,
+  .lx-fleche {
     transition: none;
   }
 }

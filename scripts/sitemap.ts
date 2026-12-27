@@ -28,6 +28,7 @@ const abs = (p: string) => (p === "/" ? `${SITE_URL}/` : `${SITE_URL}${p}`);
 const PAGES_UPDATED = "2026-11-30";
 /** Pages fixes changées depuis : leur propre date. */
 const PAGE_UPDATED: Readonly<Record<string, string>> = {
+  "/": "2026-12-27",
   "/fiduciaires": "2026-12-21",
 };
 const NOINDEX = new Set([
