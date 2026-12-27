@@ -8,8 +8,9 @@
  * L'accueil sur quatre écrans, dont la vraie hauteur visible de Safari sur
  * iPhone : une capture par bloc, la journée qui avance, les cartes empilées
  * entières au-dessus de la barre, le menu au clavier, les questions. Puis les
- * pages intérieures, le mouvement réduit, la page sans script, les
- * redirections, la 404 et les fichiers publics. Partout : un seul H1, aucun
+ * pages intérieures, le passage d'une page à l'autre, le téléphone à
+ * l'horizontale, la tablette tournée menu ouvert, le mouvement réduit, la page
+ * sans script, les redirections, la 404 et les fichiers publics. Partout : un seul H1, aucun
  * débordement, aucune erreur, aucun bloc resté caché, des images décrites.
  *
  * Captures dans verif/captures/<moteur>/. Sortie 1 si un contrôle échoue.
@@ -159,22 +160,35 @@ async function common(where, page) {
   check(where, seen.hidden === 0, `${seen.hidden} bloc(s) resté(s) caché(s)`);
 }
 
+/** Amène la page au milieu d'une heure de la journée, puis dit ce qui cloche (ou rien). */
+async function hour(page, k) {
+  const top = await page.evaluate((k) => {
+    const box = document.querySelector("#journee").getBoundingClientRect();
+    return box.top + window.scrollY + (box.height - window.innerHeight) * ((k + 0.5) / 5);
+  }, k);
+  await scrollTo(page, top);
+  await page.waitForTimeout(k === 0 ? 1200 : 900);
+  return page.evaluate((k) => {
+    const steps = [...document.querySelectorAll(".lx-jour-etape")];
+    const active = steps.findIndex((e) => e.matches(".is-on"));
+    if (active !== k) return `étape ${active + 1} au lieu de ${k + 1}`;
+    const step = steps[k].getBoundingClientRect();
+    const bars = document.querySelector(".lx-jour-barres").getBoundingClientRect();
+    if (step.top < document.querySelector(".lx-header").offsetHeight) return "sous l'en-tête";
+    if (step.bottom > window.innerHeight) return "coupée en bas";
+    if (step.top < bars.bottom && step.bottom > bars.top) return "traversée par les barres";
+    return "";
+  }, k);
+}
+
 async function home(name, page) {
-  const mobile = SCREENS[name].isMobile && SCREENS[name].viewport.width < 768;
+  const mobile = SCREENS[name].viewport.width < 768;
   const shot = (file) => page.screenshot({ path: `${OUT}/${name}-${file}.png` });
 
   // La journée : chaque heure a son tour.
   for (let k = 0; k < 5; k++) {
-    const top = await page.evaluate((k) => {
-      const box = document.querySelector("#journee").getBoundingClientRect();
-      return box.top + window.scrollY + (box.height - window.innerHeight) * ((k + 0.5) / 5);
-    }, k);
-    await scrollTo(page, top);
-    await page.waitForTimeout(k === 0 ? 1200 : 900);
-    const active = await page.evaluate(() =>
-      [...document.querySelectorAll(".lx-jour-etape")].findIndex((e) => e.matches(".is-on")),
-    );
-    check(name, active === k, `journée : étape ${active} au lieu de ${k}`);
+    const problem = await hour(page, k);
+    check(name, problem === "", `journée, étape ${k + 1} : ${problem}`);
     await shot(`journee-${k + 1}`);
   }
 
@@ -253,6 +267,60 @@ const jobs = [
       });
     }),
   ),
+  // Téléphones à l'horizontale, barre du navigateur comprise.
+  ...[
+    [734, 343],
+    [900, 375],
+    [1040, 480],
+  ].map(([width, height]) => () => {
+    const where = `horizontal ${width}×${height}`;
+    return visit(where, phone(width, height), "/", async (page) => {
+      for (let k = 0; k < 5; k++) {
+        const problem = await hour(page, k);
+        check(where, problem === "", `journée, étape ${k + 1} : ${problem}`);
+        if (k === 2) await page.screenshot({ path: `${OUT}/horizontal-${width}.png` });
+      }
+    });
+  }),
+  // D'une page à l'autre : on arrive en haut tout de suite, et le retour relance l'accueil.
+  () =>
+    visit("navigation", SCREENS.iphone, "/", async (page) => {
+      await page.waitForTimeout(1500);
+      await walk(page);
+      await page.click(".lx-footer a[href='/fiduciaires']");
+      await page.waitForSelector("#page-title");
+      await page.waitForTimeout(150);
+      const y = await page.evaluate(() => Math.round(window.scrollY));
+      check("navigation", y === 0, `la nouvelle page s'ouvre à ${y}px du haut`);
+      for (let visits = 0; visits < 3; visits++) {
+        await page.click(".lx-brand");
+        await page.waitForSelector("#journee");
+        await page.waitForTimeout(1200);
+        const problem = await hour(page, 3);
+        check("navigation", problem === "", `retour à l'accueil, journée : ${problem}`);
+        await page.goBack();
+        await page.waitForSelector("#page-title");
+      }
+    }),
+  () =>
+    visit("articles", SCREENS.iphone, "/ressources/ia-locale-entreprise-suisse", async (page) => {
+      const title = await page.textContent("h1");
+      await page.click("#suite a[href^='/ressources/']");
+      await page.waitForFunction((t) => document.querySelector("h1").textContent !== t, title);
+      await walk(page);
+      await common("articles", page);
+    }),
+  () =>
+    visit("tablette tournée", SCREENS.tablette, "/", async (page) => {
+      await page.click(".lx-menu-toggle");
+      await page.waitForTimeout(300);
+      await page.setViewportSize({ width: 1180, height: 820 });
+      await page.waitForTimeout(300);
+      const locked = await page.evaluate(() =>
+        document.documentElement.classList.contains("lx-menu-open"),
+      );
+      check("tablette tournée", !locked, "la page reste bloquée, menu ouvert");
+    }),
   () =>
     visit("mouvement réduit", { ...SCREENS.iphone, reducedMotion: "reduce" }, "/", async (page) => {
       await page.waitForTimeout(2500);

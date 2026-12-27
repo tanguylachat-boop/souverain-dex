@@ -12,7 +12,7 @@ Demande de Tanguy du 27.12.2026 : « [notre site] est vraiment plat, sans vie, s
 
 - **Jetons** : `src/styles/tokens.css` (nuit, encre, brume, pêche, feu, rouge). `--rouge` pour les boutons, `--rouge-texte` pour du texte sur fond clair (5,2:1 au moins).
 - **Polices** auto-hébergées : Bricolage Grotesque (titres, largeur 85 %, 500 à 800), Inter (texte, 400 et 500). Licences OFL dans `public/fonts/`.
-- **Objets en verre** (`src/components/ia/verre/`) : le X de LX et un anneau torsadé, dessinés en direct par la carte graphique, sans fichier 3D ni librairie. Tout se passe dans un fil à part (`ouvrier.ts`) : ni le démarrage ni le dessin ne bloquent la page. Un objet ne tourne que s'il est à l'écran. Sans carte graphique, sur Safari avant 17 ou avec le mouvement réduit, l'image d'attente reste. `npm run objets` refait ces images, les quatre objets satinés des cartes et les lueurs du ciel.
+- **Objets en verre** (`src/components/ia/verre/`) : le X de LX et un anneau torsadé, dessinés en direct par la carte graphique, sans fichier 3D ni librairie. Tout se passe dans un fil à part (`ouvrier.ts`) : ni le démarrage ni le dessin ne bloquent la page. Un objet ne tourne que s'il est à l'écran, et garde le même canvas toute la visite (Safari n'accepte qu'une quinzaine de contextes WebGL). Sans carte graphique, sur Safari avant 17 ou avec le mouvement réduit, l'image d'attente reste. `npm run objets` refait ces images, les quatre objets satinés des cartes et les lueurs du ciel.
 - **Ciel** (`Ciel.tsx`) : des lueurs de 192 px étirées, 2 à 4 Ko chacune, au lieu de grands dégradés animés (50 Mo de mémoire graphique sur un iPhone).
 - **Mouvement** (`effects.ts`) : apparition, titres mot à mot, chiffres qui montent, journée pilotée par le défilement, cartes qui s'empilent sur téléphone. Tout est posé d'emblée avec `prefers-reduced-motion`, tout est lisible sans script.
 - **Feuille de style intégrée à la page** (`inlineCss`, option encore expérimentale de TanStack Start) : le premier texte arrive un aller-retour réseau plus tôt.
@@ -35,6 +35,8 @@ Textes et valeurs variables dans `src/content/home.ts`, composants dans `src/com
 | 10  | Appel final                                | Réservation, téléphone, e-mail                                                                                                                        |
 
 Sur téléphone, une barre fixe (appeler, réserver) apparaît après la journée et s'efface devant l'appel final. Un appel plutôt que WhatsApp : la page promet que les données restent en Suisse.
+
+**Une seule règle sur ce qui part seul**, dite partout de la même façon : les réponses et les relances partent seules, une offre attend l'accord du client, et c'est lui qui fixe la limite (« Vous choisissez ce qui part seul et ce qui attend votre accord »). Les 90 jours comptent toujours depuis la mise en service.
 
 **Valeurs variables**
 
@@ -82,6 +84,9 @@ Gardés tels quels, à trancher par vous :
 ## 7. À confirmer par Tanguy
 
 - L'accord écrit de chaque client affiché dans le bandeau.
+- La phrase « Vous choisissez ce qui part seul et ce qui attend votre accord » (bloc 7). Elle remplace « Les agents préparent, votre équipe valide », qui contredisait « Chaque demande reçoit sa réponse dans l'heure ».
+- La politique de confidentialité, en français et en anglais, déclare maintenant cal.com (Cal.com, Inc., San Francisco, données traitées aux États-Unis d'après sa propre politique, lue le 27.12.2026). Une réservation hébergée en Suisse ou en Europe collerait mieux à la promesse du site.
+- Trois réponses de la FAQ suivent maintenant le choix d'hébergement (chez le client ou dans un datacenter suisse) : matériel, connexion, disparition de LX Studio.
 - Les cas 1 à 3 et 5 et la garantie ont été validés le 02.12.2026 ; leurs textes ont été raccourcis en « avant » et « après », sans fait nouveau.
 - De vrais avis clients signés : c'est la preuve qui manque encore par rapport à Novextra. Rien n'est inventé à la place.
 
@@ -93,8 +98,10 @@ Gardés tels quels, à trancher par vous :
 
 ## 9. Vérifications
 
-`npm run verif` (Chromium) et `npm run verif:webkit` (moteur de Safari), sur le build servi par wrangler : accueil à 360, 390, 820 et 1440 px, quinze pages intérieures, menu au clavier, mouvement réduit, page sans script, redirections, 404, fichiers publics. Le 27.12.2026 : tout passe dans les deux moteurs, zéro tiret long sur 27 pages, contrôle au doigt dans Safari sur un iPhone simulé (iOS 26.1).
+`npm run verif` (Chromium) et `npm run verif:webkit` (moteur de Safari), sur le build servi par wrangler : accueil à 360, 390, 820 et 1440 px, quinze pages intérieures, passage d'une page à l'autre et retour, téléphone à l'horizontale, tablette tournée menu ouvert, menu au clavier, mouvement réduit, page sans script, redirections, 404, fichiers publics. Le 27.12.2026 : tout passe dans les deux moteurs, zéro tiret long sur 27 pages, contrôle au doigt dans Safari sur un iPhone simulé (iOS 26.1).
 
-Lighthouse 13.5 sur le même build : accueil mobile 94 et 96 (LCP 2,5 à 2,8 s, aucun blocage, CLS 0), bureau 100 ; accessibilité 100, SEO 100. Bonnes pratiques 100 sur mobile, 96 sur bureau : les lueurs du ciel sont étirées exprès.
+Une relecture indépendante (agent QA) a trouvé treize défauts, tous corrigés le même jour ; les plus gênants sont entrés dans la recette.
 
-Pas testé : un vrai téléphone Android, un iPhone physique, l'envoi réel du formulaire (clé manquante).
+Lighthouse 13.5 sur le même build : accueil mobile 92 à 96 selon les passages (LCP 2,4 à 3,0 s), /fiduciaires 95, bureau 100 ; accessibilité 100, SEO 100, aucun blocage, CLS 0. Bonnes pratiques 100 sur mobile, 96 sur bureau : les lueurs du ciel sont étirées exprès.
+
+Pas testé : un vrai téléphone (iPhone ou Android), un lecteur d'écran, Firefox, l'envoi réel du formulaire (clé manquante).
