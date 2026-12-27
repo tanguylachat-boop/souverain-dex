@@ -31,21 +31,20 @@ export function Verre({
   sizes?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+
   const { reglage, file } = FORMES[forme];
 
   useEffect(() => {
     const el = box.current;
-    const target = canvas.current;
-    if (!el || !target || !("IntersectionObserver" in window)) return;
+    if (!el || !("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let stop: (() => void) | undefined;
     let gone = false;
     const start = () => {
       import("./moteur")
-        .then(({ animate }) => {
+        .then(({ poser }) => {
           if (gone) return;
-          stop = animate(target, reglage, {
+          stop = poser(el, forme, reglage, {
             onLive: () => el.classList.add("is-vivant"),
             onLost: () => el.classList.remove("is-vivant"),
           });
@@ -61,7 +60,7 @@ export function Verre({
       else clearTimeout(id);
       stop?.();
     };
-  }, [reglage]);
+  }, [forme, reglage]);
 
   return (
     <div ref={box} className={`lx-verre ${className}`.trim()} aria-hidden="true">
@@ -75,7 +74,6 @@ export function Verre({
         loading="lazy"
         decoding="async"
       />
-      <canvas ref={canvas} />
     </div>
   );
 }

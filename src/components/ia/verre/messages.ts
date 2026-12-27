@@ -12,8 +12,7 @@ export type VersOuvrier =
   | { type: "naitre"; id: number; canvas: OffscreenCanvas; reglage: Reglage }
   | { type: "vue"; id: number; visible: boolean; px: number; y: number }
   | { type: "defile"; y: number }
-  | { type: "souris"; x: number; y: number }
-  | { type: "finir"; id: number };
+  | { type: "souris"; x: number; y: number };
 
 /** `vivant` : la première image est prête. `fige` : l'image d'attente reprend sa place. */
 export type DeOuvrier = { type: "vivant" | "fige"; id: number };

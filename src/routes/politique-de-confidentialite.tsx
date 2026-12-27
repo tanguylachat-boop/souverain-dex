@@ -42,7 +42,7 @@ function PolitiqueConfidentialite() {
             <h1>Politique de confidentialité</h1>
             <p className="lx-meta">
               Conçue pour respecter la loi fédérale sur la protection des données (LPD). Dernière
-              mise à jour : 24.10.2026
+              mise à jour : 27.12.2026
             </p>
 
             <h2>1. Responsable du traitement</h2>
@@ -69,6 +69,13 @@ function PolitiqueConfidentialite() {
                 <strong>Dossier sécurité :</strong> nom, entreprise, e-mail, page d'origine.
               </li>
             </ul>
+            <p>
+              <strong>Réservation en ligne :</strong> les boutons « Réserver » ouvrent cal.com, un
+              service de Cal.com, Inc. (San Francisco, États-Unis). Ce que vous y saisissez (nom,
+              e-mail, créneau, message éventuel) est traité aux États-Unis pour notre compte, afin
+              de fixer le rendez-vous. Pour vous en passer, appelez ou écrivez : nous fixons le
+              rendez-vous directement.
+            </p>
             <p>
               La fréquentation du site est mesurée sans cookie et sans identifiant personnel
               (Plausible Analytics, données agrégées par page). Aucun pixel publicitaire, aucun

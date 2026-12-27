@@ -137,6 +137,7 @@ export function Preuve() {
             </article>
           ))}
         </div>
+        <p className="lx-scene-note">{PREUVE.itemsCaption}</p>
         <p className="lx-text lx-cas-note" data-rv="">
           <T>{PREUVE.note}</T>{" "}
           <L to={PREUVE.noteLink.to} className="lx-link">

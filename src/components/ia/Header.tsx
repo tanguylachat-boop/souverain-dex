@@ -61,10 +61,15 @@ export function Header() {
         first.focus();
       }
     }
+    // Tablette tournée ou fenêtre élargie : les liens passent dans l'en-tête, le menu se referme.
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => setOpen(false);
     window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
     return () => {
       root.classList.remove("lx-menu-open");
       window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
     };
   }, [open]);
 

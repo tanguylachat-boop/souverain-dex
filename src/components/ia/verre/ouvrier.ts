@@ -32,10 +32,16 @@ let defile = 0;
 let demande = 0;
 let dernier = 0;
 let lent = 0;
+let fluide = 0;
 let echelle = 1;
+let reprises = 0;
 
+/** L'image d'attente reprend sa place, et la carte graphique récupère son contexte. */
 function figer(id: number) {
+  const objet = objets.get(id);
   objets.delete(id);
+  if (objet && !objet.gl.isContextLost())
+    objet.gl.getExtension("WEBGL_lose_context")?.loseContext();
   port.postMessage({ type: "fige", id });
 }
 
@@ -138,11 +144,20 @@ function image(maintenant: number) {
     lent = dessinent && delta > 45 ? lent + (delta > 160 ? 4 : 1) : Math.max(0, lent - 1);
     if (lent > 12) {
       lent = 0;
+      fluide = 0;
       echelle *= 0.7;
       if (echelle < 0.45) {
         for (const id of [...objets.keys()]) figer(id);
         return;
       }
+    }
+    // Un ralentissement passager ne laisse pas l'objet flou : deux reprises au plus,
+    // pour ne pas osciller sur un appareil vraiment lent.
+    fluide = dessinent && delta < 24 ? fluide + 1 : 0;
+    if (echelle < 1 && fluide > 240 && reprises < 2) {
+      echelle = Math.min(1, echelle / 0.7);
+      fluide = 0;
+      reprises += 1;
     }
     souris.x += (souris.tx - souris.x) * 0.06;
     souris.y += (souris.ty - souris.y) * 0.06;
@@ -157,7 +172,6 @@ port.onmessage = ({ data }) => {
     souris.tx = data.x;
     souris.ty = data.y;
   } else if (data.type === "naitre") naitre(data.id, data.canvas, data.reglage);
-  else if (data.type === "finir") objets.delete(data.id);
   else {
     const o = objets.get(data.id);
     if (!o) return;

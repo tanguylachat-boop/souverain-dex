@@ -40,6 +40,8 @@ export const getRouter = () => {
     routeTree,
     context: {},
     scrollRestoration: true,
+    // Sans cela, le défilement doux des ancres ferait traverser toute la nouvelle page.
+    scrollRestorationBehavior: "instant",
     defaultPreloadStaleTime: 0,
     defaultErrorComponent: DefaultErrorComponent,
   });

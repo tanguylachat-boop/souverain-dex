@@ -72,6 +72,12 @@ html {
 section[id] {
   scroll-margin-top: -24px;
 }
+/* Au clavier, un élément atteint ne se cache pas sous la barre d'action du téléphone. */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 92px;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -447,7 +453,8 @@ html.js [data-rv]:not(.in) {
 }
 .lx-mot {
   display: inline-block;
-  overflow: clip;
+  /* En hauteur seulement : la fin d'un mot dépasse un peu, à cause de l'interlettrage serré. */
+  overflow: visible clip;
   /* De la place pour les jambages et les accents. */
   margin-block: -0.14em;
   padding-block: 0.14em;

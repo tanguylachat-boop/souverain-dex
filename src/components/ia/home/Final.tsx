@@ -59,6 +59,7 @@ export function Final() {
           <a href={SITE.phoneHref}>{SITE.phone}</a>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </p>
+        <p className="lx-final-note">{FINAL.note}</p>
       </div>
     </section>
   );

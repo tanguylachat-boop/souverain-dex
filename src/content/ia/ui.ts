@@ -54,7 +54,7 @@ export const UI = {
       `Dossier sécurité version ${version} du ${date}. Chaque nouvelle version est datée et numérotée.`,
     ctaTitle: "Votre responsable informatique a une question que cette page ne couvre pas ?",
     ctaText:
-      "Posez-la ici ou appelez-moi. Je réponds point par point, par écrit si vous le souhaitez, pour que la réponse puisse être jointe au dossier.",
+      "Réservez un échange, écrivez-moi ou appelez-moi. Je réponds point par point, par écrit si vous le souhaitez, pour que la réponse puisse être jointe au dossier.",
   },
   resources: {
     eyebrow: "Ressources",

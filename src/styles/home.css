@@ -65,7 +65,7 @@
 }
 .lx-hero-ligne {
   display: block;
-  overflow: clip;
+  overflow: visible clip;
   margin-block: -0.12em;
   padding-block: 0.12em;
 }
@@ -411,7 +411,30 @@
 .lx-jour-ciels {
   display: none;
 }
-@media (min-width: 900px) {
+/* Téléphone à l'horizontale : tout se resserre pour tenir sous l'en-tête. */
+@media (max-height: 500px) {
+  .lx-jour-etapes {
+    bottom: 14px;
+  }
+  .lx-jour-quand {
+    font-size: 13px;
+  }
+  .lx-jour-heure {
+    margin: 2px 0 6px;
+    font-size: clamp(44px, 17vh, 76px);
+  }
+  .lx-jour-etape .lx-h3 {
+    max-width: 24em;
+    font-size: 22px;
+  }
+  .lx-jour-etape p.lx-jour-texte {
+    margin-top: 6px;
+    max-width: 38em;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}
+@media (min-width: 900px) and (min-height: 560px) {
   /* Le ciel de l'heure remplit l'écran, l'image tient dans une fenêtre à droite. */
   .lx-jour-ciels {
     position: absolute;
@@ -664,12 +687,16 @@ html:not(.js) .lx-jour-etape {
   line-height: 1.35;
   opacity: 0.86;
 }
-/* Sur téléphone, les cartes s'empilent ; pas si l'écran est trop bas pour en montrer une entière. */
-@media (max-width: 767px) and (min-height: 610px) {
+/* Sur téléphone, les cartes s'empilent ; pas si l'écran est trop petit pour en montrer une
+ * entière. La carte où se trouve le focus passe devant, son lien reste visible. */
+@media (min-width: 350px) and (max-width: 767px) and (min-height: 610px) {
   .lx-dev-carte {
     position: sticky;
     top: calc(var(--entete) + 10px + var(--i) * 9px);
     box-shadow: 0 -16px 40px -12px rgb(5 8 32 / 0.35);
+  }
+  .lx-dev-carte:focus-within {
+    z-index: 1;
   }
 }
 @media (min-width: 768px) {
@@ -1418,6 +1445,11 @@ html.js .lx-scene:not(.in) .lx-flux li {
   flex-basis: 100%;
   font-size: 15px;
   font-weight: 400;
+  opacity: 0.86;
+}
+.lx-final-note {
+  margin: 18px 0 0;
+  font-size: 13px;
   opacity: 0.86;
 }
 .lx-sceau {

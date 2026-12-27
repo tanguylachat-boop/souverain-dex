@@ -21,9 +21,10 @@ Langues : français (Suisse romande), anglais. Devise : CHF. Mis à jour le 27.1
   réponse. Bureau : il prépare les offres et les factures à partir des
   anciennes, et relance les paiements en retard. Communication : il rédige et
   publie les contenus, et assure le suivi des clients après chaque prestation.
-  Chaque employé : un assistant qui a lu tous les dossiers et retrouve une
-  information en quelques secondes. Direction : il lit l'ensemble des données
-  et montre chaque mois où l'entreprise perd de l'argent, et où en gagner.
+  Chaque employé : un assistant qui retrouve une information en quelques
+  secondes, dans les dossiers que son rôle lui ouvre. Direction : il lit
+  l'ensemble des données et montre chaque mois où l'entreprise perd de
+  l'argent, et où en gagner.
 - **La méthode.** Un diagnostic de 30 minutes, offert. Un audit des process
   qui chiffre ce que chaque agent rapporte. L'installation sur les
   outils existants (Bexio, messagerie, agenda, dossiers) et la formation de
@@ -96,9 +97,9 @@ Installation sur place, dans toute la Suisse sur demande.
 
 ## English
 
-LX Studio installs AI agents in every department of small and mid-sized companies in French-speaking Switzerland. Sales: an agent finds new clients, answers every request within the hour and follows up on every quote until it gets an answer. Back office: it prepares quotes and invoices from past ones and chases late payments. Each employee gets an assistant that has read every company file. Each company has its own AI, isolated from the others, either on site (a machine in the company's premises, also called local, on-premise or sovereign AI: the setup for professions bound by secrecy) or on a dedicated server in a Swiss data centre. No file is sent to a consumer AI service. Based in Bassecourt (Jura), serving French-speaking Switzerland and the rest of the country on request. Founded and run by Tanguy Lachat, AI engineer.
+LX Studio installs AI agents in every department of small and mid-sized companies in French-speaking Switzerland. Sales: an agent finds new clients, answers every request within the hour and follows up on every quote until it gets an answer. Back office: it prepares quotes and invoices from past ones and chases late payments. Each employee gets an assistant that finds information in seconds, within the files their role gives access to. Each company has its own AI, isolated from the others, either on site (a machine in the company's premises, also called local, on-premise or sovereign AI: the setup for professions bound by secrecy) or on a dedicated server in a Swiss data centre. No file is sent to a consumer AI service. Based in Bassecourt (Jura), serving French-speaking Switzerland and the rest of the country on request. Founded and run by Tanguy Lachat, AI engineer.
 
-- [Home](https://lxstudio.ch/en): the promise, the two-minute demo (narrated in French, written in English), the method, the two sectors, the diagnostic form and the FAQ.
+- [Home](https://lxstudio.ch/en): the promise, the two-minute demo (narrated in French, written in English), the method, the two sectors, the free diagnostic and the FAQ.
 - [Fiduciaries](https://lxstudio.ch/en/fiduciaries): accounting documents read, filed and proposed as journal entries in Bexio for the firm to validate, on a machine at the firm or a dedicated server in Switzerland.
 - [Police and public administrations](https://lxstudio.ch/en/public-administrations): reports drafted and documents anonymised on the administration's own servers, under official secrecy.
 - [Security and compliance](https://lxstudio.ch/en/security): where the data is processed, architecture, encryption, access control and logging, backups, updates, end of contract, Swiss FADP, professional secrecy, US CLOUD Act, penetration testing. Security dossier as a PDF on request.

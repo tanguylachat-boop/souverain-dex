@@ -99,8 +99,8 @@ export const CLIENTS = {
 
 /**
  * Bloc 2 : la journée du client, ce soir puis 90 jours après. C'est la
- * version de lui-même qu'il veut devenir. Les réponses et les offres sont
- * préparées par les agents, toujours relues par le client avant de partir.
+ * version de lui-même qu'il veut devenir. Les réponses et les relances partent
+ * seules si le client l'a choisi (bloc 7) ; une offre attend son accord.
  * Images d'illustration (IA), sans visage du personnage principal.
  */
 export const JOURNEE = {
@@ -120,7 +120,7 @@ export const JOURNEE = {
       when: "90\u00a0jours après",
       time: "07:12",
       title: "Le travail est déjà fait.",
-      text: "Les demandes de la nuit ont leur réponse, prête à partir. Vous relisez, vous envoyez, le café est encore chaud.",
+      text: "Les demandes de la nuit ont leur réponse. Vos offres n'attendent plus que votre accord. Le café est encore chaud.",
       alt: "Le même homme, vu de dos, une tasse fumante à la main, regarde le soleil se lever sur les collines du Jura depuis son balcon.",
     },
     {
@@ -358,6 +358,8 @@ export const PREUVE = {
       how: "Un agent par fonction : prospection, tri des e-mails et préparation des réponses, devis, factures, relances, contenus. Tous s'appuient sur une mémoire d'entreprise qui contient nos procédures, nos modèles et l'historique de chaque dossier.",
     },
   ],
+  /** Sous les cartes : leurs photos sont générées, comme celles de la journée. */
+  itemsCaption: "Images d'illustration.",
   note: "En cours : déploiement dans un cabinet fiduciaire romand pour le traitement des pièces comptables.",
   noteLink: { label: "Voir pour les fiduciaires →", to: "/fiduciaires" },
 } as const;
@@ -420,7 +422,7 @@ export const CONSTANTES = {
     {
       icon: "decision",
       title: "La décision vous appartient.",
-      text: "Les agents préparent, votre équipe valide. La relation client reste la vôtre.",
+      text: "Vous choisissez ce qui part seul et ce qui attend votre accord. La relation client reste la vôtre.",
     },
     {
       icon: "propriete",
@@ -477,11 +479,11 @@ export const FAQ = {
     },
     {
       q: "De quel matériel ai-je besoin ?",
-      a: "D'une prise, d'un accès à votre réseau et d'un emplacement de la taille d'un livre. La machine est fournie et installée avec le système : un Mac mini Apple (puce M4 Pro, 64 Go de mémoire unifiée), dont le prix figure dans le devis.",
+      a: "D'aucun si vous choisissez un datacenter suisse. Pour une installation chez vous : une prise, un accès à votre réseau et un emplacement de la taille d'un livre. La machine est alors fournie et installée avec le système : un Mac mini Apple (puce M4 Pro, 64 Go de mémoire unifiée), dont le prix figure dans le devis.",
     },
     {
       q: "Faut-il une connexion internet ?",
-      a: "Pas pour traiter vos documents. Une connexion sert aux mises à jour, planifiées avec vous, et au suivi à distance si vous l'autorisez.",
+      a: "Pas pour traiter vos documents quand la machine est chez vous : la connexion sert alors aux mises à jour, planifiées avec vous, et au suivi à distance si vous l'autorisez. Avec un datacenter suisse, oui.",
     },
     {
       q: "Ça fonctionne avec Bexio, Abacus ou ma messagerie ?",
@@ -489,7 +491,7 @@ export const FAQ = {
     },
     {
       q: "Que se passe-t-il si LX Studio disparaît ?",
-      a: "La machine et le système restent chez vous. Le code et la documentation vous sont remis à l'installation, et un autre prestataire peut reprendre la maintenance.",
+      a: "Le système vous reste, et la machine aussi si elle est chez vous. Le code et la documentation vous sont remis à l'installation, et un autre prestataire peut reprendre la maintenance.",
     },
   ],
 } as const;
@@ -513,6 +515,8 @@ export const FINAL = {
   sub: "30\u00a0minutes pour voir où vous perdez le plus, et ce qu'un agent peut y faire. Offert, sans engagement.",
   primary: "Réserver mon diagnostic offert",
   or: "ou directement",
+  /** Le départ des 90 jours, le même que dans la garantie. */
+  note: "90\u00a0jours comptés depuis la mise en service.",
   badge: "LX Studio · Bassecourt · Jura · Suisse romande · ",
 } as const;
 
