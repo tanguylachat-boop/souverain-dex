@@ -29,7 +29,16 @@ type Spec = {
   variants: number;
   defaults: Record<string, unknown>;
   suffix: string;
-  visuals: Array<{ name: string; aspect_ratio: string; prompt: string }>;
+  /** Le style des scènes avec une personne (l'histoire de la journée). */
+  sceneSuffix: string;
+  visuals: Array<{
+    name: string;
+    aspect_ratio: string;
+    prompt: string;
+    scene?: boolean;
+    /** Nombre de versions, sinon celui du fichier. */
+    variants?: number;
+  }>;
 };
 
 type Job = { name: string; input: Record<string, unknown> };
@@ -52,16 +61,16 @@ if (!/^[^:\s]+:[^:\s]+$/.test(credentials)) {
 config({ credentials, maxPollTime: 15 * 60_000, pollInterval: 3_000 });
 
 const spec = JSON.parse(readFileSync(new URL("./visuels.json", import.meta.url), "utf8")) as Spec;
-const letters = "abcdefgh".slice(0, spec.variants).split("");
+const letters = (count: number) => "abcdefgh".slice(0, count).split("");
 const jobs: Job[] = spec.visuals
   .filter((v) => !only || only.split(",").includes(v.name))
   .flatMap((v) =>
-    letters.map((letter) => ({
+    letters(v.variants ?? spec.variants).map((letter) => ({
       name: `${v.name}-${letter}`,
       input: {
         ...spec.defaults,
         aspect_ratio: v.aspect_ratio,
-        prompt: `${v.prompt} ${spec.suffix}`,
+        prompt: `${v.prompt} ${v.scene ? spec.sceneSuffix : spec.suffix}`,
       },
     })),
   );

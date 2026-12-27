@@ -108,7 +108,7 @@ export const RESOURCES: ReadonlyArray<Resource> = [
       { kind: "h2", text: "What I do for my clients" },
       {
         kind: "p",
-        text: "I install a machine on the premises, connect the system to the existing tools, and deliver one task that runs on its own, with a monthly report of the hours saved. The fiduciaries page describes the most common case, and the diagnostic form is the right starting point if you have a task in mind.",
+        text: "I install a machine on the premises, connect the system to the existing tools, and deliver one task that runs on its own, with a monthly report of the hours saved. The fiduciaries page describes the most common case, and a free 30-minute diagnostic is the right starting point if you have a task in mind.",
       },
     ],
     sources: [
@@ -227,7 +227,7 @@ export const RESOURCES: ReadonlyArray<Resource> = [
       },
       {
         kind: "p",
-        text: "That is the principle behind what I install for my clients: one specific task, processed on a machine on their premises, without a single document leaving. The security page describes the measures in detail, and the diagnostic form is the right starting point if you have a use in mind.",
+        text: "That is the principle behind what I install for my clients: one specific task, processed on a machine on their premises, without a single document leaving. The security page describes the measures in detail, and a free 30-minute diagnostic is the right starting point if you have a use in mind.",
       },
     ],
     sources: [
@@ -443,7 +443,7 @@ export const RESOURCES: ReadonlyArray<Resource> = [
       { kind: "h2", text: "Where to start" },
       {
         kind: "p",
-        text: "With a 30-minute diagnostic: we identify the client files and the types of documents that cost the most hours, then we measure. The fiduciaries page describes the offer, and the diagnostic form is the starting point.",
+        text: "With a 30-minute diagnostic: we identify the client files and the types of documents that cost the most hours, then we measure. The fiduciaries page describes the offer, and you can book the diagnostic at the bottom of this page.",
       },
     ],
     sources: [

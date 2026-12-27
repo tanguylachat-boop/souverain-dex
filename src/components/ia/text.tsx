@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 
 /** Variables CSS dans un attribut style, sans contorsion de typage. */
 export function vars(v: Record<string, string | number>): CSSProperties {
@@ -37,6 +37,27 @@ export function T({ children }: { children: string }) {
           part
         ),
       )}
+    </>
+  );
+}
+
+/**
+ * Un titre découpé en mots, pour qu'ils montent l'un après l'autre à
+ * l'apparition (`lx-mots`, base.css). Les espaces insécables de nb() gardent
+ * un signe avec son mot. Le texte lu par un lecteur d'écran ne change pas.
+ */
+export function Mots({ children }: { children: string }) {
+  const words = nb(children).split(" ");
+  return (
+    <>
+      {words.map((word, i) => (
+        <Fragment key={i}>
+          <span className="lx-mot">
+            <span style={vars({ "--i": i })}>{word}</span>
+          </span>
+          {i < words.length - 1 ? " " : null}
+        </Fragment>
+      ))}
     </>
   );
 }

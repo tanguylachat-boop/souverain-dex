@@ -1,17 +1,28 @@
 /*
- * En-tête, menu plein écran, pied de page et en-tête des pages simples.
+ * En-tête, menu plein écran, pied de page, barre d'action mobile et premier
+ * écran des pages intérieures.
  */
 
 /* --------------------------------------------------------------------------
- * En-tête : fixe, fond papier, filet de 1px en bas, 72px.
+ * En-tête : transparent en haut de page, par-dessus l'aube, puis sur fond de
+ * nuit. Fond plein, sans flou d'arrière-plan : trop lourd au défilement sur un
+ * téléphone lent, et le texte se devinait au travers.
  * ------------------------------------------------------------------------ */
 .lx-header {
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
   height: var(--entete);
-  background: var(--papier);
-  border-bottom: 1px solid var(--filet);
+  background: var(--nuit);
+  box-shadow: 0 1px 0 var(--filet-nuit);
+  color: var(--blanc);
+  transition:
+    background-color 320ms ease-out,
+    box-shadow 320ms ease-out;
+}
+.lx-header.is-haut {
+  background: transparent;
+  box-shadow: none;
 }
 .lx-header-in {
   height: 100%;
@@ -20,13 +31,22 @@
   gap: 24px;
 }
 .lx-brand {
-  font-family: var(--serif);
-  font-size: 20px;
-  font-weight: 600;
+  font-family: var(--titre);
+  font-size: 25px;
+  font-weight: 800;
   line-height: 1;
+  letter-spacing: -0.03em;
   color: inherit;
   text-decoration: none;
   white-space: nowrap;
+}
+/* Le X de LX : le signe « multiplié par », dans la couleur du feu. */
+.lx-brand-x {
+  color: var(--feu);
+}
+/* Sur l'aube, le feu se confond avec le fond : le nom reste entièrement blanc. */
+.lx-header.is-haut .lx-brand-x {
+  color: inherit;
 }
 
 .lx-nav {
@@ -40,54 +60,74 @@
   list-style: none;
 }
 .lx-nav a {
-  font-size: 15px;
+  display: block;
+  padding-block: 10px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1;
   text-decoration: none;
+  opacity: 0.88;
+  transition: opacity 200ms ease-out;
 }
 .lx-nav a:hover {
+  opacity: 1;
   text-decoration-line: underline;
-  text-decoration-color: var(--signal);
+  text-decoration-color: var(--feu);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
 }
 
 .lx-header-end {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
 }
 .lx-lang {
   display: none;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: 0.08em;
   text-decoration: none;
 }
 .lx-lang:hover {
   text-decoration-line: underline;
-  text-decoration-color: var(--signal);
 }
 .lx-header-cta {
   display: none;
+  min-height: 46px;
+  padding-inline: 20px;
+  font-size: 16px;
 }
 
-/* Bouton texte du menu : « Menu » et « Fermer ». */
+/* Le bouton du menu : une pastille avec deux traits, qui se croisent en X. */
 .lx-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
+  padding: 0 16px;
+  border: 1.5px solid rgb(255 255 255 / 0.4);
+  border-radius: var(--rayon-pilule);
+  background: rgb(5 8 32 / 0.18);
   color: inherit;
   font-family: var(--sans);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
   cursor: pointer;
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
 }
-.lx-menu-toggle:hover {
-  text-decoration-color: var(--signal);
+.lx-menu-toggle::after {
+  content: "";
+  width: 18px;
+  height: 8px;
+  border-block: 2px solid currentColor;
+}
+.lx-menu-toggle.is-close::after {
+  height: 14px;
+  width: 14px;
+  border: 0;
+  background:
+    linear-gradient(45deg, transparent 44%, currentColor 44% 56%, transparent 56%),
+    linear-gradient(-45deg, transparent 44%, currentColor 44% 56%, transparent 56%);
 }
 
 @media (min-width: 600px) {
@@ -103,7 +143,7 @@
   }
   .lx-nav ul {
     display: flex;
-    gap: 32px;
+    gap: 34px;
   }
   .lx-header-end {
     margin-left: 0;
@@ -111,99 +151,167 @@
   .lx-header .lx-menu-toggle {
     display: none;
   }
+  .lx-brand {
+    font-size: 28px;
+  }
 }
 
 /* --------------------------------------------------------------------------
- * Menu plein écran, fond encre (sous 1024px).
+ * Menu plein écran (sous 1024px)
  * ------------------------------------------------------------------------ */
 .lx-menu {
   position: fixed;
   inset: 0;
   z-index: 60;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
-  background: var(--encre);
-  color: var(--papier);
+  background:
+    radial-gradient(120% 46% at 80% 108%, #f2432c 0, #a3184f 34%, #3a1a7a 62%, transparent 86%),
+    var(--nuit);
+  color: var(--blanc);
+  animation: lx-menu-in 420ms var(--elan);
 }
 .lx-menu[hidden] {
   display: none;
+}
+@keyframes lx-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
 }
 html.lx-menu-open {
   overflow: hidden;
 }
 .lx-menu-top {
+  flex: none;
   height: var(--entete);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--filet);
 }
 .lx-menu-nav {
-  padding-top: 16px;
-  padding-bottom: 48px;
-}
-.lx-menu-nav li {
-  border-bottom: 1px solid var(--filet);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 24px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
 }
 .lx-menu-nav li a {
   display: block;
-  padding-block: 20px;
-  font-family: var(--serif);
-  font-size: 32px;
-  line-height: 1.1;
+  padding-block: 12px;
+  font-family: var(--titre);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
   text-decoration: none;
 }
 .lx-menu-nav li a:hover {
-  text-decoration-line: underline;
-  text-decoration-color: var(--signal);
+  color: var(--peche);
 }
 .lx-menu-lang {
-  display: inline-block;
-  margin-top: 32px;
+  margin-top: 28px;
   font-weight: 500;
+  align-self: flex-start;
 }
 .lx-menu-nav .lx-btn {
-  display: flex;
   width: 100%;
-  margin-top: 32px;
+  margin-top: auto;
 }
 @media (min-width: 1024px) {
   .lx-menu {
     display: none;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .lx-menu {
+    animation: none;
+  }
+}
 
 /* --------------------------------------------------------------------------
- * Pied de page, fond encre.
+ * Barre d'action, collée en bas de l'écran sur téléphone. Elle arrive après
+ * la journée et s'efface devant l'appel final.
+ * ------------------------------------------------------------------------ */
+.lx-barre {
+  position: fixed;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 12px;
+  z-index: 40;
+  display: flex;
+  gap: 8px;
+  padding: 7px;
+  border-radius: var(--rayon-pilule);
+  background: var(--nuit-2);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 18px 40px -12px rgb(5 8 32 / 0.6);
+  transition:
+    transform 480ms var(--elan),
+    visibility 480ms;
+}
+.lx-barre:not(.is-on) {
+  visibility: hidden;
+  transform: translateY(calc(100% + 40px));
+}
+.lx-barre .lx-btn {
+  flex: 1;
+  min-height: 50px;
+  padding-inline: 16px;
+  box-shadow: none;
+}
+.lx-barre-appel {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+  color: var(--blanc);
+}
+@media (min-width: 768px) {
+  .lx-barre {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lx-barre {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Pied de page : la nuit, une lueur à l'horizon et le nom en très grand.
  * ------------------------------------------------------------------------ */
 .lx-footer {
-  background: var(--encre);
-  color: var(--papier);
-  padding-block: 64px 40px;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-top: 72px;
+  background:
+    radial-gradient(
+      90% 60% at 50% 112%,
+      #ff7a4d 0,
+      #e2321f 22%,
+      #8e1550 46%,
+      #3a1a7a 66%,
+      transparent 88%
+    ),
+    var(--nuit);
+  color: var(--blanc);
 }
 .lx-footer .lx-label {
-  color: var(--papier);
-}
-/* Le nom, seul élément centré du site. */
-.lx-footer-logo {
-  display: block;
-  width: fit-content;
-  margin-inline: auto;
-  font-family: var(--serif);
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
+  margin-bottom: 14px;
+  color: var(--gris-nuit);
 }
 .lx-footer-cols {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 40px var(--gouttiere);
-  margin-top: 48px;
-  padding-top: 40px;
-  border-top: 1px solid var(--filet);
-}
-.lx-footer-cols .lx-label {
-  margin-bottom: 16px;
 }
 .lx-footer-address {
   font-style: normal;
@@ -212,31 +320,43 @@ html.lx-menu-open {
 }
 .lx-footer-links {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 .lx-footer a {
   text-decoration-line: none;
 }
 .lx-footer a:hover {
   text-decoration-line: underline;
-  text-decoration-color: var(--signal);
+  text-decoration-color: var(--feu);
 }
 .lx-footer-base {
-  margin: 56px 0 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--filet);
+  margin: 48px 0 0;
   font-size: 14px;
+  text-wrap: balance;
+  color: var(--gris-nuit);
 }
-@media (min-width: 768px) {
-  .lx-footer-cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+/* Le nom, coupé par le bas de la page. */
+.lx-footer-logo {
+  display: block;
+  margin: 28px 0 -0.16em;
+  font-family: var(--titre);
+  font-size: clamp(88px, 24.5vw, 380px);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
 }
+.lx-footer-logo .lx-brand-x {
+  color: var(--blanc);
+}
+/* La barre d'action ne couvre jamais la fin de la page. */
 @media (min-width: 1024px) {
   .lx-footer {
-    padding-block: 80px 48px;
+    padding-top: 112px;
   }
   .lx-footer-cols {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -244,17 +364,56 @@ html.lx-menu-open {
 }
 
 /* --------------------------------------------------------------------------
- * En-tête des pages simples (404, pages légales, articles).
+ * Premier écran des pages intérieures, des pages simples et de la 404 : la
+ * même aube que l'accueil, en plus bas, avec le X de verre à droite.
  * ------------------------------------------------------------------------ */
 .lx-pagehead {
-  padding-block: 56px var(--espace-section);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: calc(var(--entete) + 56px) 72px;
+  background:
+    radial-gradient(70% 62% at 8% -22%, #ffd9c0 0, rgb(255 122 77 / 0.85) 34%, transparent 100%),
+    radial-gradient(
+      110% 92% at 46% -34%,
+      #f0402a 0,
+      #c01c3f 34%,
+      #6a1663 56%,
+      rgb(42 23 120 / 0.7) 74%,
+      transparent 100%
+    ),
+    var(--nuit);
+  color: var(--blanc);
+}
+.lx-pagehead::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  right: -82px;
+  z-index: -1;
+  width: 198px;
+  aspect-ratio: 1;
+  background: url("/visuels/objets/verre-x-400.webp") center / contain no-repeat;
+}
+.lx-pagehead .lx-label,
+.lx-pagehead .lx-meta {
+  color: rgb(255 255 255 / 0.84);
+}
+.lx-pagehead strong {
+  color: var(--blanc);
+}
+/* L'étiquette s'arrête avant le X. */
+.lx-pagehead .lx-pastille {
+  max-width: calc(100% - 72px);
+  padding-block: 6px;
 }
 .lx-pagehead-title {
-  margin-top: 24px;
-  max-width: 14em;
+  margin-top: 20px;
+  max-width: 17em;
 }
 .lx-pagehead-sub {
-  margin-top: 24px;
+  margin-top: 22px;
+  color: rgb(255 255 255 / 0.88);
 }
 .lx-pagehead-links {
   display: flex;
@@ -266,6 +425,17 @@ html.lx-menu-open {
 }
 @media (min-width: 1024px) {
   .lx-pagehead {
-    padding-top: 96px;
+    padding-block: calc(var(--entete) + 96px) 112px;
+  }
+  .lx-pagehead::after {
+    top: calc(var(--entete) + 4px);
+    right: max(-40px, calc(50vw - 740px));
+    width: 360px;
+  }
+  .lx-pagehead-title {
+    max-width: 13em;
+  }
+  .lx-pagehead .lx-pastille {
+    max-width: none;
   }
 }

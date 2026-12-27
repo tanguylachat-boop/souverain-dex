@@ -22,10 +22,22 @@ function deliveredVisuals(): string[] {
   }
 }
 
+/**
+ * True when the server can really send mail. Without a key, the diagnostic
+ * form would end on an error after seven fields, so it is replaced at build
+ * time by the calendar, the phone and the e-mail address. Only this boolean
+ * reaches the bundle. Setting RESEND_API_KEY and redeploying brings it back.
+ */
+const mailReady = Boolean(process.env.RESEND_API_KEY && process.env.MAIL_FROM);
+
 export default defineConfig({
+  // The stylesheet (13 KB compressed) travels inside the page: the first text
+  // shows one network round trip earlier on a phone.
+  tanstackStart: { server: { build: { inlineCss: true } } },
   vite: {
     define: {
       __VISUELS__: JSON.stringify(deliveredVisuals()),
+      __ENVOI_PRET__: JSON.stringify(mailReady),
     },
   },
 });

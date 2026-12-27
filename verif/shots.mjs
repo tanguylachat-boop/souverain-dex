@@ -1,46 +1,58 @@
 /**
- * Passe de vérification du site, contre le build servi en local :
+ * La recette du site, contre le build servi en local :
  *
  *   npm run build && npx wrangler dev --port 4173   # dans un autre terminal
- *   node verif/shots.mjs
+ *   npm run verif                                   # Chromium
+ *   npm run verif:webkit                            # WebKit, le moteur de Safari
  *
- * Pour chaque écran (390×844, 768×1024, 1440×900) : premier écran de
- * l'accueil (titre révélé, nappe WebGL, hauteur), chaque section capturée
- * après son apparition, l'en-tête en verre, le survol d'une ligne, la FAQ,
- * le menu, la validation du formulaire sans envoi, les tirets, le
- * débordement horizontal, les images sans alt, les erreurs console. Puis les
- * pages intérieures, le mouvement réduit, les redirections et la 404.
- * Captures et report.json dans verif/captures/.
+ * L'accueil sur quatre écrans, dont la vraie hauteur visible de Safari sur
+ * iPhone : une capture par bloc, la journée qui avance, les cartes empilées
+ * entières au-dessus de la barre, le menu au clavier, les questions. Puis les
+ * pages intérieures, le passage d'une page à l'autre, le téléphone à
+ * l'horizontale, la tablette tournée menu ouvert, le mouvement réduit, la page
+ * sans script, les redirections, la 404 et les fichiers publics. Partout : un seul H1, aucun
+ * débordement, aucune erreur, aucun bloc resté caché, des images décrites.
+ *
+ * Captures dans verif/captures/<moteur>/. Sortie 1 si un contrôle échoue.
  */
-import { chromium } from "playwright";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync } from "node:fs";
+import * as playwright from "playwright";
 
 const BASE = (process.env.BASE_URL ?? "http://localhost:4173").replace(/\/$/, "");
-const OUT = process.env.OUT_DIR ?? "./verif/captures";
-const VIEWPORTS = [
-  { name: "iphone", width: 390, height: 844, dsf: 2, mobile: true },
-  { name: "tablet", width: 768, height: 1024, dsf: 2, mobile: true },
-  { name: "desktop", width: 1440, height: 900, dsf: 1, mobile: false },
-];
-const SECTIONS = [
-  ["01-hero", ".ia-hero"],
-  ["02-demo", "#demo"],
-  ["03-references", ".ia-refs"],
-  ["04-probleme", "section[aria-labelledby='problem-title']"],
-  ["05-difference", ".ia-night-sec"],
-  ["06-methode", "#methode"],
-  ["07-metiers", "section[aria-labelledby='sectors-title']"],
-  ["08-ressources", "#posts"],
-  ["09-formulaire", "#diagnostic"],
-  ["10-faq", "#faq"],
-  ["11-footer", ".ia-footer"],
+const ENGINE = process.env.ENGINE ?? "chromium";
+const OUT = `${process.env.OUT_DIR ?? "./verif/captures"}/${ENGINE}`;
+const PARALLEL = 5;
+
+const phone = (width, height) => ({
+  viewport: { width, height },
+  deviceScaleFactor: 2,
+  isMobile: true,
+  hasTouch: true,
+});
+const SCREENS = {
+  petit: phone(360, 640),
+  iphone: phone(390, 664),
+  tablette: phone(820, 1180),
+  bureau: { viewport: { width: 1440, height: 900 } },
+};
+const BLOCKS = [
+  ".lx-hero",
+  "#devenir",
+  "#engagement",
+  "#etudes-de-cas",
+  "#methode",
+  "#securite",
+  "#fondateur",
+  "#faq",
+  "#diagnostic",
+  ".lx-footer",
 ];
 const INNER = [
   "/fiduciaires",
   "/administrations",
   "/securite",
   "/ressources",
-  "/ressources/fiduciaire-automatiser-saisie-pieces-ia",
+  "/ressources/ia-locale-entreprise-suisse",
   "/mentions-legales",
   "/politique-de-confidentialite",
   "/en",
@@ -52,356 +64,324 @@ const INNER = [
   "/en/legal-notice",
   "/en/privacy-policy",
 ];
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const report = {};
+const REDIRECTS = {
+  "/pme": "/",
+  "/en/smes": "/en",
+  "/fiduciaire": "/fiduciaires",
+  "/mentia": "/",
+  "/athlit": "/",
+  "/blog": "/ressources",
+  "/blog/plateforme-automatisation-ou-code": "/ressources/plateforme-automatisation-ou-code",
+};
+const FILES = [
+  "/sitemap.xml",
+  "/robots.txt",
+  "/llms.txt",
+  "/dossier-securite-lx-studio.pdf",
+  "/og/accueil.jpg",
+  "/visuels/objets/verre-x-400.webp",
+];
 
-const layoutChecks = () => ({
-  dashes: (document.body.innerText.match(/[–—]/g) || []).length,
-  overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
-  docHeight: document.documentElement.scrollHeight,
-  imgsNoAlt: [...document.querySelectorAll("img")].filter((i) => !i.hasAttribute("alt")).length,
-  imgsNoSize: [...document.querySelectorAll("img")].filter((i) => !i.getAttribute("width")).length,
-  h1: document.querySelectorAll("h1").length,
-  placeholders: document.querySelectorAll(".ia-placeholder").length,
-  font: getComputedStyle(document.body).fontFamily.split(",")[0],
-  smallText: [...document.querySelectorAll("main p, main li, main dd")]
-    .filter(
-      (e) =>
-        e.offsetParent && parseFloat(getComputedStyle(e).fontSize) < 13 && !e.closest(".ia-sr"),
-    )
-    .map((e) => e.className + " " + e.textContent.slice(0, 30))
-    .slice(0, 6),
-});
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
 
-const browser = await chromium.launch();
-for (const vp of VIEWPORTS) {
-  const dir = `${OUT}/${vp.name}`;
-  mkdirSync(dir, { recursive: true });
-  const ctx = await browser.newContext({
-    viewport: { width: vp.width, height: vp.height },
-    deviceScaleFactor: vp.dsf,
-    isMobile: vp.mobile,
-    hasTouch: vp.mobile,
+const problems = [];
+const notes = [];
+const check = (where, ok, what) => {
+  if (!ok) problems.push(`${where} : ${what}`);
+};
+const browser = await playwright[ENGINE].launch(
+  ENGINE === "chromium" ? { args: ["--use-angle=metal", "--enable-gpu"] } : {},
+);
+
+/** Ouvre une page dans son propre contexte, relève ses erreurs et la referme. */
+async function visit(where, options, path, act) {
+  const context = await browser.newContext({ locale: "fr-CH", ...options });
+  const page = await context.newPage();
+  page.on("pageerror", (error) => problems.push(`${where} : ${String(error).slice(0, 160)}`));
+  page.on("console", (message) => {
+    if (message.type() === "error") problems.push(`${where} : ${message.text().slice(0, 160)}`);
   });
-  const page = await ctx.newPage();
-  const errors = [];
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await sleep(1800);
-  const r = (report[vp.name] = {});
+  try {
+    const response = await page.goto(BASE + path, { waitUntil: "load" });
+    check(where, response?.status() === 200, `statut ${response?.status()}`);
+    await page.waitForTimeout(700);
+    await act(page);
+  } catch (error) {
+    problems.push(`${where} : ${String(error).slice(0, 200)}`);
+  }
+  await context.close();
+}
 
-  // 1. Premier écran
-  r.first = await page.evaluate(() => {
-    const hero = document.querySelector(".ia-hero").getBoundingClientRect();
-    const h1 = document.querySelector(".ia-hero-title");
-    const words = [...h1.querySelectorAll(".ia-w-in")];
-    const shown = words.filter(
-      (w) =>
-        Math.abs(w.getBoundingClientRect().top - w.parentElement.getBoundingClientRect().top) < 2,
-    ).length;
-    const ctas = document.querySelector(".ia-hero .ia-btn-row").getBoundingClientRect();
-    const canvas = document.querySelector(".ia-hero canvas");
-    const header = document.querySelector(".ia-header");
+const scrollTo = (page, top) =>
+  page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+
+/** Amène un bloc sous l'en-tête, comme le ferait une ancre. */
+async function show(page, selector) {
+  const top = await page.evaluate((s) => {
+    const header = document.querySelector(".lx-header").offsetHeight;
+    return document.querySelector(s).getBoundingClientRect().top + window.scrollY - header;
+  }, selector);
+  await scrollTo(page, Math.max(0, top));
+  await page.waitForTimeout(650);
+}
+
+/** Descend toute la page d'écran en écran, pour que chaque bloc ait eu l'occasion d'apparaître. */
+async function walk(page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight * 0.8) {
+      window.scrollTo({ top: y, behavior: "instant" });
+      // Deux images dessinées à chaque arrêt : l'apparition se déclenche même sur une machine chargée.
+      await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      await new Promise((done) => setTimeout(done, 30));
+    }
+  });
+  await page.waitForTimeout(900);
+}
+
+/** Ce qui doit être vrai sur toutes les pages. */
+async function common(where, page) {
+  const seen = await page.evaluate(() => {
+    const images = [...document.querySelectorAll("img")];
     return {
-      heroHeight: Math.round(hero.height),
-      innerHeight,
-      h1Lines: Math.round(
-        h1.getBoundingClientRect().height / parseFloat(getComputedStyle(h1).lineHeight),
-      ),
-      h1Font: getComputedStyle(h1).fontSize,
-      wordsShown: `${shown}/${words.length}`,
-      ctasBottom: Math.round(ctas.bottom),
-      mesh: canvas ? canvas.classList.contains("is-on") : null,
-      headerOver: header.classList.contains("is-over"),
-      headerScrolled: header.classList.contains("is-scrolled"),
-      eyebrowLine: getComputedStyle(document.querySelector(".ia-hero .ia-eyebrow-line")).transform,
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+      h1: document.querySelectorAll("h1").length,
+      undescribed: images.filter((i) => !i.hasAttribute("alt") || !i.getAttribute("width")).length,
+      broken: images.filter((i) => i.complete && i.currentSrc && !i.naturalWidth).length,
+      hidden: [...document.querySelectorAll("main [data-rv]")].filter(
+        (e) => e.checkVisibility() && getComputedStyle(e).opacity === "0",
+      ).length,
     };
   });
-  await page.screenshot({ path: `${dir}/00-first-screen.png` });
+  check(where, seen.overflow <= 0, `déborde de ${seen.overflow}px`);
+  check(where, seen.h1 === 1, `${seen.h1} H1`);
+  check(where, seen.undescribed === 0, `${seen.undescribed} image(s) sans alt ou sans taille`);
+  check(where, seen.broken === 0, `${seen.broken} image(s) cassée(s)`);
+  check(where, seen.hidden === 0, `${seen.hidden} bloc(s) resté(s) caché(s)`);
+}
 
-  // 2. Sections
-  r.sections = {};
-  for (const [name, sel] of SECTIONS) {
-    const ok = await page.evaluate((s) => {
-      const el = document.querySelector(s);
-      if (!el) return false;
-      window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 70, behavior: "instant" });
-      return true;
-    }, sel);
-    if (!ok) {
-      r.sections[name] = "missing";
-      continue;
-    }
-    await sleep(1500);
-    r.sections[name] = await page.evaluate((s) => {
-      const el = document.querySelector(s);
-      const rv = [...el.querySelectorAll("[data-rv]")];
-      const hidden = rv.filter((e) => {
-        const b = e.getBoundingClientRect();
-        return b.top < innerHeight && b.bottom > 0 && getComputedStyle(e).opacity === "0";
+/** Amène la page au milieu d'une heure de la journée, puis dit ce qui cloche (ou rien). */
+async function hour(page, k) {
+  const top = await page.evaluate((k) => {
+    const box = document.querySelector("#journee").getBoundingClientRect();
+    return box.top + window.scrollY + (box.height - window.innerHeight) * ((k + 0.5) / 5);
+  }, k);
+  await scrollTo(page, top);
+  await page.waitForTimeout(k === 0 ? 1200 : 900);
+  return page.evaluate((k) => {
+    const steps = [...document.querySelectorAll(".lx-jour-etape")];
+    const active = steps.findIndex((e) => e.matches(".is-on"));
+    if (active !== k) return `étape ${active + 1} au lieu de ${k + 1}`;
+    const step = steps[k].getBoundingClientRect();
+    const bars = document.querySelector(".lx-jour-barres").getBoundingClientRect();
+    if (step.top < document.querySelector(".lx-header").offsetHeight) return "sous l'en-tête";
+    if (step.bottom > window.innerHeight) return "coupée en bas";
+    if (step.top < bars.bottom && step.bottom > bars.top) return "traversée par les barres";
+    return "";
+  }, k);
+}
+
+async function home(name, page) {
+  const mobile = SCREENS[name].viewport.width < 768;
+  const shot = (file) => page.screenshot({ path: `${OUT}/${name}-${file}.png` });
+
+  // La journée : chaque heure a son tour.
+  for (let k = 0; k < 5; k++) {
+    const problem = await hour(page, k);
+    check(name, problem === "", `journée, étape ${k + 1} : ${problem}`);
+    await shot(`journee-${k + 1}`);
+  }
+
+  for (const [i, selector] of BLOCKS.entries()) {
+    await show(page, selector);
+    await shot(`${String(i + 1).padStart(2, "0")}-${selector.replace(/^[#.](lx-)?/, "")}`);
+    if (!mobile) continue;
+    const bar = await page.evaluate(() => document.querySelector(".lx-barre.is-on") !== null);
+    if (selector === "#etudes-de-cas") check(name, bar, "barre d'action absente");
+    if (selector === "#diagnostic") check(name, !bar, "barre d'action par-dessus l'appel final");
+  }
+
+  if (mobile) {
+    const short = await page.evaluate(() => {
+      const free = window.innerHeight - document.querySelector(".lx-barre").offsetHeight - 12;
+      return [...document.querySelectorAll(".lx-dev-carte")].filter((card) => {
+        const style = getComputedStyle(card);
+        return style.position === "sticky" && parseFloat(style.top) + card.offsetHeight > free;
       }).length;
-      return {
-        height: Math.round(el.getBoundingClientRect().height),
-        reveals: rv.length,
-        hiddenInView: hidden,
-        bg: getComputedStyle(el).backgroundColor,
-        canvasOn: el.querySelector("canvas.is-on")
-          ? true
-          : el.querySelector("canvas")
-            ? false
-            : null,
-        headerScrolled: document.querySelector(".ia-header").classList.contains("is-scrolled"),
-        headerOver: document.querySelector(".ia-header").classList.contains("is-over"),
-      };
-    }, sel);
-    await page.screenshot({ path: `${dir}/${name}.png` });
+    });
+    check(name, short === 0, `${short} carte(s) coupée(s) par la barre`);
   }
 
-  // 2b. La démo : l'affiche, puis la vidéo qui joue au clic
-  await page.evaluate(() =>
-    window.scrollTo({
-      top: document.querySelector("#demo").getBoundingClientRect().top + scrollY - 70,
-      behavior: "instant",
-    }),
-  );
-  await sleep(900);
-  await page.click(".ia-demo-start");
-  await sleep(2500);
-  r.demo = await page.evaluate(() => {
-    const v = document.querySelector(".ia-demo-video");
-    return v
-      ? {
-          playing: !v.paused && v.currentTime > 0,
-          currentTime: Math.round(v.currentTime * 10) / 10,
-          size: `${v.videoWidth}x${v.videoHeight}`,
-          duration: Math.round(v.duration),
-          src: (v.currentSrc || "").split("/").pop(),
-          // Chromium expose les octets audio décodés : > 0 prouve que la piste voix est lue.
-          audioBytes: v.webkitAudioDecodedByteCount ?? null,
-          muted: v.muted,
-        }
-      : "no video";
-  });
-  await page.screenshot({ path: `${dir}/demo-playing.png` });
+  const alive = await page.evaluate(() => document.querySelectorAll(".lx-verre.is-vivant").length);
+  notes.push(`${name} : ${alive} objet(s) en verre en mouvement`);
 
-  // 3. Survol d'une ligne et d'une carte (souris fine seulement)
-  if (!vp.mobile) {
-    await page.evaluate(() =>
-      window.scrollTo({
-        top: document.querySelector("#methode").getBoundingClientRect().top + scrollY - 70,
-        behavior: "instant",
-      }),
+  // Le menu, au clavier.
+  if (SCREENS[name].viewport.width < 1024) {
+    await scrollTo(page, 0);
+    await page.click(".lx-menu-toggle");
+    await page.waitForTimeout(500);
+    await shot("menu");
+    const inside = await page.evaluate(() =>
+      document.querySelector("#lx-menu").contains(document.activeElement),
     );
-    await sleep(900);
-    await page.hover("#methode .ia-row:nth-child(2)");
-    await sleep(500);
-    r.hoverRow = await page.evaluate(() => {
-      const row = document.querySelector("#methode .ia-row:nth-child(2)");
-      return {
-        bg: getComputedStyle(row).backgroundColor,
-        padLeft: getComputedStyle(row).paddingLeft,
-      };
-    });
-    await page.screenshot({ path: `${dir}/hover-row.png` });
-    await page.hover(".ia-nav-drop .ia-nav-item");
-    await sleep(600);
-    r.menuPanel = await page.evaluate(() => {
-      const p = document.querySelector(".ia-nav-panel");
-      return { opacity: getComputedStyle(p).opacity, visibility: getComputedStyle(p).visibility };
-    });
-    await page.screenshot({ path: `${dir}/menu-metiers.png` });
-    await page.mouse.move(10, 500);
-  }
-
-  // 4. FAQ : une seule ouverte
-  await page.evaluate(() =>
-    window.scrollTo({
-      top: document.querySelector("#faq").getBoundingClientRect().top + scrollY - 70,
-      behavior: "instant",
-    }),
-  );
-  await sleep(900);
-  await page.click("#faq-q1");
-  await sleep(700);
-  const open1 = await page.evaluate(() =>
-    [...document.querySelectorAll("#faq .ia-faq-item")].map((e) => e.dataset.open === "true"),
-  );
-  await page.click("#faq-q3");
-  await sleep(700);
-  const open2 = await page.evaluate(() =>
-    [...document.querySelectorAll("#faq .ia-faq-item")].map((e) => e.dataset.open === "true"),
-  );
-  r.faq = { afterFirst: open1, afterSecond: open2 };
-  await page.screenshot({ path: `${dir}/faq-open.png` });
-
-  // 5. Formulaire : envoi vide → messages, sans requête
-  await page.evaluate(() =>
-    window.scrollTo({
-      top: document.querySelector("#diagnostic").getBoundingClientRect().top + scrollY - 70,
-      behavior: "instant",
-    }),
-  );
-  await sleep(900);
-  const requests = [];
-  page.on("request", (q) => q.url().includes("_serverFn") && requests.push(q.url()));
-  await page.click("#diagnostic form button[type=submit]");
-  await sleep(1200);
-  r.form = {
-    errors: await page.evaluate(() =>
-      [...document.querySelectorAll("#diagnostic .ia-field-err")].map((e) => e.textContent),
-    ),
-    serverCalls: requests.length,
-  };
-  await page.screenshot({ path: `${dir}/form-errors.png` });
-
-  // 6. Retour en haut et en-tête
-  await page.evaluate(() => window.scrollTo({ top: 800, behavior: "instant" }));
-  await sleep(500);
-  r.scrolled = await page.evaluate(() => ({
-    headerScrolled: document.querySelector(".ia-header").classList.contains("is-scrolled"),
-    headerBg: getComputedStyle(document.querySelector(".ia-header")).backgroundColor,
-    topVisible: document.querySelector(".ia-top").classList.contains("is-on"),
-  }));
-  await page.screenshot({
-    path: `${dir}/header-scrolled.png`,
-    clip: { x: 0, y: 0, width: vp.width, height: 120 },
-  });
-
-  // 7. Menu mobile
-  if (vp.width < 1024) {
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-    await sleep(400);
-    await page.click(".ia-burger");
-    await sleep(900);
-    r.menu = await page.evaluate(() => ({
-      open: document.querySelector(".ia-menu").classList.contains("is-open"),
-      links: [...document.querySelectorAll(".ia-menu a")].map((a) =>
-        a.textContent.trim().slice(0, 30),
-      ),
-      bodyLocked: document.body.classList.contains("ia-menu-open"),
-    }));
-    await page.screenshot({ path: `${dir}/menu.png` });
+    check(name, inside, "menu ouvert sans focus à l'intérieur");
     await page.keyboard.press("Escape");
-    await sleep(500);
-    r.menuClosed = await page.evaluate(
-      () => !document.querySelector(".ia-menu").classList.contains("is-open"),
+    await page.waitForTimeout(200);
+    const back = await page.evaluate(
+      () =>
+        document.querySelector("#lx-menu").hidden &&
+        document.activeElement?.getAttribute("aria-controls") === "lx-menu",
     );
+    check(name, back, "Échap ne referme pas le menu ou perd le focus");
   }
 
-  // 8. Contrôles de mise en page
-  r.layout = await page.evaluate(layoutChecks);
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  await sleep(300);
-  await page.screenshot({ path: `${dir}/full-page.png`, fullPage: true });
-  r.errors = errors;
-  await ctx.close();
+  // Une question s'ouvre, le système complet aussi.
+  await page.click(".lx-faq-item:nth-child(2) > summary");
+  await page.click(".lx-capot > summary");
+  await page.waitForTimeout(900);
+  const open = await page.evaluate(
+    () =>
+      document.querySelector(".lx-faq-item:nth-child(2)").open &&
+      document.querySelector(".lx-capot").open,
+  );
+  check(name, open, "une question ou le système complet ne s'ouvre pas");
+  await show(page, ".lx-capot");
+  await shot("systeme");
+  await walk(page);
+  await common(name, page);
 }
 
-// Pages intérieures, aux deux largeurs
-for (const vp of [VIEWPORTS[0], VIEWPORTS[2]]) {
-  const ctx = await browser.newContext({
-    viewport: { width: vp.width, height: vp.height },
-    deviceScaleFactor: vp.dsf,
-    isMobile: vp.mobile,
-    hasTouch: vp.mobile,
-  });
-  const page = await ctx.newPage();
-  const inner = (report[`inner-${vp.name}`] = {});
-  for (const path of INNER) {
-    const errors = [];
-    page.on("pageerror", (e) => errors.push(String(e)));
-    const res = await page.goto(BASE + path, { waitUntil: "networkidle" });
-    await sleep(1400);
-    inner[path] = {
-      status: res.status(),
-      title: await page.title(),
-      ...(await page.evaluate(layoutChecks)),
-      canonical: await page.evaluate(() => document.querySelector("link[rel=canonical]")?.href),
-      ogImage: await page.evaluate(
-        () => document.querySelector("meta[property='og:image']")?.content,
-      ),
-      jsonLd: await page.evaluate(
-        () => [...document.querySelectorAll("script[type='application/ld+json']")].length,
-      ),
-      errors,
-    };
-    await page.screenshot({ path: `${OUT}/${vp.name}/inner${path.replace(/\//g, "-")}.png` });
-    if (path === "/securite" && vp.name === "desktop") {
-      await page.evaluate(() =>
-        window.scrollTo({
-          top: document.querySelector("#dossier").getBoundingClientRect().top + scrollY - 70,
-          behavior: "instant",
-        }),
+const jobs = [
+  ...Object.entries(SCREENS).map(
+    ([name, options]) =>
+      () =>
+        visit(name, options, "/", (page) => home(name, page)),
+  ),
+  ...INNER.flatMap((path) =>
+    ["iphone", "bureau"].map((screen) => () => {
+      const where = `${screen} ${path}`;
+      return visit(where, SCREENS[screen], path, async (page) => {
+        await page.screenshot({ path: `${OUT}/${screen}${path.replaceAll("/", "-")}.png` });
+        await walk(page);
+        await common(where, page);
+      });
+    }),
+  ),
+  // Téléphones à l'horizontale, barre du navigateur comprise.
+  ...[
+    [734, 343],
+    [900, 375],
+    [1040, 480],
+  ].map(([width, height]) => () => {
+    const where = `horizontal ${width}×${height}`;
+    return visit(where, phone(width, height), "/", async (page) => {
+      for (let k = 0; k < 5; k++) {
+        const problem = await hour(page, k);
+        check(where, problem === "", `journée, étape ${k + 1} : ${problem}`);
+        if (k === 2) await page.screenshot({ path: `${OUT}/horizontal-${width}.png` });
+      }
+    });
+  }),
+  // D'une page à l'autre : on arrive en haut tout de suite, et le retour relance l'accueil.
+  () =>
+    visit("navigation", SCREENS.iphone, "/", async (page) => {
+      await page.waitForTimeout(1500);
+      await walk(page);
+      await page.click(".lx-footer a[href='/fiduciaires']");
+      await page.waitForSelector("#page-title");
+      await page.waitForTimeout(150);
+      const y = await page.evaluate(() => Math.round(window.scrollY));
+      check("navigation", y === 0, `la nouvelle page s'ouvre à ${y}px du haut`);
+      for (let visits = 0; visits < 3; visits++) {
+        await page.click(".lx-brand");
+        await page.waitForSelector("#journee");
+        await page.waitForTimeout(1200);
+        const problem = await hour(page, 3);
+        check("navigation", problem === "", `retour à l'accueil, journée : ${problem}`);
+        await page.goBack();
+        await page.waitForSelector("#page-title");
+      }
+    }),
+  () =>
+    visit("articles", SCREENS.iphone, "/ressources/ia-locale-entreprise-suisse", async (page) => {
+      const title = await page.textContent("h1");
+      await page.click("#suite a[href^='/ressources/']");
+      await page.waitForFunction((t) => document.querySelector("h1").textContent !== t, title);
+      await walk(page);
+      await common("articles", page);
+    }),
+  () =>
+    visit("tablette tournée", SCREENS.tablette, "/", async (page) => {
+      await page.click(".lx-menu-toggle");
+      await page.waitForTimeout(300);
+      await page.setViewportSize({ width: 1180, height: 820 });
+      await page.waitForTimeout(300);
+      const locked = await page.evaluate(() =>
+        document.documentElement.classList.contains("lx-menu-open"),
       );
-      await sleep(900);
-      await page.screenshot({ path: `${OUT}/${vp.name}/inner-securite-dossier.png` });
-    }
-  }
-  await ctx.close();
-}
+      check("tablette tournée", !locked, "la page reste bloquée, menu ouvert");
+    }),
+  () =>
+    visit("mouvement réduit", { ...SCREENS.iphone, reducedMotion: "reduce" }, "/", async (page) => {
+      await page.waitForTimeout(2500);
+      const moving = await page.evaluate(() => ({
+        glass: document.querySelectorAll(".is-vivant").length,
+        loops: document
+          .getAnimations()
+          .filter((a) => a.effect?.getTiming().iterations === Infinity && a.playState === "running")
+          .length,
+        hidden: [...document.querySelectorAll("main [data-rv]")].filter(
+          (e) => e.checkVisibility() && getComputedStyle(e).opacity === "0",
+        ).length,
+      }));
+      check("mouvement réduit", moving.glass === 0, `${moving.glass} objet(s) en mouvement`);
+      check("mouvement réduit", moving.loops === 0, `${moving.loops} animation(s) en boucle`);
+      check("mouvement réduit", moving.hidden === 0, `${moving.hidden} bloc(s) caché(s)`);
+    }),
+  () =>
+    visit("sans script", { ...SCREENS.iphone, javaScriptEnabled: false }, "/", async (page) => {
+      const texts = page.locator(".lx-jour-etape, main [data-rv], .lx-dev-carte, .lx-hero-ligne");
+      const count = await texts.count();
+      const hidden = await texts.evaluateAll(
+        (all) =>
+          all.filter((e) => e.checkVisibility() && getComputedStyle(e).opacity === "0").length,
+      );
+      check("sans script", count > 20, `${count} blocs trouvés seulement`);
+      check("sans script", hidden === 0, `${hidden} bloc(s) caché(s)`);
+      await page.screenshot({ path: `${OUT}/sans-script.png`, fullPage: true, scale: "css" });
+    }),
+  async () => {
+    const context = await browser.newContext();
+    const get = (path) => context.request.get(BASE + path, { maxRedirects: 0 });
+    await Promise.all([
+      ...Object.entries(REDIRECTS).map(async ([from, to]) => {
+        const response = await get(from);
+        const target = new URL(response.headers().location ?? "/?", BASE).pathname;
+        check(
+          from,
+          response.status() === 301 && target === to,
+          `${response.status()} vers ${target}`,
+        );
+      }),
+      ...FILES.map(async (path) => {
+        const response = await get(path);
+        check(path, response.status() === 200, `statut ${response.status()}`);
+      }),
+      get("/ressources/inconnu").then((r) => check("404", r.status() === 404, `${r.status()}`)),
+    ]);
+    await context.close();
+  },
+];
 
-// Mouvement réduit
-{
-  const ctx = await browser.newContext({
-    viewport: { width: 1440, height: 900 },
-    reducedMotion: "reduce",
-  });
-  const page = await ctx.newPage();
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  await sleep(800);
-  report.reducedMotion = await page.evaluate(() => ({
-    hiddenRv: [...document.querySelectorAll("[data-rv]")].filter(
-      (e) => getComputedStyle(e).opacity === "0",
-    ).length,
-    motionOff: document.documentElement.classList.contains("ia-motion-off"),
-    wordsHidden: [...document.querySelectorAll(".ia-w-in")].filter(
-      (e) => getComputedStyle(e).transform !== "none",
-    ).length,
-    meshAnim: getComputedStyle(document.querySelector(".ia-mesh-css")).animationName,
-  }));
-  await ctx.close();
-}
-
-// Redirections, 404, fichiers publics
-{
-  const ctx = await browser.newContext();
-  const req = ctx.request;
-  const check = async (path) => {
-    const res = await req.get(BASE + path, { maxRedirects: 0 });
-    return { status: res.status(), location: res.headers()["location"] ?? null };
-  };
-  report.redirects = {};
-  for (const p of [
-    "/fiduciaire",
-    "/mentia",
-    "/athlit",
-    "/blog",
-    "/blog/plateforme-automatisation-ou-code",
-    "/blog/pourquoi-chatgpt-cite-votre-concurrent",
-  ]) {
-    report.redirects[p] = await check(p);
-  }
-  report.notFound = (await req.get(BASE + "/ressources/inconnu")).status();
-  report.files = {};
-  for (const p of [
-    "/sitemap.xml",
-    "/robots.txt",
-    "/llms.txt",
-    "/dossier-securite-lx-studio.pdf",
-    "/og/accueil.jpg",
-    "/fonts/manrope-latin-wght-normal.woff2",
-  ]) {
-    const res = await req.get(BASE + p);
-    report.files[p] = {
-      status: res.status(),
-      type: res.headers()["content-type"],
-      robots: res.headers()["x-robots-tag"] ?? null,
-    };
-  }
-  await ctx.close();
-}
-
+const queue = [...jobs];
+await Promise.all(
+  Array.from({ length: PARALLEL }, async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) await job();
+  }),
+);
 await browser.close();
-writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 1));
-console.log(JSON.stringify(report, null, 1));
+
+console.log(notes.join("\n"));
+if (problems.length === 0) console.log(`${ENGINE} : tout passe. Captures dans ${OUT}.`);
+else console.log([...new Set(problems)].join("\n"));
+process.exit(problems.length ? 1 : 0);

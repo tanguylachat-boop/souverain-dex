@@ -15,5 +15,6 @@ export const Route = createFileRoute("/ressources/$slug")({
 
 function Article() {
   const r = Route.useLoaderData();
-  return <ResourcePage r={r} />;
+  // La clé remonte la page d'un article à l'autre : ses blocs apparaissent de nouveau.
+  return <ResourcePage key={r.slug} r={r} />;
 }

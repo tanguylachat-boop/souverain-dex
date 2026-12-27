@@ -1,9 +1,10 @@
+import { Marque } from "./ds";
 import { L, useContent } from "./lang";
 
 /**
- * Le pied de page, fond encre : le nom centré (le seul élément centré du
- * site), puis quatre colonnes (coordonnées, secteurs réglementés, sécurité
- * et analyses, informations légales) et la ligne de fin.
+ * Le pied de page : quatre colonnes (coordonnées, secteurs réglementés,
+ * sécurité et analyses, informations légales), la ligne de fin, puis le nom en
+ * très grand, coupé par le bas de la page.
  */
 export function Footer() {
   const { site, ui } = useContent();
@@ -11,9 +12,6 @@ export function Footer() {
   return (
     <footer className="lx-footer">
       <div className="lx-container">
-        <L to={ui.paths.home} className="lx-footer-logo" aria-label={ui.brandHome}>
-          {FOOTER.brand}
-        </L>
         <div className="lx-footer-cols">
           <div>
             <p className="lx-label" id="ft-contact">
@@ -22,7 +20,8 @@ export function Footer() {
             <address className="lx-footer-address" aria-labelledby="ft-contact">
               {SITE.name}
               <br />
-              {SITE.address.street}
+              {/* Le numéro reste avec le nom de la rue. */}
+              {SITE.address.street.replace(/ (\d+)$/, "\u00a0$1")}
               <br />
               {SITE.address.zip} {SITE.address.city}
               <br />
@@ -50,6 +49,9 @@ export function Footer() {
         </div>
         <p className="lx-footer-base">{FOOTER.baseline}</p>
       </div>
+      <L to={ui.paths.home} className="lx-footer-logo" aria-label={ui.brandHome}>
+        <Marque name={FOOTER.brand} />
+      </L>
     </footer>
   );
 }

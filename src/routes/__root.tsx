@@ -6,7 +6,7 @@ import {
   useRouterState,
 } from "@tanstack/react-router";
 
-import appCss from "../styles.css?url";
+import "../styles.css";
 import { WEBSITE, ORGANIZATION, FOUNDER, jsonLd } from "@/lib/seo";
 import { IaPage } from "@/components/ia/Shell";
 import { L, useContent } from "@/components/ia/lang";
@@ -57,19 +57,18 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#050a24" },
+      { name: "theme-color", content: "#050820" },
       // Valeurs par défaut (page 404, erreur) : chaque route les remplace.
       { title: CONTENT.fr.ui.UI.notFound.seoTitle },
       { name: "description", content: SEO.description },
     ],
     links: [
-      { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "apple-touch-icon", href: "/favicon.svg" },
-      // Les deux graisses des plus grands textes du premier écran : le titre
-      // (serif 400) et le sous-titre (Inter 400). Les autres suivent la feuille.
+      // Les deux polices du premier écran : le titre (Bricolage) et le
+      // sous-titre (Inter 400). Inter 500 suit la feuille.
       ...[
-        "/fonts/source-serif-4-latin-400-normal.woff2",
+        "/fonts/bricolage-grotesque-latin-85-wght-normal.woff2",
         "/fonts/inter-latin-400-normal.woff2",
       ].map((href) => ({
         rel: "preload",

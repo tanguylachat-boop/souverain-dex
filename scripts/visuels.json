@@ -37,6 +37,42 @@
       "name": "securite",
       "aspect_ratio": "3:2",
       "prompt": "Photograph of a compact server installed in a built-in solid oak cabinet in a contemporary Swiss office, the cabinet door open. A small dark-grey server unit and a network switch with neatly bundled navy network cables, one soft white status light. Beside the cabinet, a large window frames a calm view of the Swiss Alps in clear morning light, slightly out of focus. White walls, pale oak, precise joinery. The scene feels quiet, secure and discreet."
+    },
+    {
+      "name": "journee-soir",
+      "aspect_ratio": "9:16",
+      "scene": true,
+      "variants": 1,
+      "prompt": "Late evening in a contemporary Swiss kitchen. The man, seen from behind, sits alone at a long oak table covered with loose papers and ring binders, lit by the cold glow of a laptop and one small pendant lamp. The rest of the house is in deep blue darkness. Through a large black window, a few distant village lights. A plate of dinner, cold and untouched, is pushed to the side. A tired, lonely, silent mood."
+    },
+    {
+      "name": "journee-matin",
+      "aspect_ratio": "9:16",
+      "scene": true,
+      "variants": 1,
+      "prompt": "Sunrise seen from a wooden balcony above rolling green Jura hills with dark fir trees and mist in the valley. The man, seen from behind, leans on the railing with a steaming cup of coffee in one hand, shoulders relaxed. Peach, coral and rose sky, first rays of sun on his sleeve and on the steam. Calm, light, proud mood."
+    },
+    {
+      "name": "journee-signature",
+      "aspect_ratio": "9:16",
+      "scene": true,
+      "variants": 1,
+      "prompt": "Late morning, bright sun, in front of the entrance of a beautifully renovated Swiss farmhouse with fresh timber cladding. Close view of two people shaking hands firmly: one sleeve of a navy work overshirt, one sleeve of a light linen shirt. Only hands, forearms and torsos are in the frame, heads are cropped out. Behind them, softly out of focus, the open oak door and a sunlit garden. Confident, warm, decisive mood."
+    },
+    {
+      "name": "journee-retour",
+      "aspect_ratio": "9:16",
+      "scene": true,
+      "variants": 1,
+      "prompt": "Golden hour in late spring. The man, seen from behind, walks up a gravel path to a contemporary timber house on a green hillside, his jacket thrown over one shoulder. A small child runs down the path toward him with open arms, backlit, the face lost in the glow of the sun. Long shadows, low sun flaring through fir trees, warm light in the open doorway. Joyful, tender mood."
+    },
+    {
+      "name": "journee-samedi",
+      "aspect_ratio": "9:16",
+      "scene": true,
+      "variants": 1,
+      "prompt": "Saturday morning on an open Jura ridge: short green pasture, a dry-stone wall, large fir trees, a deep clear sky and layers of blue hills to the horizon. The man and a child, both seen from behind with small backpacks, walk side by side along a narrow trail, far enough to feel small in the landscape. Fresh, free, weightless mood."
     }
-  ]
+  ],
+  "sceneSuffix": "Cinematic editorial photograph, full-frame camera, 35mm lens, natural light, lifelike skin and fabric, rich but realistic colour, fine detail, no filter look. The man: mid-forties, short dark brown hair with a little grey, navy work overshirt, sand-coloured trousers. His face is turned away from the camera and not visible. Contemporary Swiss Jura. No lettering, no logos, no signage, no readable screen, no flags. Vertical frame; the lower third is calm and darker, with nothing important in it."
 }

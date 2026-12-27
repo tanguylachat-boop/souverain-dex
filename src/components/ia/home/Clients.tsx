@@ -2,11 +2,11 @@ import { CLIENTS } from "@/content/home";
 
 type Client = (typeof CLIENTS.items)[number];
 
-/** Le logo du client, ou son nom en capitales quand il n'a pas fourni de logo. */
+/** Le logo du client, ou son nom quand il n'a pas fourni de logo. */
 function ClientMark({ client }: { client: Client }) {
   return "logo" in client ? (
     <img
-      className="lx-client-logo"
+      className={`lx-client-logo${"color" in client.logo ? " is-color" : ""}`}
       src={`/logos/clients/${client.logo.file}`}
       alt={client.name}
       width={client.logo.width}
@@ -20,19 +20,15 @@ function ClientMark({ client }: { client: Client }) {
 }
 
 /**
- * Le bandeau des clients, sous le premier écran. Les logos défilent en
+ * Le bandeau des clients, au bas du premier écran. Les logos défilent en
  * boucle : la liste est doublée et la copie est masquée aux lecteurs d'écran.
  * Le survol met en pause ; avec le mouvement réduit, la liste est posée, sans
  * défilement.
  */
 export function Clients() {
   return (
-    <section className="lx-clients" aria-labelledby="clients-titre">
-      <div className="lx-container">
-        <h2 id="clients-titre" className="lx-label lx-clients-label">
-          {CLIENTS.label}
-        </h2>
-      </div>
+    <div className="lx-clients">
+      <h2 className="lx-label lx-clients-label">{CLIENTS.label}</h2>
       <div className="lx-marquee">
         <ul className="lx-marquee-track">
           {CLIENTS.items.map((client) => (
@@ -47,6 +43,6 @@ export function Clients() {
           ))}
         </ul>
       </div>
-    </section>
+    </div>
   );
 }

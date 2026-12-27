@@ -6,9 +6,9 @@
  *   npm run og
  *
  * Sortie : public/og/<nom>.jpg pour le français, public/og/en/<nom>.jpg pour
- * l'anglais. Même système que le site (brief de refonte 2027) : fond encre,
- * titre en Source Serif 4 couleur papier, « LX Studio » en bas à gauche, ni
- * dégradé ni ombre. Le nom est celui que `ogImage()` attend (lib/seo.ts) :
+ * l'anglais. Même système que le site (version « Aube ») : la nuit et l'aube,
+ * le X de verre, titre en Bricolage Grotesque, « LX Studio » en bas à gauche.
+ * Le nom est celui que `ogImage()` attend (lib/seo.ts) :
  * accueil, fiduciaires, administrations, pme, securite, ressources, puis le
  * slug de chaque article ; en anglais home, fiduciaries, public-administrations,
  * smes, security, resources, puis les slugs anglais.
@@ -39,7 +39,16 @@ for (const lang of ["fr", "en"] as const) {
   // garde son contenu jusqu'à sa traduction (phase 3).
   cards.push(
     lang === "fr"
-      ? { name: "accueil", lang, title: HERO.title }
+      ? {
+          name: "accueil",
+          lang,
+          title: HERO.title
+            .flat()
+            .map((part) => part.text)
+            .join(" ")
+            .replace(/\s+/g, " ")
+            .replace(/ \./g, "."),
+        }
       : { name: `${dir}home`, lang, kicker: c.home.HERO.eyebrow, title: c.home.HERO.title },
   );
   cards.push(
@@ -75,22 +84,34 @@ for (const lang of ["fr", "en"] as const) {
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 function html(card: Card) {
-  const size = card.title.length > 100 ? 52 : card.title.length > 72 ? 60 : 72;
+  const size = card.title.length > 100 ? 58 : card.title.length > 72 ? 68 : 82;
   const kicker = card.kicker ? `<p class="k">${esc(card.kicker)}</p>` : "";
+  // Sur l'accueil, « 10 » éclate et « 50 » s'éteint, comme sur la page.
+  const title =
+    card.name === "accueil"
+      ? HERO.title
+          .map((line) =>
+            line
+              .map((p) => (p.tone ? `<b class="${p.tone}">${esc(p.text)}</b>` : esc(p.text)))
+              .join(""),
+          )
+          .join("<br>")
+      : esc(card.title);
   return `<!doctype html><html lang="${HTML_LANG[card.lang]}"><head><meta charset="utf-8"><style>
-@font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-400-normal.woff2") format("woff2");font-weight:400}
-@font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-600-normal.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Bricolage Grotesque";src:url("../fonts/bricolage-grotesque-latin-85-wght-normal.woff2") format("woff2");font-weight:500 800}
 @font-face{font-family:"Inter";src:url("../fonts/inter-latin-500-normal.woff2") format("woff2");font-weight:500}
 *{margin:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{background:#050a24;color:#f6f4ef;font-family:"Inter",sans-serif}
-.in{position:absolute;inset:0;padding:72px 80px 64px;display:flex;flex-direction:column;justify-content:space-between}
-.k{font-size:17px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px}
-h1{font-family:"Source Serif 4",serif;font-weight:400;font-size:${size}px;line-height:1.05;letter-spacing:-.02em;max-width:23ch;text-wrap:balance}
-.brand{font-family:"Source Serif 4",serif;font-weight:600;font-size:30px;line-height:1}
-</style></head><body><div class="in">
-<div>${kicker}<h1>${esc(card.title)}</h1></div>
-<p class="brand">LX Studio</p>
+body{color:#fff;font-family:"Inter",sans-serif;background:radial-gradient(62% 76% at 4% -20%,#ffe0cb 0,rgb(255 128 82 / .9) 34%,transparent 100%),radial-gradient(112% 118% at 46% -42%,#f0402a 0,#c01c3f 36%,#6a1663 58%,rgb(42 23 120 / .7) 76%,transparent 100%),#050820}
+.x{position:absolute;right:-26px;top:92px;width:400px}
+.in{position:absolute;inset:0;padding:64px 72px 56px;display:flex;flex-direction:column;justify-content:space-between}
+.k{width:fit-content;font-size:20px;font-weight:500;line-height:1.2;padding:9px 20px;border:2px solid #fff;border-radius:99px;margin-bottom:26px}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:${card.name === "accueil" ? 124 : size}px;line-height:${card.name === "accueil" ? 0.93 : 0.98};letter-spacing:-.03em;max-width:${card.name === "accueil" ? 1000 : 860}px;text-wrap:balance}
+h1 b{font-weight:800}.vif{color:#ff5a36}.eteint{opacity:.42}
+.brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.03em}.brand i{font-style:normal;color:#ff5a36}
+</style></head><body><img class="x" src="../visuels/objets/verre-x.webp" alt=""><div class="in">
+<div>${kicker}<h1>${title}</h1></div>
+<p class="brand">L<i>X</i> Studio</p>
 </div></body></html>`;
 }
 
@@ -103,7 +124,10 @@ const tmp = resolve(out, "_render.html");
 for (const card of cards) {
   writeFileSync(tmp, html(card));
   await page.goto(`file://${tmp}`);
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((image) => image.decode()));
+  });
   await page.screenshot({ path: resolve(out, `${card.name}.jpg`), type: "jpeg", quality: 84 });
   console.log("og:", card.name);
 }

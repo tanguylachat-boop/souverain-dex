@@ -1,6 +1,6 @@
 /*
  * Les formulaires : diagnostic et dossier sécurité. Bordure grise (contraste
- * 6:1 sur blanc) plutôt que le filet, trop pâle pour délimiter un champ.
+ * 3:1 sur blanc) plutôt que le filet, trop pâle pour délimiter un champ.
  * Une erreur se lit dans son texte et dans la bordure épaissie, sans autre
  * couleur que l'encre.
  */
@@ -29,7 +29,7 @@
   width: 100%;
   min-height: var(--bouton-hauteur);
   padding: 12px 14px;
-  border: 1px solid var(--gris);
+  border: 1.5px solid #8a90ab;
   border-radius: var(--rayon);
   background: var(--blanc);
   color: var(--encre);

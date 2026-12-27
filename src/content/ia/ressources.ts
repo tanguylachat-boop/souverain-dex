@@ -138,7 +138,7 @@ export const RESOURCES: ReadonlyArray<Resource> = [
       { kind: "h2", text: "Ce que je fais chez mes clients" },
       {
         kind: "p",
-        text: "J'installe une machine dans les locaux, je branche le système sur les outils existants, et je livre une tâche qui tourne seule, avec un rapport mensuel des heures gagnées. La page dédiée aux fiduciaires décrit le cas le plus courant, et le formulaire de diagnostic est le bon point de départ si vous avez une tâche en tête.",
+        text: "J'installe une machine dans les locaux, je branche le système sur les outils existants, et je livre une tâche qui tourne seule, avec un rapport mensuel des heures gagnées. La page dédiée aux fiduciaires décrit le cas le plus courant, et un diagnostic gratuit de 30 minutes est le bon point de départ si vous avez une tâche en tête.",
       },
     ],
     sources: [
@@ -254,7 +254,7 @@ export const RESOURCES: ReadonlyArray<Resource> = [
       },
       {
         kind: "p",
-        text: "C'est le principe de ce que j'installe chez mes clients : une tâche précise, traitée sur une machine chez eux, sans qu'un document ne sorte. La page sécurité décrit les mesures en détail, et le formulaire de diagnostic est le bon point de départ si vous avez un usage en tête.",
+        text: "C'est le principe de ce que j'installe chez mes clients : une tâche précise, traitée sur une machine chez eux, sans qu'un document ne sorte. La page sécurité décrit les mesures en détail, et un diagnostic gratuit de 30 minutes est le bon point de départ si vous avez un usage en tête.",
       },
     ],
     sources: [
@@ -470,7 +470,7 @@ export const RESOURCES: ReadonlyArray<Resource> = [
       { kind: "h2", text: "Par où commencer" },
       {
         kind: "p",
-        text: "Par un diagnostic de 30 minutes : on identifie les mandats et les types de pièces qui coûtent le plus d'heures, puis on mesure. La page dédiée aux fiduciaires décrit l'offre, et le formulaire de diagnostic est le point de départ.",
+        text: "Par un diagnostic de 30 minutes : on identifie les mandats et les types de pièces qui coûtent le plus d'heures, puis on mesure. La page dédiée aux fiduciaires décrit l'offre, et le diagnostic se réserve au bas de cette page.",
       },
     ],
     sources: [

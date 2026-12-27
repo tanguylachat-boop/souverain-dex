@@ -6,7 +6,6 @@ import { PageHero } from "./PageHero";
 import { Problem, Rows, Difference } from "./sections";
 import { CtaPanel, DossierCard, DossierButton } from "./forms";
 import { Faq } from "./Faq";
-import { numbering } from "./ds";
 import { useContent } from "./lang";
 import { pageMeta, jsonLd, webPage, faqSchema, breadcrumbs, ogImage, SITE_URL } from "@/lib/seo";
 
@@ -65,7 +64,6 @@ export function metierHead(metier: Metier) {
 export function MetierPage({ metier }: { metier: Metier }) {
   const { home, site } = useContent();
   const { HERO, DIFFERENCE, METHOD, FAQ } = home;
-  const n = numbering();
   return (
     <IaPage>
       <PageHero eyebrow={metier.hero.eyebrow} title={metier.hero.title} sub={metier.hero.sub}>
@@ -76,14 +74,12 @@ export function MetierPage({ metier }: { metier: Metier }) {
       </PageHero>
       <Rows
         id="taches"
-        num={n()}
         eyebrow={metier.tasks.eyebrow}
         title={metier.tasks.title}
         items={metier.tasks.items}
       />
-      <Problem num={n()} title={metier.problem.title} blocks={metier.problem.blocks} />
+      <Problem title={metier.problem.title} blocks={metier.problem.blocks} />
       <Difference
-        num={n()}
         eyebrow={DIFFERENCE.eyebrow}
         title={metier.difference.title}
         columns={DIFFERENCE.columns}
@@ -92,7 +88,6 @@ export function MetierPage({ metier }: { metier: Metier }) {
       {metier.legal ? (
         <Rows
           id="cadre-legal"
-          num={n()}
           eyebrow={metier.legal.eyebrow}
           title={metier.legal.title}
           items={metier.legal.items}
@@ -101,21 +96,19 @@ export function MetierPage({ metier }: { metier: Metier }) {
       ) : null}
       <Rows
         id="methode"
-        num={n()}
         eyebrow={METHOD.eyebrow}
         title={metier.method.title}
         items={metier.method.steps}
         note={METHOD.guarantee}
       />
-      {metier.dossier ? <DossierCard num={n()} /> : null}
+      {metier.dossier ? <DossierCard /> : null}
       <Faq
-        num={n()}
         eyebrow={FAQ.eyebrow}
         title={FAQ.title}
         entries={metier.faq}
         dossierOnPage={metier.dossier}
       />
-      <CtaPanel num={n()} title={metier.form.title} text={metier.form.text} />
+      <CtaPanel title={metier.form.title} text={metier.form.text} />
     </IaPage>
   );
 }

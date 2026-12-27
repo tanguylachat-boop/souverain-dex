@@ -3,10 +3,9 @@ import { content } from "@/content/ia/bundle";
 import type { Resource, ResourceBlock } from "@/content/ia/ressources";
 import { IaPage } from "./Shell";
 import { PageHero } from "./PageHero";
-import { Demo, Problem, Rows, Difference, Sectors, Posts } from "./sections";
+import { Demo, FactsBand, Problem, Rows, Difference, Sectors, Posts } from "./sections";
 import { CtaPanel, DossierCard, DossierButton } from "./forms";
 import { Faq } from "./Faq";
-import { FactsBand, numbering } from "./ds";
 import { T } from "./text";
 import { L, fmtDate, useContent } from "./lang";
 import {
@@ -96,7 +95,6 @@ export function HomePage() {
   const teaser: Resource[] = ARTICLES_TEASER.slugs
     .map((slug) => ressources.resourceBySlug(slug))
     .filter((r): r is Resource => !!r);
-  const n = numbering();
   return (
     <IaPage>
       <PageHero eyebrow={HERO.eyebrow} title={HERO.title} sub={HERO.sub}>
@@ -108,10 +106,9 @@ export function HomePage() {
         </a>
       </PageHero>
       <FactsBand items={site.TRUST} />
-      <Demo num={n()} />
-      <Problem num={n()} />
+      <Demo />
+      <Problem />
       <Difference
-        num={n()}
         eyebrow={DIFFERENCE.eyebrow}
         title={DIFFERENCE.title}
         columns={DIFFERENCE.columns}
@@ -119,22 +116,20 @@ export function HomePage() {
       />
       <Rows
         id="methode"
-        num={n()}
         eyebrow={METHOD.eyebrow}
         title={METHOD.title}
         items={METHOD.steps}
         note={METHOD.guarantee}
       />
-      <Sectors num={n()} />
+      <Sectors />
       <Posts
-        num={n()}
         eyebrow={ARTICLES_TEASER.eyebrow}
         title={ARTICLES_TEASER.title}
         items={teaser}
         cta={ARTICLES_TEASER.cta}
       />
-      <CtaPanel num={n()} />
-      <Faq num={n()} eyebrow={FAQ.eyebrow} title={FAQ.title} entries={FAQ.entries} />
+      <CtaPanel />
+      <Faq eyebrow={FAQ.eyebrow} title={FAQ.title} entries={FAQ.entries} />
     </IaPage>
   );
 }
@@ -176,7 +171,7 @@ export function SecuritePage() {
 
       <section className="lx-section" aria-labelledby="mesures-titre">
         <div className="lx-container">
-          <h2 id="mesures-titre" className="lx-label lx-sec-label" data-num="01">
+          <h2 id="mesures-titre" className="lx-label lx-pastille">
             {ui.securite.measuresTitle}
           </h2>
           <nav aria-label={ui.securite.tocLabel}>
@@ -234,8 +229,8 @@ export function SecuritePage() {
         </div>
       </section>
 
-      <DossierCard num="02" />
-      <CtaPanel num="03" title={ui.securite.ctaTitle} text={ui.securite.ctaText} />
+      <DossierCard />
+      <CtaPanel title={ui.securite.ctaTitle} text={ui.securite.ctaText} />
     </IaPage>
   );
 }
@@ -291,12 +286,11 @@ export function ResourcesPage() {
       <PageHero eyebrow={ui.resources.eyebrow} title={ui.resources.title} sub={ui.resources.sub} />
       <Posts
         id="articles"
-        num="01"
         eyebrow={ui.resources.listEyebrow}
         title={ui.resources.listTitle}
         items={ressources.ALL_RESOURCES}
       />
-      <CtaPanel num="02" />
+      <CtaPanel />
     </IaPage>
   );
 }
@@ -460,14 +454,8 @@ export function ResourcePage({ r }: { r: Resource }) {
           </article>
         </div>
       </section>
-      <Posts
-        id="suite"
-        num="01"
-        eyebrow={ui.readNext.eyebrow}
-        title={ui.readNext.title}
-        items={others}
-      />
-      <CtaPanel num="02" />
+      <Posts id="suite" eyebrow={ui.readNext.eyebrow} title={ui.readNext.title} items={others} />
+      <CtaPanel />
     </IaPage>
   );
 }

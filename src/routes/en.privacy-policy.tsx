@@ -42,7 +42,7 @@ function PrivacyPolicy() {
             <h1>Privacy policy</h1>
             <p className="lx-meta">
               Designed to comply with the Swiss Federal Act on Data Protection (FADP, revised in
-              2023). Last updated: 05.11.2026
+              2023). Last updated: 27.12.2026
             </p>
 
             <h2>1. Data controller</h2>
@@ -68,6 +68,13 @@ function PrivacyPolicy() {
                 <strong>Security dossier:</strong> name, company, email, originating page.
               </li>
             </ul>
+            <p>
+              <strong>Online booking:</strong> the booking buttons open cal.com, a service of
+              Cal.com, Inc. (San Francisco, United States). What you enter there (name, email, time
+              slot, any message) is processed in the United States on our behalf, to arrange the
+              meeting. If you would rather not use it, call or write: we will arrange the meeting
+              directly.
+            </p>
             <p>
               Site traffic is measured without cookies and without any personal identifier
               (Plausible Analytics, data aggregated per page). No advertising pixel, no cross-site

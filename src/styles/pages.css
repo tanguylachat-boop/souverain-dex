@@ -1,8 +1,146 @@
 /*
  * Les pages intérieures (secteurs, sécurité, analyses, articles, pages
- * légales, accueil anglais) dans le système de l'accueil. Les lignes
- * numérotées, les lignes à deux colonnes et la FAQ viennent de home.css.
+ * légales, accueil anglais) dans le système de l'accueil.
  */
+
+/* --------------------------------------------------------------------------
+ * Lignes numérotées : le numéro est dessiné par la feuille de style.
+ * ------------------------------------------------------------------------ */
+.lx-lines {
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-lines > li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 0 16px;
+  padding-block: 24px;
+  border-top: 1px solid var(--filet);
+  font-family: var(--titre);
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.lx-lines > li::before {
+  content: attr(data-num);
+  content: attr(data-num) / "";
+  padding-top: 0.35em;
+  font-family: var(--sans);
+  font-size: var(--t-etiquette);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--signal);
+}
+@media (min-width: 1024px) {
+  .lx-lines {
+    margin-top: 64px;
+  }
+  .lx-lines > li {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gouttiere);
+    padding-block: 32px;
+  }
+  .lx-lines > li::before {
+    grid-column: 1 / span 1;
+  }
+  .lx-lines > li > span {
+    grid-column: 2 / span 9;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Lignes à deux colonnes : un titre H3 à gauche sur 4
+ * colonnes, le texte à droite sur 8, des filets entre les lignes.
+ * ------------------------------------------------------------------------ */
+.lx-rows {
+  margin-top: 48px;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: 8px;
+  padding-block: 24px;
+  border-top: 1px solid var(--filet);
+}
+.lx-row > * {
+  grid-column: 1 / -1;
+}
+@media (min-width: 768px) {
+  .lx-row > :first-child {
+    grid-column: 1 / span 4;
+  }
+  .lx-row > :last-child {
+    grid-column: 5 / span 8;
+  }
+}
+@media (min-width: 1024px) {
+  .lx-rows {
+    margin-top: 64px;
+  }
+  .lx-row {
+    padding-block: 32px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Questions fréquentes, accueil compris (<details> natifs)
+ * ------------------------------------------------------------------------ */
+.lx-faq {
+  margin-top: 32px;
+  border-bottom: 1px solid var(--filet);
+}
+.lx-faq-item {
+  border-top: 1px solid var(--filet);
+}
+.lx-faq-item > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 24px;
+  padding-block: 20px;
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: var(--t-h3);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.lx-faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.lx-faq-item > summary::after {
+  content: "+";
+  content: "+" / "";
+  font-family: var(--sans);
+  font-size: 28px;
+  line-height: 1;
+}
+.lx-faq-item[open] > summary::after {
+  content: "−";
+  content: "−" / "";
+}
+.lx-faq-item > summary:hover > span {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--signal);
+  text-underline-offset: 0.2em;
+}
+.lx-faq-item > p {
+  margin: 0;
+  padding-bottom: 24px;
+}
+@media (min-width: 1024px) {
+  .lx-faq {
+    max-width: calc((var(--largeur) - 11 * var(--gouttiere)) / 12 * 9 + 8 * var(--gouttiere));
+    margin-top: 40px;
+  }
+}
 
 /* --------------------------------------------------------------------------
  * Premier écran des pages intérieures
@@ -12,7 +150,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 20px 28px;
-  margin-top: 32px;
+  margin-top: 30px;
 }
 .lx-meta {
   margin: 0;
@@ -25,9 +163,6 @@
   flex-wrap: wrap;
   gap: 4px 20px;
   margin-top: 24px;
-}
-.lx-article-meta strong {
-  color: var(--encre);
 }
 
 /* En-tête de section avec un lien à droite (liste d'articles). */
@@ -53,7 +188,6 @@
   font-size: var(--t-etiquette);
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.08em;
   color: var(--signal);
 }
 .lx-row-meta {
@@ -80,8 +214,8 @@
 .lx-compare-label {
   font-family: var(--serif);
   font-size: var(--t-h3);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.15;
 }
 .lx-compare-cell[data-col]::before {
   content: attr(data-col);
@@ -89,8 +223,6 @@
   font-size: var(--t-etiquette);
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--gris);
 }
 .lx-compare-cell.is-lx {
@@ -236,6 +368,15 @@
   display: block;
   margin-bottom: 4px;
 }
+/* Sans formulaire : la réservation en grand, puis le téléphone et l'e-mail. */
+.lx-cta-direct {
+  margin-top: 34px;
+}
+.lx-cta-direct .lx-cta-side {
+  grid-template-columns: repeat(auto-fit, minmax(220px, max-content));
+  gap: 20px 56px;
+  margin-top: 36px;
+}
 @media (min-width: 1024px) {
   .lx-cta-form {
     grid-column: 1 / span 8;
@@ -324,8 +465,7 @@
  * Articles et pages légales : la prose
  * ------------------------------------------------------------------------ */
 .lx-article-wrap {
-  border-top: 0;
-  padding-top: 0;
+  padding-top: 56px;
 }
 .lx-article {
   max-width: var(--mesure);
@@ -337,24 +477,24 @@
   margin: 0;
   font-family: var(--serif);
   font-size: var(--t-h1);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 .lx-article h2 {
   margin: 56px 0 0;
   font-family: var(--serif);
-  font-size: clamp(26px, 2.6vw, 32px);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 .lx-article h3 {
   margin: 36px 0 0;
   font-family: var(--serif);
   font-size: var(--t-h3);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.15;
 }
 .lx-article p,
 .lx-article ul,
@@ -378,16 +518,15 @@
   margin-bottom: 12px;
 }
 .lx-lead {
-  font-family: var(--serif);
-  font-size: var(--t-h3);
-  line-height: 1.4;
+  font-size: 21px;
+  line-height: 1.5;
 }
 .lx-article blockquote {
   padding-left: 24px;
-  border-left: 2px solid var(--encre);
-  font-family: var(--serif);
-  font-size: var(--t-h3);
-  line-height: 1.4;
+  border-left: 4px solid var(--rouge);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.45;
 }
 .lx-article blockquote p {
   margin: 0;
@@ -395,9 +534,8 @@
 .lx-resume,
 .lx-example {
   padding: 24px;
-  background: var(--blanc);
-  border: 1px solid var(--filet);
-  border-radius: var(--rayon);
+  background: var(--brume);
+  border-radius: 22px;
 }
 .lx-resume ul {
   margin: 12px 0 0;
@@ -428,8 +566,7 @@
   font-family: var(--sans);
   font-size: var(--t-etiquette);
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--gris);
 }
 .lx-sources ol {
@@ -445,11 +582,23 @@
 
 /* Pages légales : la prose seule, sous l'en-tête fixe. */
 .lx-legal {
-  padding-block: 56px var(--espace-section);
+  position: relative;
+  padding-block: calc(var(--entete) + 48px) var(--espace-section);
+}
+/* Pas d'aube sur ces pages : une bande de nuit sous l'en-tête, qui est blanc. */
+body:has(.lx-legal) {
+  background: var(--nuit);
+}
+.lx-legal::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--entete);
+  background: var(--nuit);
 }
 @media (min-width: 1024px) {
   .lx-legal {
-    padding-top: 96px;
+    padding-top: calc(var(--entete) + 88px);
   }
 }
 
@@ -458,4 +607,29 @@
   background: var(--blanc);
   color: inherit;
   outline: 1px solid var(--gris);
+}
+
+/* Les faits sous le premier écran (accueil anglais), en pastilles cochées. */
+.lx-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 28px 0 0;
+  list-style: none;
+}
+.lx-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px 0 12px;
+  border-radius: var(--rayon-pilule);
+  background: var(--brume);
+  font-size: 15px;
+  font-weight: 500;
+}
+.lx-facts svg {
+  flex: none;
+  color: var(--rouge-texte);
 }

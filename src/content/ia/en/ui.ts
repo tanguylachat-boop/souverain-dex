@@ -56,7 +56,7 @@ export const UI: UiContent["UI"] = {
       `Security dossier version ${version} dated ${date}. Each new version is dated and numbered.`,
     ctaTitle: "Does your IT manager have a question this page does not cover?",
     ctaText:
-      "Ask it here or call me. I answer point by point, in writing if you wish, so that the answer can be attached to the dossier.",
+      "Book a call, write to me or phone me. I answer point by point, in writing if you wish, so that the answer can be attached to the dossier.",
   },
   resources: {
     eyebrow: "Resources",
