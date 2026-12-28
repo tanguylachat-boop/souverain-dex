@@ -1333,19 +1333,10 @@ html.js .lx-scene:not(.in) .lx-flux li {
 }
 
 /* --------------------------------------------------------------------------
- * Bloc 8 : le fondateur, détouré devant son aube
+ * Bloc 8 : le fondateur, devant le même lever de soleil que 07:12
  * ------------------------------------------------------------------------ */
-.lx-fond.has-photo {
-  padding-bottom: 0;
-}
-.lx-fond .lx-ciel img:nth-child(1) {
-  bottom: -230px;
-  left: 50%;
-  width: 720px;
-  height: 720px;
-  margin-left: -400px;
-  scale: 1 0.889;
-  animation: lx-derive-a 15s ease-in-out infinite alternate;
+.lx-fond {
+  --lever: #ffc09a 0, #ff6a43 20%, #cf2140 42%, #6a1663 66%;
 }
 .lx-fond-texte .lx-btn {
   margin-top: 26px;
@@ -1355,36 +1346,58 @@ html.js .lx-scene:not(.in) .lx-flux li {
   font-size: 15px;
   color: var(--gris-nuit);
 }
-/* Le bras gauche sort du cadre de la photo : elle touche le bord de l'écran. */
-.lx-fond-photo {
-  width: min(112%, 520px);
-  max-width: none;
-  margin-top: 8px;
+/* Téléphone : l'écran sert de cadre. Le buste touche le bas du bloc et les
+   épaules sortent des deux côtés, là où la photo les coupe. */
+.lx-fond.has-photo {
+  padding-bottom: 0;
 }
-@media (min-width: 900px) {
+.lx-fond.has-photo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: 560px;
+  background: radial-gradient(150% 82% at 50% 92%, var(--lever), rgb(5 8 32 / 0) 100%);
+}
+.lx-fond-photo {
+  display: block;
+  width: calc(100% + 80px);
+  max-width: none;
+  margin: 22px 0 0 -40px;
+}
+/* Dès 480 px : un portrait encadré, qui coupe les épaules à sa place. */
+@media (min-width: 480px) {
   .lx-fond.has-photo {
-    display: grid;
-    align-items: center;
-    min-height: 720px;
-    padding-block: 96px;
+    padding-bottom: var(--espace-section);
   }
-  .lx-fond.has-photo .lx-fond-texte {
-    margin-left: 54%;
+  .lx-fond.has-photo::before {
+    content: none;
   }
   .lx-fond-photo {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: min(50vw, 800px);
-    margin: 0;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    aspect-ratio: 13 / 15;
+    margin: 44px 0 0;
+    border-radius: var(--rayon-carte);
+    background: radial-gradient(150% 84% at 50% 92%, var(--lever), #0f1140 100%);
+    box-shadow:
+      0 0 0 1px var(--filet-nuit),
+      0 0 160px 24px rgb(142 21 80 / 0.5);
+    object-fit: cover;
+    object-position: 50% 100%;
   }
-  .lx-fond .lx-ciel img:nth-child(1) {
-    bottom: -340px;
-    left: -140px;
-    width: 1100px;
-    height: 1100px;
-    margin-left: 0;
-    scale: 1 0.855;
+}
+@media (min-width: 700px) {
+  .lx-fond.has-photo .lx-fond-cadre {
+    display: grid;
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    align-items: center;
+  }
+  .lx-fond-photo {
+    order: -1;
+    width: calc(100% - 48px);
+    margin-top: 0;
   }
 }
 

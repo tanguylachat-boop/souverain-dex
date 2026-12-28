@@ -25,7 +25,7 @@ export const home: {
   // true affiche le prix de l'audit (tableau du bloc 8, question « Combien ça coûte ? »).
   // Non validé par Tanguy pour la mise en ligne du 02.12.2026 (annexe B, point 5).
   prixAuditPublic: false,
-  photoFondateur: true, // public/visuels/fondateur-detoure.webp, la photo du site personnel de Tanguy, détourée
+  photoFondateur: true, // public/visuels/fondateur-portrait.webp, le portrait choisi par Tanguy le 28.12.2026, fond gris retiré
 };
 
 /**
@@ -444,8 +444,8 @@ export const FONDATEUR = {
   text: "Tanguy Lachat, fondateur de LX Studio, à Bassecourt dans le Jura. Il conduit chaque audit et reste votre interlocuteur après la mise en service.",
   call: "Appeler Tanguy",
   visual: {
-    file: "fondateur-detoure.webp",
-    alt: "Tanguy Lachat, fondateur de LX Studio, en chemise blanche.",
+    file: "fondateur-portrait.webp",
+    alt: "Tanguy Lachat, fondateur de LX Studio, en veste bleu nuit et chemise blanche.",
   },
 } as const;
 
