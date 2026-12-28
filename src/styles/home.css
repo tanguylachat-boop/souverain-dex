@@ -1196,9 +1196,6 @@ html.js .lx-scene:not(.in) .lx-flux li {
 .lx-faq-item[open]::details-content {
   block-size: auto;
 }
-.lx-methode .lx-table {
-  color: var(--blanc);
-}
 .lx-capot {
   margin-top: 28px;
 }
@@ -1251,26 +1248,6 @@ html.js .lx-scene:not(.in) .lx-flux li {
   .lx-faq-item::details-content {
     transition: none;
   }
-}
-
-/* Le prix de l'audit, seulement si `home.prixAuditPublic` vaut true. */
-.lx-table {
-  width: 100%;
-  max-width: var(--mesure);
-  margin-top: 48px;
-  border-collapse: collapse;
-  text-align: left;
-}
-.lx-table th,
-.lx-table td {
-  padding: 16px 24px 16px 0;
-  border-bottom: 1px solid var(--filet-nuit);
-  vertical-align: top;
-  font-weight: 400;
-}
-.lx-table td {
-  font-weight: 500;
-  white-space: nowrap;
 }
 
 /* --------------------------------------------------------------------------

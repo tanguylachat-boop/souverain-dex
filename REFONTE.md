@@ -40,12 +40,11 @@ Sur téléphone, une barre fixe (appeler, réserver) apparaît après la journé
 
 **Valeurs variables**
 
-| Variable                              | Valeur  | Effet                                                       |
-| ------------------------------------- | ------- | ----------------------------------------------------------- |
-| `capaciteMensuelle`, `prochainePlace` | `null`  | Phrases de capacité masquées                                |
-| `garantieActive`                      | `true`  | Bloc 4, ligne du premier écran et question FAQ affichés     |
-| `prixAuditPublic`                     | `false` | Prix de l'audit masqués partout (non validés le 02.12.2026) |
-| `photoFondateur`                      | `true`  | Photo du bloc 8                                             |
+| Variable                              | Valeur | Effet                                                   |
+| ------------------------------------- | ------ | ------------------------------------------------------- |
+| `capaciteMensuelle`, `prochainePlace` | `null` | Phrases de capacité masquées                            |
+| `garantieActive`                      | `true` | Bloc 4, ligne du premier écran et question FAQ affichés |
+| `photoFondateur`                      | `true` | Photo du bloc 8                                         |
 
 **Le formulaire de diagnostic** n'est plus sur l'accueil. Sur les pages intérieures, il ne s'affiche que si `RESEND_API_KEY` et `MAIL_FROM` existent au moment du build ; sinon la réservation, le téléphone et l'e-mail le remplacent, pour que personne ne remplisse sept champs avant de voir une erreur. Le remettre : ajouter la clé dans Vercel, redéployer.
 

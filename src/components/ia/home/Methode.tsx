@@ -1,5 +1,5 @@
 import { ChevronDown, ClipboardCheck, Plug, Search, TrendingUp } from "lucide-react";
-import { METHODE, SERVICES, home } from "@/content/home";
+import { METHODE, SERVICES } from "@/content/home";
 import { Ciel } from "../Ciel";
 import { Mots, T } from "../text";
 import { Architecture } from "./Architecture";
@@ -9,11 +9,9 @@ const ICONS = [Search, ClipboardCheck, Plug, TrendingUp] as const;
 
 /**
  * Bloc 6. Quatre étapes qui s'ouvrent (une seule à la fois, par le `name` des
- * <details>), puis l'architecture complète, repliée. Le prix de l'audit ne
- * s'affiche que si `home.prixAuditPublic` est vrai.
+ * <details>), puis l'architecture complète, repliée.
  */
 export function Methode() {
-  const [sizeHead, priceHead] = METHODE.prices.head;
   return (
     <section id="methode" className="lx-nuit lx-methode" aria-labelledby="methode-titre">
       <Ciel lueurs={["crepuscule"]} />
@@ -43,25 +41,6 @@ export function Methode() {
             );
           })}
         </div>
-        {home.prixAuditPublic ? (
-          <table className="lx-table" data-rv="">
-            <caption className="lx-sr">{METHODE.prices.caption}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{sizeHead}</th>
-                <th scope="col">{priceHead}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {METHODE.prices.rows.map(([size, price]) => (
-                <tr key={size}>
-                  <th scope="row">{size}</th>
-                  <td>{price}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        ) : null}
         <details className="lx-capot">
           <summary>
             {SERVICES.open}

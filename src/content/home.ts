@@ -16,15 +16,11 @@ export const home: {
   capaciteMensuelle: number | null;
   prochainePlace: string | null;
   garantieActive: boolean;
-  prixAuditPublic: boolean;
   photoFondateur: boolean;
 } = {
   capaciteMensuelle: null, // nombre d'installations par mois
   prochainePlace: null, // ex. "février 2027"
   garantieActive: true, // false masque le bloc de garantie, la ligne du premier écran et la question FAQ
-  // true affiche le prix de l'audit (tableau du bloc 8, question « Combien ça coûte ? »).
-  // Non validé par Tanguy pour la mise en ligne du 02.12.2026 (annexe B, point 5).
-  prixAuditPublic: false,
   photoFondateur: true, // public/visuels/fondateur-portrait.webp, le portrait choisi par Tanguy le 28.12.2026, fond gris retiré
 };
 
@@ -364,7 +360,7 @@ export const PREUVE = {
   noteLink: { label: "Voir pour les fiduciaires →", to: "/fiduciaires" },
 } as const;
 
-/** Bloc 6 : la méthode, quatre étapes et le prix de l'audit. */
+/** Bloc 6 : la méthode, en quatre étapes. */
 export const METHODE = {
   label: "La méthode",
   title: "Quatre étapes. La première est offerte.",
@@ -386,15 +382,6 @@ export const METHODE = {
       text: "Chaque mois, un rapport compare les résultats à la mesure de départ.",
     },
   ],
-  prices: {
-    caption: "Prix de l'audit selon la taille de l'entreprise",
-    head: ["Taille de l'entreprise", "Audit"],
-    rows: [
-      ["Jusqu'à 10 personnes", "CHF\u00a01'500"],
-      ["De 11 à 50 personnes", "CHF\u00a03'500"],
-      ["Plus de 50 personnes", "CHF\u00a07'500"],
-    ],
-  },
 } as const;
 
 /** Bloc 4 : la garantie, la promesse la plus forte du site. Texte validé le 02.12.2026. */
@@ -453,8 +440,7 @@ export const FONDATEUR = {
  * Bloc 9 : questions fréquentes. Les quatre nouvelles en tête, puis les
  * questions gardées de l'ancienne page (matériel, connexion, outils,
  * disparition de LX Studio). La question marquée `garantie` disparaît avec
- * `home.garantieActive: false`, celle marquée `prix` avec
- * `home.prixAuditPublic: false`. Ces réponses alimentent aussi le FAQPage.
+ * `home.garantieActive: false`. Ces réponses alimentent aussi le FAQPage.
  */
 export const FAQ = {
   title: "Ce qu'on nous demande avant de signer.",
@@ -467,11 +453,6 @@ export const FAQ = {
       q: "Et si ça ne marche pas chez nous ?",
       a: "L'audit chiffre le gain attendu avant que vous signiez. Si, 90 jours après la mise en service, le système n'a pas rapporté plus qu'il n'a coûté, nous suspendons le mensuel et continuons à travailler.",
       garantie: true,
-    },
-    {
-      q: "Combien ça coûte ?",
-      prix: true,
-      a: "L'audit coûte de CHF\u00a01'500 à CHF\u00a07'500 selon la taille de l'entreprise. L'installation et le mensuel sont chiffrés dans le rapport d'audit, selon le nombre de collaborateurs et le gain mesuré.",
     },
     {
       q: "Quelle différence avec ChatGPT ou Copilot ?",
@@ -498,11 +479,7 @@ export const FAQ = {
 
 /** Les questions affichées, et reprises telles quelles dans le FAQPage. */
 export function faqEntries(): ReadonlyArray<{ q: string; a: string }> {
-  return FAQ.entries.filter(
-    (entry) =>
-      (home.garantieActive || !("garantie" in entry)) &&
-      (home.prixAuditPublic || !("prix" in entry)),
-  );
+  return FAQ.entries.filter((entry) => home.garantieActive || !("garantie" in entry));
 }
 
 /**
