@@ -5,37 +5,18 @@
  * Rules: neutral "you", international English with British spelling, no
  * dashes, no invented statistics. Translated from the French, nothing added.
  */
+import { SITE as COMMUN } from "../commun.ts";
 import type { SiteContent } from "../shape.ts";
 
+/** Same contact details as the French site, from ../commun.ts; only these two are translated. */
 export const SITE: SiteContent["SITE"] = {
-  name: "LX Studio",
-  url: "https://lxstudio.ch",
-  email: "contact@lxstudio.ch",
-  phone: "078 703 88 00",
-  phoneHref: "tel:+41787038800",
-  founder: "Tanguy Lachat",
-  address: {
-    street: "Rue des Romains 25",
-    zip: "2854",
-    city: "Bassecourt",
-    region: "Jura",
-    country: "Switzerland",
-  },
-  /** Booking link for the diagnostic: the "30 min meeting" event on cal.com/lx-studio (checked on 26.10.2026). */
-  bookingHref: "https://cal.com/lx-studio/30min",
-  /** IDE number and VAT status, as printed on LX Studio invoices. */
-  ide: "CHE-325.224.095",
+  ...COMMUN,
+  address: { ...COMMUN.address, country: "Switzerland" },
   vat: "Not subject to VAT (Art. 10 para. 2 let. a of the Swiss VAT Act)",
-  /** Public listings of LX Studio, same values as the French module (checked on 20.11.2026). */
-  profiles: {
-    googleMaps: "https://www.google.com/maps?cid=10851161416904390016",
-    googleReview: "https://search.google.com/local/writereview?placeid=ChIJFaXReUSuPosRgLUCF9ERl5Y",
-    localCh: "https://www.local.ch/fr/d/bassecourt/2854/lx-studio-xEPs7H4uAIxvyhFpUfwSlA",
-  },
 };
 
 /** A booking link, or the page form when the link is missing: same function as the French module. */
-export { bookingHref } from "../site.ts";
+export { bookingHref } from "../commun.ts";
 
 export const NAV: SiteContent["NAV"] = {
   brand: "LX Studio",

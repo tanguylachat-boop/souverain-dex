@@ -4,12 +4,7 @@
  * (fixé à l'installation, consigné dans le dossier) ; ce qui n'est pas fait est
  * dit non fait (test d'intrusion). Aucune affirmation juridique sans source.
  */
-
-export const SECURITE_VERSION = {
-  version: "1.1",
-  date: "26.10.2026",
-  file: "/dossier-securite-lx-studio.pdf",
-} as const;
+export { SECURITE_DOSSIER, SECURITE_VERSION } from "./blocs.ts";
 
 export const SECURITE_SEO = {
   path: "/securite",
@@ -141,26 +136,6 @@ export const SECURITE_SECTIONS: ReadonlyArray<SecuriteSection> = [
     ],
   },
 ];
-
-export const SECURITE_DOSSIER = {
-  eyebrow: "Dossier sécurité",
-  title: "Télécharger le dossier sécurité (PDF)",
-  text: "Quatre pages : résumé pour la direction, architecture et flux de données, mesures de sécurité, conformité et engagements. Indiquez votre nom, votre entreprise et votre e-mail : le dossier s'ouvre et vous est envoyé par e-mail.",
-  button: "Télécharger le dossier sécurité (PDF)",
-  fields: { name: "Votre nom", company: "Entreprise", email: "E-mail" },
-  consent:
-    "J'accepte que mes données soient utilisées pour m'envoyer le dossier et répondre à mes questions, conformément à la politique de confidentialité.",
-  submit: "Recevoir le dossier",
-  success: {
-    title: "Le dossier s'ouvre dans un nouvel onglet.",
-    text: "Vous le recevez aussi par e-mail. Si la fenêtre n'est pas apparue, utilisez le lien ci-dessous.",
-    textNoMail:
-      "L'envoi par e-mail n'a pas abouti. Gardez le lien ci-dessous, ou écrivez-moi à contact@lxstudio.ch pour le recevoir directement.",
-    link: "Ouvrir le dossier sécurité (PDF)",
-  },
-  error:
-    "L'envoi n'a pas abouti. Écrivez-moi à contact@lxstudio.ch, je vous envoie le dossier directement.",
-} as const;
 
 /** Engagements contractuels, page 4 du PDF. */
 export const SECURITE_ENGAGEMENTS = [

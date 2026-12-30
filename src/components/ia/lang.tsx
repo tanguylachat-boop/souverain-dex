@@ -1,16 +1,26 @@
-import type { ComponentProps, ComponentPropsWithoutRef, ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
-import { langOf, type Lang } from "@/content/ia/lang";
-import { content, type Pack } from "@/content/ia/bundle";
+import {
+  createContext,
+  useContext,
+  type ComponentProps,
+  type ComponentPropsWithoutRef,
+  type ReactNode,
+} from "react";
+import { Link } from "@tanstack/react-router";
+import type { ShellContent } from "@/content/ia/shape";
 
-/** La langue de la page affichée, déduite de son chemin (/en et /en/... en anglais). */
-export function useLang(): Lang {
-  return langOf(useRouterState({ select: (s) => s.location.pathname }));
-}
+const ShellContext = createContext<ShellContent | null>(null);
 
-/** Le contenu de la langue affichée, module par module, `ui` déjà déplié. */
-export function useContent(): Pack {
-  return content(useLang());
+/** Donne à toute la page les textes de la coque dans sa langue. Posé par IaPage. */
+export const ShellProvider = ShellContext.Provider;
+
+/**
+ * Les textes de la coque (coordonnées, navigation, interface) dans la langue de
+ * la page. Ceux de la page elle-même arrivent par ses propriétés.
+ */
+export function useContent(): ShellContent {
+  const shell = useContext(ShellContext);
+  if (!shell) throw new Error("useContent() hors d'une page : il manque IaPage.");
+  return shell;
 }
 
 /**

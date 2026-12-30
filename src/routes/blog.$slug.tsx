@@ -9,6 +9,6 @@ export const Route = createFileRoute("/blog/$slug")({
     if (params.slug === "pourquoi-chatgpt-cite-votre-concurrent") {
       throw redirect({ to: "/", statusCode: 301 });
     }
-    throw redirect({ to: "/ressources/$slug", params: { slug: params.slug }, statusCode: 301 });
+    throw redirect({ href: `/ressources/${encodeURIComponent(params.slug)}`, statusCode: 301 });
   },
 });

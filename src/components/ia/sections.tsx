@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
-import type { Resource } from "@/content/ia/ressources";
+import type { ResourceCard } from "@/content/ia/ressources";
+import type { HomeContent } from "@/content/ia/shape";
 import { Section } from "./ds";
 import { T } from "./text";
 import { L, fmtDate, useContent } from "./lang";
@@ -11,29 +12,27 @@ const lineNum = (index: number) => String(index + 1).padStart(2, "0");
  * La démo (accueil anglais, en attendant sa traduction) : la vidéo native,
  * rien ne se charge avant le clic sur lecture, et son texte replié dessous.
  * ------------------------------------------------------------------------ */
-export function Demo() {
-  const { home } = useContent();
-  const { DEMO } = home;
+export function Demo({ demo }: { demo: HomeContent["DEMO"] }) {
   return (
-    <Section id="demo" label={DEMO.eyebrow} title={DEMO.title} lede={DEMO.text}>
+    <Section id="demo" label={demo.eyebrow} title={demo.title} lede={demo.text}>
       <div className="lx-demo" data-rv="">
         <video
           className="lx-video"
           controls
           preload="none"
           playsInline
-          poster={DEMO.poster}
-          aria-label={DEMO.title}
+          poster={demo.poster}
+          aria-label={demo.title}
         >
-          <source src={DEMO.webm} type="video/webm" />
-          <source src={DEMO.mp4} type="video/mp4" />
+          <source src={demo.webm} type="video/webm" />
+          <source src={demo.mp4} type="video/mp4" />
         </video>
         <details className="lx-transcript">
           <summary>
-            <span>{DEMO.transcriptLabel}</span>
+            <span>{demo.transcriptLabel}</span>
           </summary>
           <ol>
-            {DEMO.chapters.map((c) => (
+            {demo.chapters.map((c) => (
               <li key={c.time}>
                 <span className="lx-label">{c.time}</span>
                 <p>
@@ -67,14 +66,19 @@ export function FactsBand({ items }: { items: ReadonlyArray<string> }) {
 /* --------------------------------------------------------------------------
  * Le problème : lignes numérotées séparées par des filets.
  * ------------------------------------------------------------------------ */
-export function Problem({ title, blocks }: { title?: string; blocks?: readonly string[] }) {
-  const { home } = useContent();
-  const { PROBLEM } = home;
-  const items = blocks ?? PROBLEM.blocks;
+export function Problem({
+  eyebrow,
+  title,
+  blocks,
+}: {
+  eyebrow: string;
+  title: string;
+  blocks: readonly string[];
+}) {
   return (
-    <Section id="probleme" label={PROBLEM.eyebrow} title={title ?? PROBLEM.title}>
+    <Section id="probleme" label={eyebrow} title={title}>
       <ol className="lx-lines">
-        {items.map((text, i) => (
+        {blocks.map((text, i) => (
           <li key={text} data-rv="" data-num={lineNum(i)}>
             <span>
               <T>{text}</T>
@@ -178,13 +182,11 @@ export function Difference({
 /* --------------------------------------------------------------------------
  * Par métier (accueil anglais) : trois lignes, chacune vers sa page.
  * ------------------------------------------------------------------------ */
-export function Sectors() {
-  const { home } = useContent();
-  const { SECTORS } = home;
+export function Sectors({ sectors }: { sectors: HomeContent["SECTORS"] }) {
   return (
-    <Section id="secteurs" label={SECTORS.eyebrow} title={SECTORS.title}>
+    <Section id="secteurs" label={sectors.eyebrow} title={sectors.title}>
       <ul className="lx-sectors">
-        {SECTORS.cards.map((card) => (
+        {sectors.cards.map((card) => (
           <li key={card.to} data-rv="">
             <p className="lx-label">{card.kicker}</p>
             <h3 className="lx-h3">{card.title}</h3>
@@ -212,7 +214,7 @@ export function Posts({
   id?: string;
   eyebrow: string;
   title: string;
-  items: ReadonlyArray<Resource>;
+  items: ReadonlyArray<ResourceCard>;
   cta?: { label: string; to: string };
   limit?: number;
 }) {

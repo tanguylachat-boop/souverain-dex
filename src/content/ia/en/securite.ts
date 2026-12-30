@@ -9,13 +9,9 @@
  */
 import type { SecuriteContent } from "../shape.ts";
 
-export type { SecuriteSection } from "../securite.ts";
+export { SECURITE_DOSSIER, SECURITE_VERSION } from "./blocs.ts";
 
-export const SECURITE_VERSION: SecuriteContent["SECURITE_VERSION"] = {
-  version: "1.1",
-  date: "26.10.2026",
-  file: "/security-dossier-lx-studio.pdf",
-};
+export type { SecuriteSection } from "../securite.ts";
 
 export const SECURITE_SEO: SecuriteContent["SECURITE_SEO"] = {
   path: "/en/security",
@@ -137,26 +133,6 @@ export const SECURITE_SECTIONS: SecuriteContent["SECURITE_SECTIONS"] = [
     ],
   },
 ];
-
-export const SECURITE_DOSSIER: SecuriteContent["SECURITE_DOSSIER"] = {
-  eyebrow: "Security dossier",
-  title: "Download the security dossier (PDF)",
-  text: "Four pages: summary for management, architecture and data flows, security measures, compliance and commitments. Enter your name, your company and your email: the dossier opens and is sent to you by email.",
-  button: "Download the security dossier (PDF)",
-  fields: { name: "Your name", company: "Company", email: "Email" },
-  consent:
-    "I agree that my data may be used to send me the dossier and answer my questions, in accordance with the privacy policy.",
-  submit: "Receive the dossier",
-  success: {
-    title: "The dossier opens in a new tab.",
-    text: "You will also receive it by email. If the window did not appear, use the link below.",
-    textNoMail:
-      "The email could not be sent. Keep the link below, or write to me at contact@lxstudio.ch to receive it directly.",
-    link: "Open the security dossier (PDF)",
-  },
-  error:
-    "The request could not be sent. Write to me at contact@lxstudio.ch and I will send you the dossier directly.",
-};
 
 /** Contractual commitments, page 4 of the PDF. */
 export const SECURITE_ENGAGEMENTS: SecuriteContent["SECURITE_ENGAGEMENTS"] = [

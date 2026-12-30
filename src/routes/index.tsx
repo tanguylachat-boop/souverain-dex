@@ -4,6 +4,6 @@ import { accueilHead } from "@/components/ia/home/head";
 
 /** Page d'accueil en français. Le corps est dans components/ia/home, le contenu dans content/home.ts. */
 export const Route = createFileRoute("/")({
-  head: accueilHead,
+  head: async () => accueilHead(await import("@/content/home")),
   component: HomePage,
 });

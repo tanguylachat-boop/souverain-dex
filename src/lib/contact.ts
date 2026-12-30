@@ -1,7 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 import { diagnosticSchema, dossierSchema } from "@/lib/forms";
-import { CONTENT } from "@/content/ia/bundle";
+import * as fr from "@/content/ia/blocs";
+import * as en from "@/content/ia/en/blocs";
 import { langOf } from "@/content/ia/lang";
+import { UI } from "@/content/ia/ui";
 
 /**
  * Les envois du site. Chaque demande part par e-mail à contact@lxstudio.ch
@@ -20,9 +22,9 @@ const TO = "contact@lxstudio.ch";
 type Mail = { to: string; subject: string; text: string; replyTo?: string };
 
 // Côté serveur, les tailles d'équipe des deux langues sont acceptées.
-const SIZES = [...CONTENT.fr.home.FORM.sizes, ...CONTENT.en.home.FORM.sizes];
-const serverDiagnostic = diagnosticSchema(CONTENT.fr.ui.UI.formErrors, SIZES);
-const serverDossier = dossierSchema(CONTENT.fr.ui.UI.formErrors);
+const SIZES = [...fr.FORM.sizes, ...en.FORM.sizes];
+const serverDiagnostic = diagnosticSchema(UI.formErrors, SIZES);
+const serverDossier = dossierSchema(UI.formErrors);
 
 function env(name: string): string | undefined {
   const value = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process
@@ -97,7 +99,7 @@ export const requestDossier = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => serverDossier.parse(input))
   .handler(async ({ data }) => {
     const lang = langOf(data.source ?? "/securite");
-    const version = CONTENT[lang].securite.SECURITE_VERSION;
+    const version = { fr, en }[lang].SECURITE_VERSION;
     if (data.website) return { ok: true as const, delivered: false, file: version.file };
     const link = `${SITE_URL}${version.file}`;
     const copyText =

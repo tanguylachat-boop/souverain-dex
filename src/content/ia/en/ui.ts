@@ -7,7 +7,6 @@ import type { UiContent } from "../shape.ts";
 
 export const UI: UiContent["UI"] = {
   lang: "en",
-  htmlLang: "en",
   ogLocale: "en_GB",
   dateLocale: "en-GB",
   langName: "English",
@@ -76,7 +75,6 @@ export const UI: UiContent["UI"] = {
     eyebrow: "Error 404",
     title: "This page does not exist.",
     text: "The link may be out of date. Here are the main pages of the site.",
-    seoTitle: "Page not found | LX Studio",
   },
   paths: {
     home: "/en",

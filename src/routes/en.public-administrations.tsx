@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MetierPage, metierHead } from "@/components/ia/MetierPage";
-import { metierBySlug } from "@/content/ia/en/metiers";
-
-const metier = metierBySlug("public-administrations");
-if (!metier) throw new Error("Missing content : public-administrations");
+import * as blocs from "@/content/ia/en/blocs";
+import { PUBLIC_ADMINISTRATIONS } from "@/content/ia/en/metiers/public-administrations";
+import { SHELL } from "@/content/ia/en/shell";
 
 export const Route = createFileRoute("/en/public-administrations")({
-  head: () => metierHead(metier),
-  component: () => <MetierPage metier={metier} />,
+  head: async () =>
+    metierHead(
+      (await import("@/content/ia/en/metiers/public-administrations")).PUBLIC_ADMINISTRATIONS,
+    ),
+  component: () => <MetierPage shell={SHELL} blocs={blocs} metier={PUBLIC_ADMINISTRATIONS} />,
 });

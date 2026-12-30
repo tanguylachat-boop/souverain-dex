@@ -4,6 +4,7 @@
  * Each title is a promise of what the client gets.
  */
 import type { HomeContent } from "../shape.ts";
+import { INTITULES } from "./blocs.ts";
 
 export const HOME_SEO: HomeContent["HOME_SEO"] = {
   path: "/en",
@@ -18,7 +19,7 @@ export const HERO: HomeContent["HERO"] = {
   eyebrow: "AI installed on your premises · Jura · French-speaking Switzerland",
   title: "AI does the work. Your data never leaves your premises.",
   sub: "I install an AI on your premises that processes your accounting documents, your emails and your reports, directly on your own machines. Nothing goes to OpenAI. Nothing leaves the building.",
-  primary: { label: "Book a free 30-minute diagnostic", to: "#diagnostic" },
+  primary: { label: INTITULES.booking, to: "#diagnostic" },
   secondary: { label: "Watch the 2-minute demo", to: "#demo" },
   /** Alt text of the visual, built in code (a photo of the machine can replace it). */
   visualAlt: "A machine sitting in an office, network cable unplugged: the AI runs on site",
@@ -86,7 +87,7 @@ export const DEMO: HomeContent["DEMO"] = {
 };
 
 export const PROBLEM: HomeContent["PROBLEM"] = {
-  eyebrow: "The problem",
+  eyebrow: INTITULES.problem,
   title: "You want AI. You cannot put your files into it.",
   blocks: [
     "Your teams spend hours on data entry, sorting and payment reminders.",
@@ -96,9 +97,8 @@ export const PROBLEM: HomeContent["PROBLEM"] = {
 };
 
 export const DIFFERENCE: HomeContent["DIFFERENCE"] = {
-  eyebrow: "The difference",
+  ...INTITULES.difference,
   title: "Others sell you a server. I deliver the work, done.",
-  columns: ["A generic AI", "LX Studio"],
   rows: [
     {
       label: "What gets installed",
@@ -116,7 +116,7 @@ export const DIFFERENCE: HomeContent["DIFFERENCE"] = {
 };
 
 export const METHOD: HomeContent["METHOD"] = {
-  eyebrow: "The method",
+  ...INTITULES.method,
   title: "We measure before installing, and we monitor afterwards.",
   steps: [
     {
@@ -140,8 +140,6 @@ export const METHOD: HomeContent["METHOD"] = {
       text: "A monthly follow-up, over several months, with a report of the hours actually saved. If the gap with the measurement is too wide, we adjust.",
     },
   ],
-  /** Guarantee: none published until Tanguy validates its wording (question 10). */
-  guarantee: "",
 };
 
 export const SECTORS: HomeContent["SECTORS"] = {
@@ -177,39 +175,8 @@ export const ARTICLES_TEASER: HomeContent["ARTICLES_TEASER"] = {
   ],
 };
 
-export const FORM: HomeContent["FORM"] = {
-  id: "diagnostic",
-  eyebrow: "Free diagnostic",
-  title:
-    "Tell me which task costs you the most. In 30 minutes, I will tell you what AI can do with it.",
-  text: "Reply within one working day. The diagnostic is free and commits you to nothing.",
-  fields: {
-    name: "Your name",
-    company: "Company",
-    email: "Email",
-    phone: "Phone",
-    size: "Number of staff",
-    task: "The task that takes you the most time",
-    taskPlaceholder:
-      "For example: Monday's document entry, end-of-month payment reminders, sorting the info@ inbox",
-  },
-  sizes: ["1 to 5", "6 to 20", "21 to 50", "51 to 200", "More than 200"],
-  consent:
-    "I agree that my data may be used to process my request, in accordance with the privacy policy.",
-  submit: "Request my diagnostic",
-  sending: "Sending",
-  success: {
-    title: "Thank you, your request has been sent.",
-    text: "I will reply within one working day. To move faster, you can book a 30-minute slot directly.",
-    cta: "Book the diagnostic",
-  },
-  error:
-    "The message could not be sent. Write to me directly at contact@lxstudio.ch or call 078 703 88 00.",
-};
-
 export const FAQ: HomeContent["FAQ"] = {
-  eyebrow: "Frequently asked questions",
-  title: "The questions I am asked before installing.",
+  ...INTITULES.faq,
   entries: [
     {
       q: "Where exactly is my data processed?",

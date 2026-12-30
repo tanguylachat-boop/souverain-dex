@@ -12,6 +12,8 @@
  * Une valeur à `null` ou `false` dans `home` masque la phrase ou le bloc.
  */
 
+import { SEO_DEFAUT } from "./ia/commun.ts";
+
 export const home: {
   capaciteMensuelle: number | null;
   prochainePlace: string | null;
@@ -38,8 +40,7 @@ export const home: {
 export const SEO = {
   path: "/",
   title: "Agents IA pour PME en Suisse romande, hébergés en Suisse | LX Studio",
-  description:
-    "LX Studio installe dans chaque service de votre PME des agents IA qui prospectent, répondent, préparent les offres et facturent. Données hébergées en Suisse.",
+  description: SEO_DEFAUT.description,
 } as const;
 
 /**

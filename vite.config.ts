@@ -35,6 +35,11 @@ export default defineConfig({
   // shows one network round trip earlier on a phone.
   tanstackStart: { server: { build: { inlineCss: true } } },
   vite: {
+    // On a click, Vite would request the files of the next page through
+    // <link rel="modulepreload">. Safari never retries a preload that failed, not
+    // even after a reload: one network cut froze the tab. The preloads of the
+    // first load are written by the server and stay.
+    build: { modulePreload: false },
     define: {
       __VISUELS__: JSON.stringify(deliveredVisuals()),
       __ENVOI_PRET__: JSON.stringify(mailReady),
