@@ -1,3 +1,4 @@
+import { SHELL } from "@/content/ia/shell";
 import { IaPage } from "../Shell";
 import { Hero } from "./Hero";
 import { Journee } from "./Journee";
@@ -18,7 +19,7 @@ import { Barre } from "./Barre";
  */
 export function HomePage() {
   return (
-    <IaPage>
+    <IaPage shell={SHELL}>
       <Hero />
       <Journee />
       <Devenir />

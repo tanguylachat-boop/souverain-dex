@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { IaPage } from "@/components/ia/Shell";
+import { SHELL } from "@/content/ia/shell";
 import { SITE } from "@/content/ia/site";
 import { pageMeta, jsonLd, webPage, breadcrumbs } from "@/lib/seo";
 
@@ -35,7 +36,7 @@ export const Route = createFileRoute("/mentions-legales")({
 
 function MentionsLegales() {
   return (
-    <IaPage>
+    <IaPage shell={SHELL}>
       <section className="lx-legal">
         <div className="lx-container">
           <article className="lx-article">

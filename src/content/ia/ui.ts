@@ -5,7 +5,6 @@
  */
 export const UI = {
   lang: "fr",
-  htmlLang: "fr-CH",
   ogLocale: "fr_CH",
   dateLocale: "fr-CH",
   langName: "Français",
@@ -74,7 +73,6 @@ export const UI = {
     eyebrow: "Erreur 404",
     title: "Cette page n'existe pas.",
     text: "Le lien est peut-être ancien. Voici les pages principales du site.",
-    seoTitle: "Page introuvable | LX Studio",
   },
   paths: {
     home: "/",

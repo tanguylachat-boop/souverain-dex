@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MetierPage, metierHead } from "@/components/ia/MetierPage";
-import { metierBySlug } from "@/content/ia/metiers";
-
-const metier = metierBySlug("fiduciaires");
-if (!metier) throw new Error("Contenu manquant : fiduciaires");
+import * as blocs from "@/content/ia/blocs";
+import { FIDUCIAIRES } from "@/content/ia/metiers/fiduciaires";
+import { SHELL } from "@/content/ia/shell";
 
 export const Route = createFileRoute("/fiduciaires")({
-  head: () => metierHead(metier),
-  component: () => <MetierPage metier={metier} />,
+  head: async () => metierHead((await import("@/content/ia/metiers/fiduciaires")).FIDUCIAIRES),
+  component: () => <MetierPage shell={SHELL} blocs={blocs} metier={FIDUCIAIRES} />,
 });

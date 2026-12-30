@@ -1,12 +1,19 @@
 /**
- * Tout le contenu, par langue. Le français est la langue de base (fichiers
- * à la racine de content/ia), l'anglais vit dans content/ia/en avec la même
- * forme, garantie par les types de shape.ts. Les imports portent l'extension
- * .ts : les scripts (og, dossier:pdf, sitemap) chargent ce fichier avec Node
- * directement, sans bundler.
+ * Le contenu des deux langues, pour les scripts seulement (og, dossier:pdf,
+ * sitemap) : Node charge ce fichier directement, sans bundler, d'où l'extension
+ * .ts de tous les imports de `content/`. Une page ne l'importe jamais : elle
+ * importe ses propres textes, sinon chaque visiteur téléchargerait ceux de tout
+ * le site (`npm run verif` le contrôle).
  */
 import type { Lang } from "./lang.ts";
-import type { Content, UiContent } from "./shape.ts";
+import type {
+  HomeContent,
+  MetiersContent,
+  RessourcesContent,
+  SecuriteContent,
+  SiteContent,
+  UiContent,
+} from "./shape.ts";
 import * as frSite from "./site.ts";
 import * as frHome from "./home.ts";
 import * as frSecurite from "./securite.ts";
@@ -20,7 +27,14 @@ import * as enMetiers from "./en/metiers.ts";
 import * as enRessources from "./en/ressources.ts";
 import * as enUi from "./en/ui.ts";
 
-export type { Content };
+type Content = {
+  site: SiteContent;
+  home: HomeContent;
+  securite: SecuriteContent;
+  metiers: MetiersContent;
+  ressources: RessourcesContent;
+  ui: UiContent;
+};
 
 export const CONTENT: Record<Lang, Content> = {
   fr: {
@@ -40,19 +54,3 @@ export const CONTENT: Record<Lang, Content> = {
     ui: enUi,
   },
 };
-
-/** Le contenu d'une langue, avec `ui` déjà déplié et la langue elle-même. */
-export type Pack = Omit<Content, "ui"> & { ui: UiContent["UI"]; lang: Lang };
-
-export function content(lang: Lang): Pack {
-  const c = CONTENT[lang];
-  return {
-    site: c.site,
-    home: c.home,
-    securite: c.securite,
-    metiers: c.metiers,
-    ressources: c.ressources,
-    ui: c.ui.UI,
-    lang,
-  };
-}

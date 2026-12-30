@@ -2,12 +2,13 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Section } from "./ds";
 import { L, useContent } from "./lang";
+import type { BlocsContent } from "@/content/ia/shape";
 
 /**
  * Les deux formulaires du site. La validation (zod) et l'appel serveur ne
  * sont chargés qu'au premier envoi : rien de tout cela ne pèse sur le
- * premier affichage de la page. Les libellés et messages viennent du contenu
- * de la langue affichée.
+ * premier affichage de la page. Chaque page donne à ses formulaires leurs
+ * textes, dans sa langue ; les messages d'erreur viennent de la coque.
  */
 
 type Status = "idle" | "sending" | "ok" | "error";
@@ -88,12 +89,13 @@ function Honeypot({ id }: { id: string }) {
 /* --------------------------------------------------------------------------
  * Le formulaire de diagnostic des pages intérieures.
  * ------------------------------------------------------------------------ */
-function ContactForm() {
+type FormContent = BlocsContent["FORM"];
+
+function ContactForm({ form }: { form: FormContent }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { home, site, ui } = useContent();
-  const { FORM } = home;
+  const { site, ui } = useContent();
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -104,7 +106,7 @@ function ContactForm() {
         import("@/lib/forms"),
         import("@/lib/contact"),
       ]);
-      const parsed = diagnosticSchema(ui.formErrors, FORM.sizes).safeParse(input);
+      const parsed = diagnosticSchema(ui.formErrors, form.sizes).safeParse(input);
       if (!parsed.success) {
         setErrors(fieldErrors(parsed.error));
         setStatus("idle");
@@ -125,11 +127,11 @@ function ContactForm() {
     const href = site.bookingHref("");
     return (
       <div className="lx-form-ok" role="status">
-        <p className="lx-h3">{FORM.success.title}</p>
-        <p>{FORM.success.text}</p>
+        <p className="lx-h3">{form.success.title}</p>
+        <p>{form.success.text}</p>
         {href ? (
           <a className="lx-btn" href={href}>
-            {FORM.success.cta}
+            {form.success.cta}
           </a>
         ) : null}
       </div>
@@ -144,7 +146,7 @@ function ContactForm() {
       aria-describedby={status === "error" ? "form-error" : undefined}
     >
       <div className="lx-form-grid">
-        <Field name="name" label={FORM.fields.name} error={errors.name}>
+        <Field name="name" label={form.fields.name} error={errors.name}>
           <input
             id="f-name"
             name="name"
@@ -154,7 +156,7 @@ function ContactForm() {
             aria-invalid={!!errors.name}
           />
         </Field>
-        <Field name="company" label={FORM.fields.company} error={errors.company}>
+        <Field name="company" label={form.fields.company} error={errors.company}>
           <input
             id="f-company"
             name="company"
@@ -164,7 +166,7 @@ function ContactForm() {
             aria-invalid={!!errors.company}
           />
         </Field>
-        <Field name="email" label={FORM.fields.email} error={errors.email}>
+        <Field name="email" label={form.fields.email} error={errors.email}>
           <input
             id="f-email"
             name="email"
@@ -175,7 +177,7 @@ function ContactForm() {
             aria-invalid={!!errors.email}
           />
         </Field>
-        <Field name="phone" label={FORM.fields.phone} error={errors.phone}>
+        <Field name="phone" label={form.fields.phone} error={errors.phone}>
           <input
             id="f-phone"
             name="phone"
@@ -186,37 +188,37 @@ function ContactForm() {
             aria-invalid={!!errors.phone}
           />
         </Field>
-        <Field name="size" label={FORM.fields.size} error={errors.size} full>
+        <Field name="size" label={form.fields.size} error={errors.size} full>
           <select id="f-size" name="size" defaultValue="" required aria-invalid={!!errors.size}>
             <option value="" disabled>
               {ui.choose}
             </option>
-            {FORM.sizes.map((s) => (
+            {form.sizes.map((s) => (
               <option key={s} value={s}>
                 {s}
               </option>
             ))}
           </select>
         </Field>
-        <Field name="task" label={FORM.fields.task} error={errors.task} full>
+        <Field name="task" label={form.fields.task} error={errors.task} full>
           <textarea
             id="f-task"
             name="task"
-            placeholder={FORM.fields.taskPlaceholder}
+            placeholder={form.fields.taskPlaceholder}
             required
             aria-invalid={!!errors.task}
           />
         </Field>
-        <Consent text={FORM.consent} error={errors.consent} />
+        <Consent text={form.consent} error={errors.consent} />
       </div>
       <Honeypot id="f-website" />
       {status === "error" ? (
         <p id="form-error" className="lx-form-err" role="alert">
-          {FORM.error}
+          {form.error}
         </p>
       ) : null}
       <button type="submit" className="lx-btn lx-form-submit" disabled={status === "sending"}>
-        {status === "sending" ? FORM.sending : FORM.submit}
+        {status === "sending" ? form.sending : form.submit}
       </button>
     </form>
   );
@@ -228,9 +230,16 @@ function ContactForm() {
  * l'envoi d'e-mails n'est pas configuré (`__ENVOI_PRET__`), la réservation
  * remplace le formulaire : personne ne remplit sept champs pour une erreur.
  * ------------------------------------------------------------------------ */
-export function CtaPanel({ title, text }: { title?: string; text?: string }) {
-  const { home, site, ui } = useContent();
-  const { FORM } = home;
+export function CtaPanel({
+  form,
+  title,
+  text,
+}: {
+  form: FormContent;
+  title?: string;
+  text?: string;
+}) {
+  const { site, ui } = useContent();
   const { SITE } = site;
   const booking = site.bookingHref("");
   const contacts = (
@@ -246,17 +255,17 @@ export function CtaPanel({ title, text }: { title?: string; text?: string }) {
       {booking && __ENVOI_PRET__ ? (
         <li>
           <span className="lx-label">{ui.inCalendar}</span>
-          <a href={booking}>{FORM.success.cta}</a>
+          <a href={booking}>{form.success.cta}</a>
         </li>
       ) : null}
     </ul>
   );
   return (
-    <Section id={FORM.id} label={FORM.eyebrow} title={title ?? FORM.title} lede={text ?? FORM.text}>
+    <Section id={form.id} label={form.eyebrow} title={title ?? form.title} lede={text ?? form.text}>
       {__ENVOI_PRET__ ? (
         <div className="lx-cta">
           <div className="lx-cta-form">
-            <ContactForm />
+            <ContactForm form={form} />
           </div>
           {contacts}
         </div>
@@ -264,7 +273,7 @@ export function CtaPanel({ title, text }: { title?: string; text?: string }) {
         <div className="lx-cta-direct">
           {booking ? (
             <a className="lx-btn" href={booking}>
-              {FORM.success.cta}
+              {form.success.cta}
             </a>
           ) : null}
           {contacts}
@@ -277,13 +286,13 @@ export function CtaPanel({ title, text }: { title?: string; text?: string }) {
 /* --------------------------------------------------------------------------
  * Le dossier sécurité : trois champs, puis le PDF s'ouvre et part par mail.
  * ------------------------------------------------------------------------ */
-export function DossierCard() {
+export function DossierCard({ blocs }: { blocs: BlocsContent }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [mailed, setMailed] = useState(true);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { home, securite, ui } = useContent();
-  const { SECURITE_DOSSIER, SECURITE_VERSION } = securite;
+  const { ui } = useContent();
+  const { FORM, SECURITE_DOSSIER, SECURITE_VERSION } = blocs;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -377,7 +386,7 @@ export function DossierCard() {
               </p>
             ) : null}
             <button type="submit" className="lx-btn lx-form-submit" disabled={status === "sending"}>
-              {status === "sending" ? home.FORM.sending : SECURITE_DOSSIER.submit}
+              {status === "sending" ? FORM.sending : SECURITE_DOSSIER.submit}
             </button>
           </form>
         </div>
@@ -387,16 +396,15 @@ export function DossierCard() {
 }
 
 /** Le lien vers le dossier, en bouton secondaire : vers la section de la page, ou vers la page sécurité. */
-export function DossierButton({ local = false }: { local?: boolean }) {
-  const { securite, ui } = useContent();
-  const label = `${securite.SECURITE_DOSSIER.button} →`;
+export function DossierButton({ label, local = false }: { label: string; local?: boolean }) {
+  const { ui } = useContent();
   return local ? (
     <a className="lx-link" href="#dossier">
-      {label}
+      {`${label} →`}
     </a>
   ) : (
     <L to={ui.paths.securite} hash="dossier" className="lx-link">
-      {label}
+      {`${label} →`}
     </L>
   );
 }

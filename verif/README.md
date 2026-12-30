@@ -11,8 +11,9 @@ npx playwright install chromium webkit   # une seule fois
 npm run verif                       # Chromium : accueil sur quatre écrans (une capture par bloc),
                                     # journée, cartes, menu au clavier, questions ; pages
                                     # intérieures ; mouvement réduit ; page sans script ;
-                                    # redirections ; 404 ; fichiers publics. Sortie 1 si un
-                                    # contrôle échoue, captures dans verif/captures/chromium/
+                                    # coupure réseau ; redirections ; 404 ; fichiers publics ;
+                                    # textes téléchargés par chaque page. Sortie 1 si un contrôle
+                                    # échoue, captures dans verif/captures/chromium/
 npm run verif:webkit                # la même recette dans WebKit, le moteur de Safari
 BASE_URL=http://localhost:4173 npm run verif:dashes -- --pages
                                     # tirets longs et demi-cadratins : fichiers sources puis texte

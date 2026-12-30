@@ -8,8 +8,7 @@
  * Organization graph exist for. The language of a page is read from its path
  * (`/en` and below are English), so every helper takes a path, not a flag.
  */
-import { SITE } from "@/content/ia/site";
-import { METIERS } from "@/content/ia/metiers";
+import { OFFRES, SITE } from "@/content/ia/commun";
 import { langOf, alternates, type Lang } from "@/content/ia/lang";
 
 export const SITE_URL = "https://lxstudio.ch";
@@ -29,6 +28,17 @@ const PLACE: Record<Lang, string> = {
   en: "Bassecourt, Jura, Switzerland",
 };
 const PHONE_E164 = "+41 78 703 88 00";
+/** Les premiers maillons du fil d'Ariane des pages partagées par les deux langues. */
+export const CRUMBS: Record<Lang, Record<"home" | "resources", { name: string; path: string }>> = {
+  fr: {
+    home: { name: "Accueil", path: "/" },
+    resources: { name: "Ressources", path: "/ressources" },
+  },
+  en: {
+    home: { name: "Home", path: "/en" },
+    resources: { name: "Resources", path: "/en/resources" },
+  },
+};
 
 type MetaTag = Record<string, string>;
 type LinkTag = Record<string, string>;
@@ -148,13 +158,13 @@ export const ORGANIZATION = {
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "IA installée sur site",
-    itemListElement: METIERS.map((m) => ({
+    itemListElement: Object.entries(OFFRES).map(([page, name]) => ({
       "@type": "Offer",
       itemOffered: {
         "@type": "Service",
-        "@id": `${SITE_URL}${m.path}#service`,
-        name: m.seo.title.split(" | ")[0],
-        url: `${SITE_URL}${m.path}`,
+        "@id": `${SITE_URL}/${page}#service`,
+        name,
+        url: `${SITE_URL}/${page}`,
       },
     })),
   },

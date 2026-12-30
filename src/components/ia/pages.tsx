@@ -1,13 +1,13 @@
 import type { Lang } from "@/content/ia/lang";
-import { content } from "@/content/ia/bundle";
-import type { Resource, ResourceBlock } from "@/content/ia/ressources";
+import type { Resource, ResourceBlock, ResourceCard } from "@/content/ia/ressources";
+import type { BlocsContent, HomeContent, SecuriteContent, ShellContent } from "@/content/ia/shape";
 import { IaPage } from "./Shell";
 import { PageHero } from "./PageHero";
 import { Demo, FactsBand, Problem, Rows, Difference, Sectors, Posts } from "./sections";
 import { CtaPanel, DossierCard, DossierButton } from "./forms";
 import { Faq } from "./Faq";
 import { T } from "./text";
-import { L, fmtDate, useContent } from "./lang";
+import { L, fmtDate } from "./lang";
 import {
   pageMeta,
   jsonLd,
@@ -16,15 +16,20 @@ import {
   breadcrumbs,
   articleSchema,
   ogImage,
+  CRUMBS,
   SITE_URL,
 } from "@/lib/seo";
 
 /**
  * Les pages partagées par les deux langues : l'accueil, la sécurité, la
- * liste des ressources et un article. Chaque route (française ou anglaise)
- * se réduit à un appel de `xxxHead(lang)` et au composant. Le contenu vient
- * de la langue du chemin.
+ * liste des ressources et un article. Ce fichier est dans le chunk principal
+ * (le routeur y garde les fonctions `head`) : il n'importe donc aucun texte.
+ * Chaque route, française ou anglaise, donne les siens au composant et à
+ * `xxxHead`, pour qu'un visiteur ne télécharge que ceux de sa page et de sa langue.
  */
+
+/** Ce que toutes les pages intérieures reçoivent : la coque et les blocs partagés, dans leur langue. */
+type Interieur = { shell: ShellContent; blocs: BlocsContent };
 
 /** Le nom de l'image de partage : les français à la racine de /og, les anglais sous /og/en. */
 const og = (lang: Lang, fr: string, en: string) => ogImage(lang === "en" ? `en/${en}` : fr);
@@ -32,8 +37,7 @@ const og = (lang: Lang, fr: string, en: string) => ogImage(lang === "en" ? `en/$
 /* --------------------------------------------------------------------------
  * Accueil
  * ------------------------------------------------------------------------ */
-export function homeHead(lang: Lang) {
-  const { home } = content(lang);
+export function homeHead(lang: Lang, home: HomeContent) {
   const SEO = { ...home.HOME_SEO, image: og(lang, "accueil", "home") };
   const { meta, links } = pageMeta(SEO);
   const transcript = [home.DEMO.chapters[0]?.title ?? "", ...home.DEMO.chapters.map((c) => c.text)]
@@ -89,14 +93,19 @@ export function homeHead(lang: Lang) {
  * attendant la traduction de la nouvelle page d'accueil (phase 3 du brief de
  * refonte). Les logos clients sont retirés, comme sur l'accueil français.
  */
-export function HomePage() {
-  const { home, ressources, site } = useContent();
-  const { HERO, DIFFERENCE, METHOD, ARTICLES_TEASER, FAQ } = home;
-  const teaser: Resource[] = ARTICLES_TEASER.slugs
-    .map((slug) => ressources.resourceBySlug(slug))
-    .filter((r): r is Resource => !!r);
+export function HomePage({
+  shell,
+  blocs,
+  home,
+  resources,
+}: Interieur & { home: HomeContent; resources: ReadonlyArray<ResourceCard> }) {
+  const { site } = shell;
+  const { HERO, PROBLEM, DIFFERENCE, METHOD, ARTICLES_TEASER, FAQ } = home;
+  const teaser = ARTICLES_TEASER.slugs
+    .map((slug) => resources.find((r) => r.slug === slug))
+    .filter((r) => r !== undefined);
   return (
-    <IaPage>
+    <IaPage shell={shell}>
       <PageHero eyebrow={HERO.eyebrow} title={HERO.title} sub={HERO.sub}>
         <a className="lx-btn" href={site.bookingHref()}>
           {HERO.primary.label}
@@ -106,8 +115,8 @@ export function HomePage() {
         </a>
       </PageHero>
       <FactsBand items={site.TRUST} />
-      <Demo />
-      <Problem />
+      <Demo demo={home.DEMO} />
+      <Problem eyebrow={PROBLEM.eyebrow} title={PROBLEM.title} blocks={PROBLEM.blocks} />
       <Difference
         eyebrow={DIFFERENCE.eyebrow}
         title={DIFFERENCE.title}
@@ -121,15 +130,20 @@ export function HomePage() {
         items={METHOD.steps}
         note={METHOD.guarantee}
       />
-      <Sectors />
+      <Sectors sectors={home.SECTORS} />
       <Posts
         eyebrow={ARTICLES_TEASER.eyebrow}
         title={ARTICLES_TEASER.title}
         items={teaser}
         cta={ARTICLES_TEASER.cta}
       />
-      <CtaPanel />
-      <Faq eyebrow={FAQ.eyebrow} title={FAQ.title} entries={FAQ.entries} />
+      <CtaPanel form={blocs.FORM} />
+      <Faq
+        eyebrow={FAQ.eyebrow}
+        title={FAQ.title}
+        entries={FAQ.entries}
+        dossierLabel={blocs.SECURITE_DOSSIER.button}
+      />
     </IaPage>
   );
 }
@@ -138,8 +152,7 @@ export function HomePage() {
  * Sécurité : la page que lit le responsable informatique. Même source de
  * contenu que le PDF (content/ia/securite.ts et en/securite.ts).
  * ------------------------------------------------------------------------ */
-export function securiteHead(lang: Lang) {
-  const { securite, ui } = content(lang);
+export function securiteHead(lang: Lang, securite: SecuriteContent) {
   const SEO = { ...securite.SECURITE_SEO, image: og(lang, "securite", "security") };
   const { meta, links } = pageMeta(SEO);
   return {
@@ -149,10 +162,7 @@ export function securiteHead(lang: Lang) {
       jsonLd([
         webPage(SEO, { breadcrumb: true }),
         breadcrumbs(
-          [
-            { name: ui.breadcrumbHome, path: ui.paths.home },
-            { name: securite.SECURITE_HERO.eyebrow, path: SEO.path },
-          ],
+          [CRUMBS[lang].home, { name: securite.SECURITE_HERO.eyebrow, path: SEO.path }],
           SEO.path,
         ),
       ]),
@@ -160,13 +170,17 @@ export function securiteHead(lang: Lang) {
   };
 }
 
-export function SecuritePage() {
-  const { securite, ui } = useContent();
+export function SecuritePage({
+  shell,
+  blocs,
+  securite,
+}: Interieur & { securite: SecuriteContent }) {
+  const { ui } = shell;
   const { SECURITE_HERO, SECURITE_SECTIONS, SECURITE_ENGAGEMENTS, SECURITE_VERSION } = securite;
   return (
-    <IaPage>
+    <IaPage shell={shell}>
       <PageHero eyebrow={SECURITE_HERO.eyebrow} title={SECURITE_HERO.title} sub={SECURITE_HERO.sub}>
-        <DossierButton local />
+        <DossierButton label={blocs.SECURITE_DOSSIER.button} local />
       </PageHero>
 
       <section className="lx-section" aria-labelledby="mesures-titre">
@@ -229,8 +243,8 @@ export function SecuritePage() {
         </div>
       </section>
 
-      <DossierCard />
-      <CtaPanel title={ui.securite.ctaTitle} text={ui.securite.ctaText} />
+      <DossierCard blocs={blocs} />
+      <CtaPanel form={blocs.FORM} title={ui.securite.ctaTitle} text={ui.securite.ctaText} />
     </IaPage>
   );
 }
@@ -238,8 +252,7 @@ export function SecuritePage() {
 /* --------------------------------------------------------------------------
  * Ressources : la liste.
  * ------------------------------------------------------------------------ */
-export function resourcesHead(lang: Lang) {
-  const { ressources, ui } = content(lang);
+export function resourcesHead({ lang, ui }: ShellContent, resources: ReadonlyArray<ResourceCard>) {
   const SEO = {
     path: ui.paths.ressources,
     ...ui.resources.seo,
@@ -256,18 +269,12 @@ export function resourcesHead(lang: Lang) {
           "@type": "CollectionPage",
           mainEntity: { "@id": `${SITE_URL}${SEO.path}#list` },
         },
-        breadcrumbs(
-          [
-            { name: ui.breadcrumbHome, path: ui.paths.home },
-            { name: ui.resources.eyebrow, path: SEO.path },
-          ],
-          SEO.path,
-        ),
+        breadcrumbs([CRUMBS[lang].home, CRUMBS[lang].resources], SEO.path),
         {
           "@type": "ItemList",
           "@id": `${SITE_URL}${SEO.path}#list`,
-          numberOfItems: ressources.ALL_RESOURCES.length,
-          itemListElement: ressources.ALL_RESOURCES.map((r, i) => ({
+          numberOfItems: resources.length,
+          itemListElement: resources.map((r, i) => ({
             "@type": "ListItem",
             position: i + 1,
             name: r.title,
@@ -279,18 +286,22 @@ export function resourcesHead(lang: Lang) {
   };
 }
 
-export function ResourcesPage() {
-  const { ressources, ui } = useContent();
+export function ResourcesPage({
+  shell,
+  blocs,
+  resources,
+}: Interieur & { resources: ReadonlyArray<ResourceCard> }) {
+  const { ui } = shell;
   return (
-    <IaPage>
+    <IaPage shell={shell}>
       <PageHero eyebrow={ui.resources.eyebrow} title={ui.resources.title} sub={ui.resources.sub} />
       <Posts
         id="articles"
         eyebrow={ui.resources.listEyebrow}
         title={ui.resources.listTitle}
-        items={ressources.ALL_RESOURCES}
+        items={resources}
       />
-      <CtaPanel />
+      <CtaPanel form={blocs.FORM} />
     </IaPage>
   );
 }
@@ -299,8 +310,7 @@ export function ResourcesPage() {
  * Un article.
  * ------------------------------------------------------------------------ */
 export function resourceHead(lang: Lang, r: Resource) {
-  const { ui } = content(lang);
-  const path = ui.resourcePath(r.slug);
+  const path = `${CRUMBS[lang].resources.path}/${r.slug}`;
   const image = og(lang, r.slug, r.slug);
   const { meta, links } = pageMeta({
     path,
@@ -321,14 +331,7 @@ export function resourceHead(lang: Lang, r: Resource) {
       jsonLd([
         articleSchema(r, path, image),
         faqSchema(path, [{ q: r.question, a: r.answer }]),
-        breadcrumbs(
-          [
-            { name: ui.breadcrumbHome, path: ui.paths.home },
-            { name: ui.resources.eyebrow, path: ui.paths.ressources },
-            { name: r.title, path },
-          ],
-          path,
-        ),
+        breadcrumbs([CRUMBS[lang].home, CRUMBS[lang].resources, { name: r.title, path }], path),
       ]),
     ],
   };
@@ -395,11 +398,16 @@ function Prose({ block, summaryLabel }: { block: ResourceBlock; summaryLabel: st
   }
 }
 
-export function ResourcePage({ r }: { r: Resource }) {
-  const { home, site, ressources, ui } = useContent();
-  const others = ressources.ALL_RESOURCES.filter((o) => o.slug !== r.slug).slice(0, 4);
+export function ResourcePage({
+  shell,
+  blocs,
+  resources,
+  r,
+}: Interieur & { resources: ReadonlyArray<ResourceCard>; r: Resource }) {
+  const { site, ui } = shell;
+  const others = resources.filter((o) => o.slug !== r.slug).slice(0, 4);
   return (
-    <IaPage>
+    <IaPage shell={shell}>
       <PageHero
         eyebrow={r.tag}
         title={r.title}
@@ -445,7 +453,7 @@ export function ResourcePage({ r }: { r: Resource }) {
             ) : null}
             <div className="lx-article-links">
               <a href={site.bookingHref()} className="lx-btn">
-                {home.HERO.primary.label}
+                {blocs.INTITULES.booking}
               </a>
               <L to={ui.paths.fiduciaires} className="lx-link">
                 {ui.seeFiduciaires} →
@@ -455,7 +463,7 @@ export function ResourcePage({ r }: { r: Resource }) {
         </div>
       </section>
       <Posts id="suite" eyebrow={ui.readNext.eyebrow} title={ui.readNext.title} items={others} />
-      <CtaPanel />
+      <CtaPanel form={blocs.FORM} />
     </IaPage>
   );
 }

@@ -8,9 +8,12 @@ export type Lang = "fr" | "en";
 export const LANGS: ReadonlyArray<Lang> = ["fr", "en"];
 export const DEFAULT_LANG: Lang = "fr";
 
-/** La langue d'un chemin : /en et /en/... sont en anglais, tout le reste en français. */
+/**
+ * La langue d'un chemin : /en et /en/... sont en anglais, tout le reste en français. Les
+ * majuscules ne comptent pas, comme pour le routeur.
+ */
 export function langOf(pathname: string): Lang {
-  return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "fr";
+  return /^\/en(\/|$)/i.test(pathname) ? "en" : "fr";
 }
 
 /** Les pages qui existent dans les deux langues : chemin français, chemin anglais. */
@@ -30,16 +33,6 @@ export const PAGE_PAIRS: ReadonlyArray<readonly [string, string]> = [
     "/en/resources/accounting-firm-automate-bookkeeping-ai",
   ],
 ];
-
-/** Le même contenu dans l'autre langue, ou null si la page n'est pas traduite. */
-export function alternate(pathname: string): string | null {
-  const clean = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
-  for (const [fr, en] of PAGE_PAIRS) {
-    if (clean === fr) return en;
-    if (clean === en) return fr;
-  }
-  return null;
-}
 
 /** Les chemins hreflang d'une page : français, anglais, et la version par défaut (français). */
 export function alternates(pathname: string): { fr?: string; en?: string } {

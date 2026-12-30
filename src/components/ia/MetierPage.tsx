@@ -1,13 +1,21 @@
 import type { Metier } from "@/content/ia/metiers";
-import { content } from "@/content/ia/bundle";
 import { langOf } from "@/content/ia/lang";
+import type { BlocsContent, ShellContent } from "@/content/ia/shape";
 import { IaPage } from "./Shell";
 import { PageHero } from "./PageHero";
 import { Problem, Rows, Difference } from "./sections";
 import { CtaPanel, DossierCard, DossierButton } from "./forms";
 import { Faq } from "./Faq";
-import { useContent } from "./lang";
-import { pageMeta, jsonLd, webPage, faqSchema, breadcrumbs, ogImage, SITE_URL } from "@/lib/seo";
+import {
+  pageMeta,
+  jsonLd,
+  webPage,
+  faqSchema,
+  breadcrumbs,
+  ogImage,
+  CRUMBS,
+  SITE_URL,
+} from "@/lib/seo";
 
 const SERVICE_TYPE = {
   fr: "Intelligence artificielle installée sur site",
@@ -17,7 +25,6 @@ const SERVICE_TYPE = {
 /** Les balises d'une page métier : titre, description, image, graphe. La langue vient du chemin. */
 export function metierHead(metier: Metier) {
   const lang = langOf(metier.path);
-  const { ui } = content(lang);
   const seo = {
     path: metier.path,
     ...metier.seo,
@@ -36,10 +43,7 @@ export function metierHead(metier: Metier) {
         },
         faqSchema(metier.path, metier.faq),
         breadcrumbs(
-          [
-            { name: ui.breadcrumbHome, path: ui.paths.home },
-            { name: metier.hero.eyebrow.split(" · ")[0], path: metier.path },
-          ],
+          [CRUMBS[lang].home, { name: metier.hero.eyebrow.split(" · ")[0], path: metier.path }],
           metier.path,
         ),
         {
@@ -58,19 +62,26 @@ export function metierHead(metier: Metier) {
 }
 
 /**
- * Le gabarit commun aux trois pages métier, du premier écran au formulaire,
+ * Le gabarit commun aux pages métier, du premier écran au formulaire,
  * dans le système de l'accueil. Les textes restent ceux de chaque page.
  */
-export function MetierPage({ metier }: { metier: Metier }) {
-  const { home, site } = useContent();
-  const { HERO, DIFFERENCE, METHOD, FAQ } = home;
+export function MetierPage({
+  shell,
+  blocs,
+  metier,
+}: {
+  shell: ShellContent;
+  blocs: BlocsContent;
+  metier: Metier;
+}) {
+  const { INTITULES, FORM, SECURITE_DOSSIER } = blocs;
   return (
-    <IaPage>
+    <IaPage shell={shell}>
       <PageHero eyebrow={metier.hero.eyebrow} title={metier.hero.title} sub={metier.hero.sub}>
-        <a className="lx-btn" href={site.bookingHref()}>
-          {HERO.primary.label}
+        <a className="lx-btn" href={shell.site.bookingHref()}>
+          {INTITULES.booking}
         </a>
-        {metier.dossier ? <DossierButton local /> : null}
+        {metier.dossier ? <DossierButton label={SECURITE_DOSSIER.button} local /> : null}
       </PageHero>
       <Rows
         id="taches"
@@ -78,11 +89,15 @@ export function MetierPage({ metier }: { metier: Metier }) {
         title={metier.tasks.title}
         items={metier.tasks.items}
       />
-      <Problem title={metier.problem.title} blocks={metier.problem.blocks} />
+      <Problem
+        eyebrow={INTITULES.problem}
+        title={metier.problem.title}
+        blocks={metier.problem.blocks}
+      />
       <Difference
-        eyebrow={DIFFERENCE.eyebrow}
+        eyebrow={INTITULES.difference.eyebrow}
         title={metier.difference.title}
-        columns={DIFFERENCE.columns}
+        columns={INTITULES.difference.columns}
         rows={metier.difference.rows}
       />
       {metier.legal ? (
@@ -96,19 +111,20 @@ export function MetierPage({ metier }: { metier: Metier }) {
       ) : null}
       <Rows
         id="methode"
-        eyebrow={METHOD.eyebrow}
+        eyebrow={INTITULES.method.eyebrow}
         title={metier.method.title}
         items={metier.method.steps}
-        note={METHOD.guarantee}
+        note={INTITULES.method.guarantee}
       />
-      {metier.dossier ? <DossierCard /> : null}
+      {metier.dossier ? <DossierCard blocs={blocs} /> : null}
       <Faq
-        eyebrow={FAQ.eyebrow}
-        title={FAQ.title}
+        eyebrow={INTITULES.faq.eyebrow}
+        title={INTITULES.faq.title}
         entries={metier.faq}
+        dossierLabel={SECURITE_DOSSIER.button}
         dossierOnPage={metier.dossier}
       />
-      <CtaPanel title={metier.form.title} text={metier.form.text} />
+      <CtaPanel form={FORM} title={metier.form.title} text={metier.form.text} />
     </IaPage>
   );
 }

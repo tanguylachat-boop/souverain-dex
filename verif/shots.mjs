@@ -10,13 +10,17 @@
  * entières au-dessus de la barre, le menu au clavier, les questions. Puis les
  * pages intérieures, le passage d'une page à l'autre, le téléphone à
  * l'horizontale, la tablette tournée menu ouvert, le mouvement réduit, la page
- * sans script, les redirections, la 404 et les fichiers publics. Partout : un seul H1, aucun
- * débordement, aucune erreur, aucun bloc resté caché, des images décrites.
+ * sans script, une coupure réseau, les redirections, la 404 et les fichiers publics. Partout : un
+ * seul H1, aucun débordement, aucune erreur, aucun bloc resté caché, des images décrites. Et chaque
+ * page ne télécharge que ses propres textes, dans sa langue (docs/i18n.md, « Poids »).
  *
  * Captures dans verif/captures/<moteur>/. Sortie 1 si un contrôle échoue.
  */
 import { mkdirSync, rmSync } from "node:fs";
 import * as playwright from "playwright";
+import { HERO } from "../src/content/home.ts";
+import { CONTENT } from "../src/content/ia/bundle.ts";
+import { SEO_DEFAUT } from "../src/content/ia/commun.ts";
 
 const BASE = (process.env.BASE_URL ?? "http://localhost:4173").replace(/\/$/, "");
 const ENGINE = process.env.ENGINE ?? "chromium";
@@ -82,6 +86,46 @@ const FILES = [
   "/visuels/objets/verre-x-400.webp",
 ];
 
+/**
+ * Un texte de chaque fichier de contenu et les pages qui le téléchargent : le tableau de
+ * docs/i18n.md. Le texte des pages légales, écrit dans leur route, n'y est pas.
+ */
+const TEXTS = [];
+const PAGES = [];
+/** Le premier paragraphe de chaque article, que sa page n'écrit qu'une fois. */
+const BODIES = {};
+for (const [lang, { site, ui, metiers, securite, ressources }] of Object.entries(CONTENT)) {
+  const { paths, resourcePath, notFound } = ui.UI;
+  const cards = ressources.ALL_RESOURCES;
+  // L'accueil anglais est encore fait comme une page intérieure, avec une liste d'articles.
+  const home = lang === "en" ? [paths.home] : [];
+  const lists = [...home, paths.ressources, ...cards.map(({ slug }) => resourcePath(slug))];
+  const inner = [...lists, paths.fiduciaires, paths.administrations, paths.securite];
+  const all = [...new Set([...Object.values(paths), ...inner])];
+  PAGES.push(...all);
+  TEXTS.push(
+    [notFound.text, all],
+    [site.FOOTER.baseline, all],
+    [securite.SECURITE_DOSSIER.text, inner],
+    [cards[0].summary, lists],
+    [(lang === "fr" ? HERO : CONTENT.en.home.HERO).sub, [paths.home]],
+    [securite.SECURITE_HERO.sub, [paths.securite]],
+    ...metiers.METIERS.map((metier) => [metier.hero.sub, [metier.path]]),
+  );
+  for (const { slug } of cards) {
+    const dir = `../src/content/ia/${lang === "fr" ? "" : "en/"}ressources`;
+    const { ARTICLE } = await import(`${dir}/${slug}.ts`);
+    TEXTS.push([ARTICLE.answer, [resourcePath(slug)]]);
+    BODIES[resourcePath(slug)] = ARTICLE.blocks.find((block) => block.kind === "p").text;
+  }
+}
+const NOT_FOUND = {
+  "/inconnu": "fr",
+  "/ressources/inconnu": "fr",
+  "/fiduciaires/inconnu": "fr",
+  "/en/unknown": "en",
+};
+
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
@@ -94,19 +138,27 @@ const browser = await playwright[ENGINE].launch(
   ENGINE === "chromium" ? { args: ["--use-angle=metal", "--enable-gpu"] } : {},
 );
 
-/** Ouvre une page dans son propre contexte, relève ses erreurs et la referme. */
-async function visit(where, options, path, act) {
+/**
+ * Ouvre une page dans son propre contexte, relève ses erreurs et la referme. `act` reçoit la
+ * page et les fichiers JavaScript qu'elle a demandés au site.
+ */
+async function visit(where, options, path, act, status = 200) {
   const context = await browser.newContext({ locale: "fr-CH", ...options });
   const page = await context.newPage();
+  const scripts = [];
+  page.on("response", (r) => r.url().startsWith(`${BASE}/assets/`) && scripts.push(r));
   page.on("pageerror", (error) => problems.push(`${where} : ${String(error).slice(0, 160)}`));
   page.on("console", (message) => {
-    if (message.type() === "error") problems.push(`${where} : ${message.text().slice(0, 160)}`);
+    // Le navigateur signale lui-même la page 404 attendue.
+    if (message.type() !== "error") return;
+    if (status === 404 && message.location().url === BASE + path) return;
+    problems.push(`${where} : ${message.text().slice(0, 160)}`);
   });
   try {
     const response = await page.goto(BASE + path, { waitUntil: "load" });
-    check(where, response?.status() === 200, `statut ${response?.status()}`);
+    check(where, response?.status() === status, `statut ${response?.status()}`);
     await page.waitForTimeout(700);
-    await act(page);
+    await act(page, scripts);
   } catch (error) {
     problems.push(`${where} : ${String(error).slice(0, 200)}`);
   }
@@ -137,6 +189,22 @@ async function walk(page) {
     }
   });
   await page.waitForTimeout(900);
+}
+
+/** Le plus long morceau d'une phrase écrit tel quel dans un fichier JavaScript et dans le HTML. */
+const plain = (text) => {
+  const parts = text.split(/[^\p{L}\p{N} ,.()-]/u).map((part) => part.trim());
+  return parts.sort((a, b) => b.length - a.length)[0];
+};
+
+/** La page télécharge les textes qui lui sont destinés, et aucun autre. */
+async function onlyOwnText(path, scripts) {
+  const code = (await Promise.all(scripts.map((r) => r.text()))).join("\n");
+  for (const [text, pages] of TEXTS) {
+    const loaded = code.includes(plain(text));
+    const what = `« ${text.slice(0, 60)}... » ${loaded ? "" : "non "}téléchargé`;
+    check(path, loaded === pages.includes(path), what);
+  }
 }
 
 /** Ce qui doit être vrai sur toutes les pages. */
@@ -292,6 +360,8 @@ const jobs = [
       await page.waitForTimeout(150);
       const y = await page.evaluate(() => Math.round(window.scrollY));
       check("navigation", y === 0, `la nouvelle page s'ouvre à ${y}px du haut`);
+      const title = await page.title();
+      check("navigation", title === CONTENT.fr.metiers.METIERS[0].seo.title, `titre « ${title} »`);
       for (let visits = 0; visits < 3; visits++) {
         await page.click(".lx-brand");
         await page.waitForSelector("#journee");
@@ -302,6 +372,86 @@ const jobs = [
         await page.waitForSelector("#page-title");
       }
     }),
+  // Le sélecteur de langue change toute la page : textes, titre, langue du document. Tant que la
+  // nouvelle page charge, il pointe toujours vers elle : un second clic n'annule pas le premier.
+  () =>
+    visit("langue", SCREENS.bureau, "/fiduciaires", async (page) => {
+      const { site, metiers } = CONTENT.en;
+      await page.route("**/assets/**", async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        await route.continue();
+      });
+      await page.click(".lx-lang");
+      await page.waitForTimeout(150);
+      const href = await page.getAttribute(".lx-lang", "href");
+      check("langue", href === "/en/fiduciaries", `pendant le chargement, vers ${href}`);
+      await page.waitForFunction(() => document.documentElement.lang === "en");
+      await page.waitForFunction(
+        (h1) => document.querySelector("h1").textContent === h1,
+        metiers.METIERS[0].hero.title,
+      );
+      const seen = await page.evaluate(() => ({
+        lang: document.documentElement.lang,
+        nav: document.querySelector(".lx-nav a").textContent,
+      }));
+      const title = await page.title();
+      check("langue", seen.lang === "en", `<html lang="${seen.lang}">`);
+      check("langue", seen.nav === site.NAV.links[0].label, `menu « ${seen.nav} »`);
+      check("langue", title === metiers.METIERS[0].seo.title, `titre « ${title} »`);
+    }),
+  ...PAGES.map(
+    (path) => () =>
+      visit(path, SCREENS.bureau, path, async (page, scripts) => {
+        await onlyOwnText(path, scripts);
+        const canonical = await page.getAttribute("link[rel=canonical]", "href");
+        check(path, new URL(canonical).pathname === path, `canonique ${canonical}`);
+        if (!BODIES[path]) return;
+        const html = await (await page.request.get(BASE + path)).text();
+        const times = html.split(plain(BODIES[path])).length - 1;
+        check(path, times === 1, `texte de l'article écrit ${times} fois dans le HTML`);
+      }),
+  ),
+  // Le réseau tombe au moment d'un clic, puis revient : un appui suffit à retrouver la page, deux si
+  // le rechargement perd encore un fichier. Hors ligne, Chromium remplace l'écran d'erreur du site par
+  // le sien : on recharge.
+  ...[1, 2].map((presses) => () => {
+    const where = `coupure, ${presses} appui(s)`;
+    return visit(where, SCREENS.iphone, "/ressources", async (page) => {
+      const [{ slug, title }] = CONTENT.fr.ressources.ALL_RESOURCES;
+      // Les erreurs de réseau sont attendues ici.
+      page.removeAllListeners("console").removeAllListeners("pageerror");
+      await page.context().setOffline(true);
+      await page.click(`a[href="/ressources/${slug}"]`);
+      await page.waitForTimeout(1000);
+      await page.context().setOffline(false);
+      if (presses === 2) await page.route(`**/assets/${slug}-*`, (r) => r.abort(), { times: 1 });
+      const retry = page.getByRole("button", { name: "Réessayer" });
+      for (let i = 0; i < presses; i++) {
+        if (await retry.count()) {
+          const shown = await page.title();
+          check(where, shown !== SEO_DEFAUT.title, `titre « ${shown} »`);
+          await retry.click();
+        } else await page.reload();
+        await page.waitForTimeout(1500);
+      }
+      const h1 = (await page.textContent("h1")).replaceAll("\u00a0", " ");
+      check(where, h1 === title, `« ${h1} »`);
+      await page.click(".lx-menu-toggle", { timeout: 3000 });
+      check(where, await page.isVisible("#lx-menu"), "la page est revenue, mais sans vie");
+    });
+  }),
+  // La 404 charge ses textes à part : dans la langue du chemin, et vivante (le menu s'ouvre).
+  ...Object.entries(NOT_FOUND).map(([path, lang]) => () => {
+    const act = async (page) => {
+      const title = await page.textContent("h1");
+      check(path, title === CONTENT[lang].ui.UI.notFound.title, `H1 « ${title} »`);
+      const shown = await page.title();
+      check(path, shown === SEO_DEFAUT.title, `titre « ${shown} »`);
+      await page.click(".lx-menu-toggle");
+      check(path, await page.isVisible("#lx-menu"), "le menu ne s'ouvre pas");
+    };
+    return visit(path, SCREENS.iphone, path, act, 404);
+  }),
   () =>
     visit("articles", SCREENS.iphone, "/ressources/ia-locale-entreprise-suisse", async (page) => {
       const title = await page.textContent("h1");
@@ -367,7 +517,6 @@ const jobs = [
         const response = await get(path);
         check(path, response.status() === 200, `statut ${response.status()}`);
       }),
-      get("/ressources/inconnu").then((r) => check("404", r.status() === 404, `${r.status()}`)),
     ]);
     await context.close();
   },

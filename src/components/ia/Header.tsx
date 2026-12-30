@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { alternate } from "@/content/ia/lang";
+import { alternates } from "@/content/ia/lang";
 import { Marque } from "./ds";
 import { followScroll } from "./effects";
 import { L, useContent } from "./lang";
@@ -21,8 +21,8 @@ export function Header() {
   const menuRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef(false);
-  const switchTo = alternate(pathname) ?? (lang === "fr" ? "/en" : "/");
   const otherLang = lang === "fr" ? "en" : "fr";
+  const switchTo = alternates(pathname)[otherLang] ?? (lang === "fr" ? "/en" : "/");
   const booking = site.bookingHref();
 
   function closeMenu(focusToggle: boolean) {

@@ -31,9 +31,20 @@ import { Route as EnPublicAdministrationsRouteImport } from './routes/en.public-
 import { Route as EnSecurityRouteImport } from './routes/en.security'
 import { Route as EnSmesRouteImport } from './routes/en.smes'
 import { Route as RessourcesIndexRouteImport } from './routes/ressources.index'
-import { Route as RessourcesSlugRouteImport } from './routes/ressources.$slug'
+import { Route as RessourcesChatgptCopilotOuAgentSurMesureRouteImport } from './routes/ressources.chatgpt-copilot-ou-agent-sur-mesure'
+import { Route as RessourcesChatgptNlpdEntrepriseRouteImport } from './routes/ressources.chatgpt-nlpd-entreprise'
+import { Route as RessourcesCombienCouteUneAutomatisationIaPmeSuisseRouteImport } from './routes/ressources.combien-coute-une-automatisation-ia-pme-suisse'
+import { Route as RessourcesFiduciaireAutomatiserSaisiePiecesIaRouteImport } from './routes/ressources.fiduciaire-automatiser-saisie-pieces-ia'
+import { Route as RessourcesIaLocaleEntrepriseSuisseRouteImport } from './routes/ressources.ia-locale-entreprise-suisse'
+import { Route as RessourcesMesurerLeTempsQuUneTacheCouteVraimentRouteImport } from './routes/ressources.mesurer-le-temps-qu-une-tache-coute-vraiment'
+import { Route as RessourcesOuViventVosDonneesQuandVousUtilisezLiaRouteImport } from './routes/ressources.ou-vivent-vos-donnees-quand-vous-utilisez-lia'
+import { Route as RessourcesPlateformeAutomatisationOuCodeRouteImport } from './routes/ressources.plateforme-automatisation-ou-code'
+import { Route as RessourcesSecretProfessionnelIaRouteImport } from './routes/ressources.secret-professionnel-ia'
 import { Route as EnResourcesIndexRouteImport } from './routes/en.resources.index'
-import { Route as EnResourcesSlugRouteImport } from './routes/en.resources.$slug'
+import { Route as EnResourcesAccountingFirmAutomateBookkeepingAiRouteImport } from './routes/en.resources.accounting-firm-automate-bookkeeping-ai'
+import { Route as EnResourcesChatgptSwissDataProtectionActRouteImport } from './routes/en.resources.chatgpt-swiss-data-protection-act'
+import { Route as EnResourcesLocalAiSwitzerlandRouteImport } from './routes/en.resources.local-ai-switzerland'
+import { Route as EnResourcesProfessionalSecrecyAiRouteImport } from './routes/en.resources.professional-secrecy-ai'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -146,21 +157,89 @@ const RessourcesIndexRoute = RessourcesIndexRouteImport.update({
   path: '/ressources/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RessourcesSlugRoute = RessourcesSlugRouteImport.update({
-  id: '/ressources/$slug',
-  path: '/ressources/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const RessourcesChatgptCopilotOuAgentSurMesureRoute =
+  RessourcesChatgptCopilotOuAgentSurMesureRouteImport.update({
+    id: '/ressources/chatgpt-copilot-ou-agent-sur-mesure',
+    path: '/ressources/chatgpt-copilot-ou-agent-sur-mesure',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RessourcesChatgptNlpdEntrepriseRoute =
+  RessourcesChatgptNlpdEntrepriseRouteImport.update({
+    id: '/ressources/chatgpt-nlpd-entreprise',
+    path: '/ressources/chatgpt-nlpd-entreprise',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RessourcesCombienCouteUneAutomatisationIaPmeSuisseRoute =
+  RessourcesCombienCouteUneAutomatisationIaPmeSuisseRouteImport.update({
+    id: '/ressources/combien-coute-une-automatisation-ia-pme-suisse',
+    path: '/ressources/combien-coute-une-automatisation-ia-pme-suisse',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RessourcesFiduciaireAutomatiserSaisiePiecesIaRoute =
+  RessourcesFiduciaireAutomatiserSaisiePiecesIaRouteImport.update({
+    id: '/ressources/fiduciaire-automatiser-saisie-pieces-ia',
+    path: '/ressources/fiduciaire-automatiser-saisie-pieces-ia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RessourcesIaLocaleEntrepriseSuisseRoute =
+  RessourcesIaLocaleEntrepriseSuisseRouteImport.update({
+    id: '/ressources/ia-locale-entreprise-suisse',
+    path: '/ressources/ia-locale-entreprise-suisse',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RessourcesMesurerLeTempsQuUneTacheCouteVraimentRoute =
+  RessourcesMesurerLeTempsQuUneTacheCouteVraimentRouteImport.update({
+    id: '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment',
+    path: '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RessourcesOuViventVosDonneesQuandVousUtilisezLiaRoute =
+  RessourcesOuViventVosDonneesQuandVousUtilisezLiaRouteImport.update({
+    id: '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia',
+    path: '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RessourcesPlateformeAutomatisationOuCodeRoute =
+  RessourcesPlateformeAutomatisationOuCodeRouteImport.update({
+    id: '/ressources/plateforme-automatisation-ou-code',
+    path: '/ressources/plateforme-automatisation-ou-code',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const RessourcesSecretProfessionnelIaRoute =
+  RessourcesSecretProfessionnelIaRouteImport.update({
+    id: '/ressources/secret-professionnel-ia',
+    path: '/ressources/secret-professionnel-ia',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const EnResourcesIndexRoute = EnResourcesIndexRouteImport.update({
   id: '/en/resources/',
   path: '/en/resources/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EnResourcesSlugRoute = EnResourcesSlugRouteImport.update({
-  id: '/en/resources/$slug',
-  path: '/en/resources/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const EnResourcesAccountingFirmAutomateBookkeepingAiRoute =
+  EnResourcesAccountingFirmAutomateBookkeepingAiRouteImport.update({
+    id: '/en/resources/accounting-firm-automate-bookkeeping-ai',
+    path: '/en/resources/accounting-firm-automate-bookkeeping-ai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const EnResourcesChatgptSwissDataProtectionActRoute =
+  EnResourcesChatgptSwissDataProtectionActRouteImport.update({
+    id: '/en/resources/chatgpt-swiss-data-protection-act',
+    path: '/en/resources/chatgpt-swiss-data-protection-act',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const EnResourcesLocalAiSwitzerlandRoute =
+  EnResourcesLocalAiSwitzerlandRouteImport.update({
+    id: '/en/resources/local-ai-switzerland',
+    path: '/en/resources/local-ai-switzerland',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const EnResourcesProfessionalSecrecyAiRoute =
+  EnResourcesProfessionalSecrecyAiRouteImport.update({
+    id: '/en/resources/professional-secrecy-ai',
+    path: '/en/resources/professional-secrecy-ai',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -182,11 +261,22 @@ export interface FileRoutesByFullPath {
   '/en/public-administrations': typeof EnPublicAdministrationsRoute
   '/en/security': typeof EnSecurityRoute
   '/en/smes': typeof EnSmesRoute
-  '/ressources/$slug': typeof RessourcesSlugRoute
+  '/ressources/chatgpt-copilot-ou-agent-sur-mesure': typeof RessourcesChatgptCopilotOuAgentSurMesureRoute
+  '/ressources/chatgpt-nlpd-entreprise': typeof RessourcesChatgptNlpdEntrepriseRoute
+  '/ressources/combien-coute-une-automatisation-ia-pme-suisse': typeof RessourcesCombienCouteUneAutomatisationIaPmeSuisseRoute
+  '/ressources/fiduciaire-automatiser-saisie-pieces-ia': typeof RessourcesFiduciaireAutomatiserSaisiePiecesIaRoute
+  '/ressources/ia-locale-entreprise-suisse': typeof RessourcesIaLocaleEntrepriseSuisseRoute
+  '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment': typeof RessourcesMesurerLeTempsQuUneTacheCouteVraimentRoute
+  '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia': typeof RessourcesOuViventVosDonneesQuandVousUtilisezLiaRoute
+  '/ressources/plateforme-automatisation-ou-code': typeof RessourcesPlateformeAutomatisationOuCodeRoute
+  '/ressources/secret-professionnel-ia': typeof RessourcesSecretProfessionnelIaRoute
   '/blog/': typeof BlogIndexRoute
   '/en/': typeof EnIndexRoute
   '/ressources/': typeof RessourcesIndexRoute
-  '/en/resources/$slug': typeof EnResourcesSlugRoute
+  '/en/resources/accounting-firm-automate-bookkeeping-ai': typeof EnResourcesAccountingFirmAutomateBookkeepingAiRoute
+  '/en/resources/chatgpt-swiss-data-protection-act': typeof EnResourcesChatgptSwissDataProtectionActRoute
+  '/en/resources/local-ai-switzerland': typeof EnResourcesLocalAiSwitzerlandRoute
+  '/en/resources/professional-secrecy-ai': typeof EnResourcesProfessionalSecrecyAiRoute
   '/en/resources/': typeof EnResourcesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -209,11 +299,22 @@ export interface FileRoutesByTo {
   '/en/public-administrations': typeof EnPublicAdministrationsRoute
   '/en/security': typeof EnSecurityRoute
   '/en/smes': typeof EnSmesRoute
-  '/ressources/$slug': typeof RessourcesSlugRoute
+  '/ressources/chatgpt-copilot-ou-agent-sur-mesure': typeof RessourcesChatgptCopilotOuAgentSurMesureRoute
+  '/ressources/chatgpt-nlpd-entreprise': typeof RessourcesChatgptNlpdEntrepriseRoute
+  '/ressources/combien-coute-une-automatisation-ia-pme-suisse': typeof RessourcesCombienCouteUneAutomatisationIaPmeSuisseRoute
+  '/ressources/fiduciaire-automatiser-saisie-pieces-ia': typeof RessourcesFiduciaireAutomatiserSaisiePiecesIaRoute
+  '/ressources/ia-locale-entreprise-suisse': typeof RessourcesIaLocaleEntrepriseSuisseRoute
+  '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment': typeof RessourcesMesurerLeTempsQuUneTacheCouteVraimentRoute
+  '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia': typeof RessourcesOuViventVosDonneesQuandVousUtilisezLiaRoute
+  '/ressources/plateforme-automatisation-ou-code': typeof RessourcesPlateformeAutomatisationOuCodeRoute
+  '/ressources/secret-professionnel-ia': typeof RessourcesSecretProfessionnelIaRoute
   '/blog': typeof BlogIndexRoute
   '/en': typeof EnIndexRoute
   '/ressources': typeof RessourcesIndexRoute
-  '/en/resources/$slug': typeof EnResourcesSlugRoute
+  '/en/resources/accounting-firm-automate-bookkeeping-ai': typeof EnResourcesAccountingFirmAutomateBookkeepingAiRoute
+  '/en/resources/chatgpt-swiss-data-protection-act': typeof EnResourcesChatgptSwissDataProtectionActRoute
+  '/en/resources/local-ai-switzerland': typeof EnResourcesLocalAiSwitzerlandRoute
+  '/en/resources/professional-secrecy-ai': typeof EnResourcesProfessionalSecrecyAiRoute
   '/en/resources': typeof EnResourcesIndexRoute
 }
 export interface FileRoutesById {
@@ -237,11 +338,22 @@ export interface FileRoutesById {
   '/en/public-administrations': typeof EnPublicAdministrationsRoute
   '/en/security': typeof EnSecurityRoute
   '/en/smes': typeof EnSmesRoute
-  '/ressources/$slug': typeof RessourcesSlugRoute
+  '/ressources/chatgpt-copilot-ou-agent-sur-mesure': typeof RessourcesChatgptCopilotOuAgentSurMesureRoute
+  '/ressources/chatgpt-nlpd-entreprise': typeof RessourcesChatgptNlpdEntrepriseRoute
+  '/ressources/combien-coute-une-automatisation-ia-pme-suisse': typeof RessourcesCombienCouteUneAutomatisationIaPmeSuisseRoute
+  '/ressources/fiduciaire-automatiser-saisie-pieces-ia': typeof RessourcesFiduciaireAutomatiserSaisiePiecesIaRoute
+  '/ressources/ia-locale-entreprise-suisse': typeof RessourcesIaLocaleEntrepriseSuisseRoute
+  '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment': typeof RessourcesMesurerLeTempsQuUneTacheCouteVraimentRoute
+  '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia': typeof RessourcesOuViventVosDonneesQuandVousUtilisezLiaRoute
+  '/ressources/plateforme-automatisation-ou-code': typeof RessourcesPlateformeAutomatisationOuCodeRoute
+  '/ressources/secret-professionnel-ia': typeof RessourcesSecretProfessionnelIaRoute
   '/blog/': typeof BlogIndexRoute
   '/en/': typeof EnIndexRoute
   '/ressources/': typeof RessourcesIndexRoute
-  '/en/resources/$slug': typeof EnResourcesSlugRoute
+  '/en/resources/accounting-firm-automate-bookkeeping-ai': typeof EnResourcesAccountingFirmAutomateBookkeepingAiRoute
+  '/en/resources/chatgpt-swiss-data-protection-act': typeof EnResourcesChatgptSwissDataProtectionActRoute
+  '/en/resources/local-ai-switzerland': typeof EnResourcesLocalAiSwitzerlandRoute
+  '/en/resources/professional-secrecy-ai': typeof EnResourcesProfessionalSecrecyAiRoute
   '/en/resources/': typeof EnResourcesIndexRoute
 }
 export interface FileRouteTypes {
@@ -266,11 +378,22 @@ export interface FileRouteTypes {
     | '/en/public-administrations'
     | '/en/security'
     | '/en/smes'
-    | '/ressources/$slug'
+    | '/ressources/chatgpt-copilot-ou-agent-sur-mesure'
+    | '/ressources/chatgpt-nlpd-entreprise'
+    | '/ressources/combien-coute-une-automatisation-ia-pme-suisse'
+    | '/ressources/fiduciaire-automatiser-saisie-pieces-ia'
+    | '/ressources/ia-locale-entreprise-suisse'
+    | '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment'
+    | '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia'
+    | '/ressources/plateforme-automatisation-ou-code'
+    | '/ressources/secret-professionnel-ia'
     | '/blog/'
     | '/en/'
     | '/ressources/'
-    | '/en/resources/$slug'
+    | '/en/resources/accounting-firm-automate-bookkeeping-ai'
+    | '/en/resources/chatgpt-swiss-data-protection-act'
+    | '/en/resources/local-ai-switzerland'
+    | '/en/resources/professional-secrecy-ai'
     | '/en/resources/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -293,11 +416,22 @@ export interface FileRouteTypes {
     | '/en/public-administrations'
     | '/en/security'
     | '/en/smes'
-    | '/ressources/$slug'
+    | '/ressources/chatgpt-copilot-ou-agent-sur-mesure'
+    | '/ressources/chatgpt-nlpd-entreprise'
+    | '/ressources/combien-coute-une-automatisation-ia-pme-suisse'
+    | '/ressources/fiduciaire-automatiser-saisie-pieces-ia'
+    | '/ressources/ia-locale-entreprise-suisse'
+    | '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment'
+    | '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia'
+    | '/ressources/plateforme-automatisation-ou-code'
+    | '/ressources/secret-professionnel-ia'
     | '/blog'
     | '/en'
     | '/ressources'
-    | '/en/resources/$slug'
+    | '/en/resources/accounting-firm-automate-bookkeeping-ai'
+    | '/en/resources/chatgpt-swiss-data-protection-act'
+    | '/en/resources/local-ai-switzerland'
+    | '/en/resources/professional-secrecy-ai'
     | '/en/resources'
   id:
     | '__root__'
@@ -320,11 +454,22 @@ export interface FileRouteTypes {
     | '/en/public-administrations'
     | '/en/security'
     | '/en/smes'
-    | '/ressources/$slug'
+    | '/ressources/chatgpt-copilot-ou-agent-sur-mesure'
+    | '/ressources/chatgpt-nlpd-entreprise'
+    | '/ressources/combien-coute-une-automatisation-ia-pme-suisse'
+    | '/ressources/fiduciaire-automatiser-saisie-pieces-ia'
+    | '/ressources/ia-locale-entreprise-suisse'
+    | '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment'
+    | '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia'
+    | '/ressources/plateforme-automatisation-ou-code'
+    | '/ressources/secret-professionnel-ia'
     | '/blog/'
     | '/en/'
     | '/ressources/'
-    | '/en/resources/$slug'
+    | '/en/resources/accounting-firm-automate-bookkeeping-ai'
+    | '/en/resources/chatgpt-swiss-data-protection-act'
+    | '/en/resources/local-ai-switzerland'
+    | '/en/resources/professional-secrecy-ai'
     | '/en/resources/'
   fileRoutesById: FileRoutesById
 }
@@ -348,11 +493,22 @@ export interface RootRouteChildren {
   EnPublicAdministrationsRoute: typeof EnPublicAdministrationsRoute
   EnSecurityRoute: typeof EnSecurityRoute
   EnSmesRoute: typeof EnSmesRoute
-  RessourcesSlugRoute: typeof RessourcesSlugRoute
+  RessourcesChatgptCopilotOuAgentSurMesureRoute: typeof RessourcesChatgptCopilotOuAgentSurMesureRoute
+  RessourcesChatgptNlpdEntrepriseRoute: typeof RessourcesChatgptNlpdEntrepriseRoute
+  RessourcesCombienCouteUneAutomatisationIaPmeSuisseRoute: typeof RessourcesCombienCouteUneAutomatisationIaPmeSuisseRoute
+  RessourcesFiduciaireAutomatiserSaisiePiecesIaRoute: typeof RessourcesFiduciaireAutomatiserSaisiePiecesIaRoute
+  RessourcesIaLocaleEntrepriseSuisseRoute: typeof RessourcesIaLocaleEntrepriseSuisseRoute
+  RessourcesMesurerLeTempsQuUneTacheCouteVraimentRoute: typeof RessourcesMesurerLeTempsQuUneTacheCouteVraimentRoute
+  RessourcesOuViventVosDonneesQuandVousUtilisezLiaRoute: typeof RessourcesOuViventVosDonneesQuandVousUtilisezLiaRoute
+  RessourcesPlateformeAutomatisationOuCodeRoute: typeof RessourcesPlateformeAutomatisationOuCodeRoute
+  RessourcesSecretProfessionnelIaRoute: typeof RessourcesSecretProfessionnelIaRoute
   BlogIndexRoute: typeof BlogIndexRoute
   EnIndexRoute: typeof EnIndexRoute
   RessourcesIndexRoute: typeof RessourcesIndexRoute
-  EnResourcesSlugRoute: typeof EnResourcesSlugRoute
+  EnResourcesAccountingFirmAutomateBookkeepingAiRoute: typeof EnResourcesAccountingFirmAutomateBookkeepingAiRoute
+  EnResourcesChatgptSwissDataProtectionActRoute: typeof EnResourcesChatgptSwissDataProtectionActRoute
+  EnResourcesLocalAiSwitzerlandRoute: typeof EnResourcesLocalAiSwitzerlandRoute
+  EnResourcesProfessionalSecrecyAiRoute: typeof EnResourcesProfessionalSecrecyAiRoute
   EnResourcesIndexRoute: typeof EnResourcesIndexRoute
 }
 
@@ -512,11 +668,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RessourcesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ressources/$slug': {
-      id: '/ressources/$slug'
-      path: '/ressources/$slug'
-      fullPath: '/ressources/$slug'
-      preLoaderRoute: typeof RessourcesSlugRouteImport
+    '/ressources/chatgpt-copilot-ou-agent-sur-mesure': {
+      id: '/ressources/chatgpt-copilot-ou-agent-sur-mesure'
+      path: '/ressources/chatgpt-copilot-ou-agent-sur-mesure'
+      fullPath: '/ressources/chatgpt-copilot-ou-agent-sur-mesure'
+      preLoaderRoute: typeof RessourcesChatgptCopilotOuAgentSurMesureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ressources/chatgpt-nlpd-entreprise': {
+      id: '/ressources/chatgpt-nlpd-entreprise'
+      path: '/ressources/chatgpt-nlpd-entreprise'
+      fullPath: '/ressources/chatgpt-nlpd-entreprise'
+      preLoaderRoute: typeof RessourcesChatgptNlpdEntrepriseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ressources/combien-coute-une-automatisation-ia-pme-suisse': {
+      id: '/ressources/combien-coute-une-automatisation-ia-pme-suisse'
+      path: '/ressources/combien-coute-une-automatisation-ia-pme-suisse'
+      fullPath: '/ressources/combien-coute-une-automatisation-ia-pme-suisse'
+      preLoaderRoute: typeof RessourcesCombienCouteUneAutomatisationIaPmeSuisseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ressources/fiduciaire-automatiser-saisie-pieces-ia': {
+      id: '/ressources/fiduciaire-automatiser-saisie-pieces-ia'
+      path: '/ressources/fiduciaire-automatiser-saisie-pieces-ia'
+      fullPath: '/ressources/fiduciaire-automatiser-saisie-pieces-ia'
+      preLoaderRoute: typeof RessourcesFiduciaireAutomatiserSaisiePiecesIaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ressources/ia-locale-entreprise-suisse': {
+      id: '/ressources/ia-locale-entreprise-suisse'
+      path: '/ressources/ia-locale-entreprise-suisse'
+      fullPath: '/ressources/ia-locale-entreprise-suisse'
+      preLoaderRoute: typeof RessourcesIaLocaleEntrepriseSuisseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment': {
+      id: '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment'
+      path: '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment'
+      fullPath: '/ressources/mesurer-le-temps-qu-une-tache-coute-vraiment'
+      preLoaderRoute: typeof RessourcesMesurerLeTempsQuUneTacheCouteVraimentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia': {
+      id: '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia'
+      path: '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia'
+      fullPath: '/ressources/ou-vivent-vos-donnees-quand-vous-utilisez-lia'
+      preLoaderRoute: typeof RessourcesOuViventVosDonneesQuandVousUtilisezLiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ressources/plateforme-automatisation-ou-code': {
+      id: '/ressources/plateforme-automatisation-ou-code'
+      path: '/ressources/plateforme-automatisation-ou-code'
+      fullPath: '/ressources/plateforme-automatisation-ou-code'
+      preLoaderRoute: typeof RessourcesPlateformeAutomatisationOuCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ressources/secret-professionnel-ia': {
+      id: '/ressources/secret-professionnel-ia'
+      path: '/ressources/secret-professionnel-ia'
+      fullPath: '/ressources/secret-professionnel-ia'
+      preLoaderRoute: typeof RessourcesSecretProfessionnelIaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en/resources/': {
@@ -526,11 +738,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnResourcesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/en/resources/$slug': {
-      id: '/en/resources/$slug'
-      path: '/en/resources/$slug'
-      fullPath: '/en/resources/$slug'
-      preLoaderRoute: typeof EnResourcesSlugRouteImport
+    '/en/resources/accounting-firm-automate-bookkeeping-ai': {
+      id: '/en/resources/accounting-firm-automate-bookkeeping-ai'
+      path: '/en/resources/accounting-firm-automate-bookkeeping-ai'
+      fullPath: '/en/resources/accounting-firm-automate-bookkeeping-ai'
+      preLoaderRoute: typeof EnResourcesAccountingFirmAutomateBookkeepingAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/resources/chatgpt-swiss-data-protection-act': {
+      id: '/en/resources/chatgpt-swiss-data-protection-act'
+      path: '/en/resources/chatgpt-swiss-data-protection-act'
+      fullPath: '/en/resources/chatgpt-swiss-data-protection-act'
+      preLoaderRoute: typeof EnResourcesChatgptSwissDataProtectionActRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/resources/local-ai-switzerland': {
+      id: '/en/resources/local-ai-switzerland'
+      path: '/en/resources/local-ai-switzerland'
+      fullPath: '/en/resources/local-ai-switzerland'
+      preLoaderRoute: typeof EnResourcesLocalAiSwitzerlandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/resources/professional-secrecy-ai': {
+      id: '/en/resources/professional-secrecy-ai'
+      path: '/en/resources/professional-secrecy-ai'
+      fullPath: '/en/resources/professional-secrecy-ai'
+      preLoaderRoute: typeof EnResourcesProfessionalSecrecyAiRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -556,11 +789,31 @@ const rootRouteChildren: RootRouteChildren = {
   EnPublicAdministrationsRoute: EnPublicAdministrationsRoute,
   EnSecurityRoute: EnSecurityRoute,
   EnSmesRoute: EnSmesRoute,
-  RessourcesSlugRoute: RessourcesSlugRoute,
+  RessourcesChatgptCopilotOuAgentSurMesureRoute:
+    RessourcesChatgptCopilotOuAgentSurMesureRoute,
+  RessourcesChatgptNlpdEntrepriseRoute: RessourcesChatgptNlpdEntrepriseRoute,
+  RessourcesCombienCouteUneAutomatisationIaPmeSuisseRoute:
+    RessourcesCombienCouteUneAutomatisationIaPmeSuisseRoute,
+  RessourcesFiduciaireAutomatiserSaisiePiecesIaRoute:
+    RessourcesFiduciaireAutomatiserSaisiePiecesIaRoute,
+  RessourcesIaLocaleEntrepriseSuisseRoute:
+    RessourcesIaLocaleEntrepriseSuisseRoute,
+  RessourcesMesurerLeTempsQuUneTacheCouteVraimentRoute:
+    RessourcesMesurerLeTempsQuUneTacheCouteVraimentRoute,
+  RessourcesOuViventVosDonneesQuandVousUtilisezLiaRoute:
+    RessourcesOuViventVosDonneesQuandVousUtilisezLiaRoute,
+  RessourcesPlateformeAutomatisationOuCodeRoute:
+    RessourcesPlateformeAutomatisationOuCodeRoute,
+  RessourcesSecretProfessionnelIaRoute: RessourcesSecretProfessionnelIaRoute,
   BlogIndexRoute: BlogIndexRoute,
   EnIndexRoute: EnIndexRoute,
   RessourcesIndexRoute: RessourcesIndexRoute,
-  EnResourcesSlugRoute: EnResourcesSlugRoute,
+  EnResourcesAccountingFirmAutomateBookkeepingAiRoute:
+    EnResourcesAccountingFirmAutomateBookkeepingAiRoute,
+  EnResourcesChatgptSwissDataProtectionActRoute:
+    EnResourcesChatgptSwissDataProtectionActRoute,
+  EnResourcesLocalAiSwitzerlandRoute: EnResourcesLocalAiSwitzerlandRoute,
+  EnResourcesProfessionalSecrecyAiRoute: EnResourcesProfessionalSecrecyAiRoute,
   EnResourcesIndexRoute: EnResourcesIndexRoute,
 }
 export const routeTree = rootRouteImport

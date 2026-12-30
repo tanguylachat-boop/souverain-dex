@@ -13,16 +13,18 @@ export function Faq({
   eyebrow,
   title,
   entries,
+  dossierLabel,
   dossierOnPage = false,
 }: {
   id?: string;
   eyebrow: string;
   title: string;
   entries: ReadonlyArray<{ q: string; a: string; dossier?: boolean }>;
+  /** Le lien ajouté aux réponses marquées `dossier`. */
+  dossierLabel: string;
   dossierOnPage?: boolean;
 }) {
-  const { securite, ui } = useContent();
-  const button = securite.SECURITE_DOSSIER.button;
+  const { ui } = useContent();
   return (
     <Section id={id} label={eyebrow} title={title}>
       <div className="lx-faq">
@@ -39,10 +41,10 @@ export function Faq({
                 <>
                   {" "}
                   {dossierOnPage ? (
-                    <a href="#dossier">{button}</a>
+                    <a href="#dossier">{dossierLabel}</a>
                   ) : (
                     <L to={ui.paths.securite} hash="dossier">
-                      {button}
+                      {dossierLabel}
                     </L>
                   )}
                 </>

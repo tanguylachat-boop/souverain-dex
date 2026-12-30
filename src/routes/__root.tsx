@@ -2,55 +2,23 @@ import {
   Outlet,
   createRootRoute,
   HeadContent,
+  lazyRouteComponent,
   Scripts,
   useRouterState,
 } from "@tanstack/react-router";
 
 import "../styles.css";
-import { WEBSITE, ORGANIZATION, FOUNDER, jsonLd } from "@/lib/seo";
-import { IaPage } from "@/components/ia/Shell";
-import { L, useContent } from "@/components/ia/lang";
+import { WEBSITE, ORGANIZATION, FOUNDER, inLanguage, jsonLd } from "@/lib/seo";
+import { SEO_DEFAUT } from "@/content/ia/commun";
 import { langOf } from "@/content/ia/lang";
-import { CONTENT } from "@/content/ia/bundle";
-import { SEO } from "@/content/home";
 
 /**
  * La coque racine. Seul ce qui vaut pour tout le site vit ici : la feuille
  * de style, la police, la mesure d'audience et le graphe de l'éditeur. Les
  * titres, descriptions et canoniques appartiennent à chaque route. La langue
- * de `<html>` suit le chemin : /en et ses pages sont en anglais.
+ * de `<html>` suit le chemin : /en et ses pages sont en anglais. Ce fichier est
+ * dans le chunk principal : il n'importe aucun texte de page.
  */
-
-function NotFoundComponent() {
-  const { ui, site } = useContent();
-  return (
-    <IaPage>
-      <section className="lx-pagehead" aria-labelledby="nf-title">
-        <div className="lx-container">
-          <p className="lx-label">{ui.notFound.eyebrow}</p>
-          <h1 id="nf-title" className="lx-h1 lx-pagehead-title">
-            {ui.notFound.title}
-          </h1>
-          <p className="lx-text lx-pagehead-sub">{ui.notFound.text}</p>
-          <ul className="lx-pagehead-links">
-            <li>
-              <L to={ui.paths.home} className="lx-link">
-                {ui.breadcrumbHome} →
-              </L>
-            </li>
-            {site.NAV.links.map((l) => (
-              <li key={l.label}>
-                <L to={l.to} hash={"hash" in l ? l.hash : undefined} className="lx-link">
-                  {l.label} →
-                </L>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </IaPage>
-  );
-}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -59,8 +27,8 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#050820" },
       // Valeurs par défaut (page 404, erreur) : chaque route les remplace.
-      { title: CONTENT.fr.ui.UI.notFound.seoTitle },
-      { name: "description", content: SEO.description },
+      { title: SEO_DEFAUT.title },
+      { name: "description", content: SEO_DEFAUT.description },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -93,14 +61,13 @@ export const Route = createRootRoute({
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: lazyRouteComponent(() => import("@/components/ia/NotFound"), "NotFound"),
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const lang = langOf(pathname);
   return (
-    <html lang={CONTENT[lang].ui.UI.htmlLang}>
+    <html lang={inLanguage(langOf(pathname))}>
       <head>
         <HeadContent />
       </head>

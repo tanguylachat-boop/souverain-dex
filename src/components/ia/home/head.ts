@@ -1,4 +1,3 @@
-import { SEO, faqEntries } from "@/content/home";
 import { pageMeta, jsonLd, webPage, faqSchema, ogImage } from "@/lib/seo";
 
 /**
@@ -6,9 +5,10 @@ import { pageMeta, jsonLd, webPage, faqSchema, ogImage } from "@/lib/seo";
  * (image og/accueil.jpg), canonique, hreflang et balises geo via pageMeta.
  * Le graphe ajoute la page et le FAQPage tiré du bloc 12 ; l'entité
  * ProfessionalService (adresse, téléphone, zone desservie) est dans le
- * graphe commun de __root.tsx.
+ * graphe commun de __root.tsx. Comme dans ../pages.tsx, les textes sont
+ * reçus, pas importés.
  */
-export function accueilHead() {
+export function accueilHead({ SEO, faqEntries }: typeof import("@/content/home")) {
   const seo = { ...SEO, image: ogImage("accueil") };
   const { meta, links } = pageMeta(seo);
   return {

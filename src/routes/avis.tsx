@@ -1,5 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { SITE } from "@/content/ia/site";
+import { SITE } from "@/content/ia/commun";
 
 /**
  * Lien court à envoyer aux clients pour un avis : lxstudio.ch/avis ouvre le
