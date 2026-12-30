@@ -104,4 +104,6 @@ Une relecture indépendante (agent QA) a trouvé treize défauts, tous corrigés
 
 Lighthouse 13.5 sur le même build : accueil mobile 92 à 96 selon les passages (LCP 2,4 à 3,0 s), /fiduciaires 95, bureau 100 ; accessibilité 100, SEO 100, aucun blocage, CLS 0. Bonnes pratiques 100 sur mobile, 96 sur bureau : les lueurs du ciel sont étirées exprès.
 
+Le 30.12.2026, les textes sont sortis du chunk principal, qui passe de 169,8 à 119,6 ko gzip (`docs/i18n.md`, « Poids »). La recette contrôle les textes que chaque page télécharge et le retour à la normale après une coupure réseau. Lighthouse mobile, ancienne et nouvelle version en alternance : accueil 92 puis 93 (médiane de cinq passages), /fiduciaires et un article 95, sans changement (médiane de trois).
+
 Pas testé : un vrai téléphone (iPhone ou Android), un lecteur d'écran, Firefox, l'envoi réel du formulaire (clé manquante).
