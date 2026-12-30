@@ -47,7 +47,11 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <p className="lx-footer-base">{FOOTER.baseline}</p>
+        <p className="lx-footer-base">
+          {FOOTER.baseline}
+          <br />
+          {FOOTER.sister.lead} <a href={FOOTER.sister.href}>{FOOTER.sister.label}</a>
+        </p>
       </div>
       <L to={ui.paths.home} className="lx-footer-logo" aria-label={ui.brandHome}>
         <Marque name={FOOTER.brand} />
