@@ -30,7 +30,7 @@ Textes et valeurs variables dans `src/content/home.ts`, composants dans `src/com
 | 5   | Preuves                                    | Un cas en grand avec les écrans du système, quatre cas en cartes, avant et après                                                                      |
 | 6   | Méthode                                    | Quatre étapes, puis l'architecture complète, repliée (« Pour les curieux »)                                                                           |
 | 7   | Ce qui ne changera jamais                  | Données en Suisse, décision, propriété du système                                                                                                     |
-| 8   | Fondateur                                  | Photo et numéro direct                                                                                                                                |
+| 8   | Fondateur                                  | Portrait devant le lever de soleil de 07:12, numéro direct                                                                                            |
 | 9   | Questions                                  | Les mêmes réponses alimentent le FAQPage                                                                                                              |
 | 10  | Appel final                                | Réservation, téléphone, e-mail                                                                                                                        |
 
@@ -40,12 +40,11 @@ Sur téléphone, une barre fixe (appeler, réserver) apparaît après la journé
 
 **Valeurs variables**
 
-| Variable                              | Valeur  | Effet                                                       |
-| ------------------------------------- | ------- | ----------------------------------------------------------- |
-| `capaciteMensuelle`, `prochainePlace` | `null`  | Phrases de capacité masquées                                |
-| `garantieActive`                      | `true`  | Bloc 4, ligne du premier écran et question FAQ affichés     |
-| `prixAuditPublic`                     | `false` | Prix de l'audit masqués partout (non validés le 02.12.2026) |
-| `photoFondateur`                      | `true`  | Photo du bloc 8                                             |
+| Variable                              | Valeur | Effet                                                   |
+| ------------------------------------- | ------ | ------------------------------------------------------- |
+| `capaciteMensuelle`, `prochainePlace` | `null` | Phrases de capacité masquées                            |
+| `garantieActive`                      | `true` | Bloc 4, ligne du premier écran et question FAQ affichés |
+| `photoFondateur`                      | `true` | Photo du bloc 8                                         |
 
 **Le formulaire de diagnostic** n'est plus sur l'accueil. Sur les pages intérieures, il ne s'affiche que si `RESEND_API_KEY` et `MAIL_FROM` existent au moment du build ; sinon la réservation, le téléphone et l'e-mail le remplacent, pour que personne ne remplisse sept champs avant de voir une erreur. Le remettre : ajouter la clé dans Vercel, redéployer.
 
@@ -56,7 +55,7 @@ Sur téléphone, une barre fixe (appeler, réserver) apparaît après la journé
 | `journee-{soir,matin,signature,retour,samedi}` (1080 et 720 px, AVIF, repli WebP) | Bloc 2       | Images générées : trois par l'API Higgsfield, deux par Nano Banana. Mention « Images d'illustration » sur la page |
 | `ecran-planning`, `ecran-planning-mobile`, `ecran-technicien`                     | Bloc 5       | Vraies captures de la version de démonstration, données fictives, dit sous l'image                                |
 | `cas-*`, `securite`                                                               | Blocs 5 et 7 | Images générées le 30.11 et le 01.12.2026 (API Higgsfield)                                                        |
-| `fondateur-detoure.webp`                                                          | Bloc 8       | Vraie photo de Tanguy (son site personnel), seul le fond est retiré                                               |
+| `fondateur-portrait.webp`                                                         | Bloc 8       | Portrait choisi par Tanguy le 28.12.2026, seul le fond gris est retiré                                            |
 | `objets/`, `ciel/`                                                                | Partout      | Calculés par `npm run objets`                                                                                     |
 
 Remplacer un visuel : déposer le WebP avec le même nom, pousser. La liste est lue au build (`vite.config.ts`). Prompts dans `scripts/visuels.json`, génération par `npm run visuels -- generer <dossier> [noms]` (clé `HF_CREDENTIALS` dans `.env.local`, jamais committée). Le solde de l'API Higgsfield était épuisé le 27.12.2026.
